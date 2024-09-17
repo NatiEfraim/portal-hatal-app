@@ -67,3 +67,15 @@ body {
 	background-size: cover;
 	z-index: 1;
 }
+
+/* font sizes 
+21inch ~ 27inch
+20px → 24px
+24px → 28px
+28px → 32px
+36px → 40px
+40px → 44px
+48px → 52px
+64px → 72px
+I increase from 21inch to 27inch by 1.4
+*/

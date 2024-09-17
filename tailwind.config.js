@@ -9,8 +9,8 @@ module.exports = {
 		extend: {
 			screens: {
 				screenS: { raw: "(min-width: 615px)" },
-				screenN: "",
-				screenL: "",
+				screenN: { raw: "(min-width: 1900px)" },
+				screenL: { raw: "(min-width: 1921px)" },
 			},
 		},
 	},
