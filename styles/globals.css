@@ -2,6 +2,68 @@
 @tailwind components;
 @tailwind utilities;
 
+html,
 body {
-	background-color: black;
+	height: 100vh;
+	width: 100vw;
+	box-sizing: border-box;
+	font-size: 100%;
+	margin: 0;
+	padding: 0;
+	font-family: "IBM Plex Sans Hebrew", sans-serif;
+}
+
+*,
+*::before,
+*::after {
+	box-sizing: inherit;
+}
+
+@font-face {
+	font-family: "IBM Plex Sans Hebrew";
+	src: url("/fonts/IBMPlexSansHebrew-ExtraLight.ttf") format("truetype");
+	font-weight: 200; /* ExtraLight */
+	font-style: normal;
+}
+
+@font-face {
+	font-family: "IBM Plex Sans Hebrew";
+	src: url("/fonts/IBMPlexSansHebrew-Light.ttf") format("truetype");
+	font-weight: 300; /* Light */
+	font-style: normal;
+}
+
+@font-face {
+	font-family: "IBM Plex Sans Hebrew";
+	src: url("/fonts/IBMPlexSansHebrew-Regular.ttf") format("truetype");
+	font-weight: 400; /* Regular */
+	font-style: normal;
+}
+
+@font-face {
+	font-family: "IBM Plex Sans Hebrew";
+	src: url("/fonts/IBM-Plex-Sans-Hebrew-Medium.ttf") format("truetype");
+	font-weight: 500; /* Medium */
+	font-style: normal;
+}
+
+@font-face {
+	font-family: "IBM Plex Sans Hebrew";
+	src: url("/fonts/IBMPlexSansHebrew-SemiBold.ttf") format("truetype");
+	font-weight: 600; /* SemiBold */
+	font-style: normal;
+}
+
+@font-face {
+	font-family: "IBM Plex Sans Hebrew";
+	src: url("/fonts/IBMPlexSansHebrew-Bold.ttf") format("truetype");
+	font-weight: 700; /* Bold */
+	font-style: normal;
+}
+
+.hero__background {
+	background-image: url("/assets/images/hero-background.svg");
+	background-repeat: no-repeat;
+	background-size: cover;
+	z-index: 1;
 }
