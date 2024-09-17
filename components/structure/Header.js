@@ -8,38 +8,13 @@ export default function Header() {
 				<h2 className="text-4xl leading ">פורטל חט"ל</h2>
 				<p className="text-xl ">עליונות טכנולוגית - Hatal Inside</p>
 			</div>
-			<div className=" hidden screenS:flex screenS:gap-4 screenS:items-center">
+			<div className=" hidden screenS:flex">
 				<Image
-					width={45}
-					height={45}
-					alt="Zroa Hayabasha Icon"
-					src="/assets/icons/header/zroa-hayabasha.svg"
-					quality={100}
-					className="w-[45px] h-[45px] shrink-0"
-				/>
-				<Image
-					width={45}
-					height={45}
-					alt="Atal Icon"
-					src="/assets/icons/header/atal.svg"
-					quality={100}
-					className="w-[45px] h-[45px] shrink-0"
-				/>
-				<Image
-					width={45}
-					height={45}
-					alt="Hatal Icon"
-					src="/assets/icons/header/hatal.svg"
-					quality={100}
-					className="w-[45px] h-[45px] shrink-0"
-				/>
-				<Image
-					width={51}
+					width={234}
 					height={50}
-					alt="Hatal Inside Icon"
-					src="/assets/icons/header/hatal-inside.svg"
-					quality={100}
-					className="w-[51px] h-[50px] shrink-0"
+					alt="header icons"
+					src="/assets/icons/header-icons.svg"
+					className="w-[234px] h-[50px] shrink-0"
 				/>
 			</div>
 		</div>
