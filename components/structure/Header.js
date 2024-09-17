@@ -5,7 +5,7 @@ export default function Header() {
 	return (
 		<div className="w-full  text-white flex justify-center text-center screenS:text-right screenS:justify-between items-center px-14 py-8 border-b border-white border-opacity-50">
 			<div className="flex flex-col whitespace-nowrap">
-				<h2 className="text-4xl leading ">פורטל חט"ל</h2>
+				<h2 className="text-[44px] leading-tight font-bold  ">פורטל חט"ל</h2>
 				<p className="text-xl ">עליונות טכנולוגית - Hatal Inside</p>
 			</div>
 			<div className="hidden shrink-0  screenS:flex">
