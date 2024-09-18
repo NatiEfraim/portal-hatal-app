@@ -1,10 +1,9 @@
 import Hero from "@components/Hero/Hero";
 import Navigation from "@components/Navigation/Navigation";
 
-import Footer from "@components/structure/Footer";
 import Header from "@components/structure/Header";
 
-export default function Home() {
+export default async function Home() {
 	return (
 		<div className="w-full h-full  flex flex-col justify-between overflow-y-scroll ">
 			<div>
@@ -22,8 +21,8 @@ export default function Home() {
 					<Navigation />
 				</nav>
 			</div>
-			<footer className="w-full h-fit">
-				<Footer />
+			<footer className="w-full py-7  bg-dark text-white text-base flex justify-center items-center  z-10">
+				פותח ע״י מסגרת אמ״ת
 			</footer>
 		</div>
 	);

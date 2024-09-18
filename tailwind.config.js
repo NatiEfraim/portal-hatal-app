@@ -27,6 +27,9 @@ module.exports = {
 				xl: "48px",
 				"2xl": "64px",
 			},
+			fontFamily: {
+				main: "IBM Plex Sans Hebrew",
+			},
 		},
 	},
 	plugins: [],
