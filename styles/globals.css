@@ -63,8 +63,8 @@ body {
 	font-style: normal;
 }
 
-.hero__background {
-	background-image: url("/assets/images/hero-background.svg");
+.background {
+	background-image: url("/assets/images/background.svg");
 	background-repeat: no-repeat;
 	background-size: cover;
 }
@@ -83,3 +83,8 @@ body {
 64 - 90
 I increase from 21inch to 27inch by 1.4
 */
+
+.hero__image-clamp {
+	width: clamp(25rem, 6.25rem + 15.625vw, 31.25rem);
+	height: clamp(29.8125rem, 11.0625rem + 15.625vw, 36.0625rem);
+}

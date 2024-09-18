@@ -9,6 +9,7 @@ module.exports = {
 		extend: {
 			screens: {
 				screenS: { raw: "(min-width: 615px)" },
+				screenFold: { raw: "(min-width: 1315px)" },
 				screenN: { raw: "(min-width: 1900px)" },
 				screenL: { raw: "(min-width: 1921px)" },
 			},
@@ -29,6 +30,9 @@ module.exports = {
 			},
 			fontFamily: {
 				main: "IBM Plex Sans Hebrew",
+			},
+			boxShadow: {
+				hero: "0px 0px 23.6px 5px rgba(8, 26, 101, 0.25)",
 			},
 		},
 	},

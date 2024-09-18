@@ -4,7 +4,7 @@ import React from "react";
 export default function Header() {
 	return (
 		<div className="w-full  text-white flex justify-center text-center screenS:text-right screenS:justify-between items-center px-14 py-8 border-b border-white border-opacity-50 z-10">
-			<div className="flex flex-col whitespace-nowrap">
+			<div className="flex flex-col items-center screenS:items-start whitespace-nowrap">
 				<Image
 					width={180}
 					height={37}

@@ -6,7 +6,7 @@ import React from "react";
 export default function AdminButtons({ edit = false }) {
 	return (
 		<div className="w-full  flex justify-end font-main">
-			{!edit && (
+			{!edit ? (
 				<Button className="border border-white py-1 px-4 text-m gap-2 ">
 					<Image
 						alt="edit icon"
@@ -17,9 +17,7 @@ export default function AdminButtons({ edit = false }) {
 					/>
 					עריכה
 				</Button>
-			)}
-
-			{edit && (
+			) : (
 				<div className=" flex gap-2">
 					<Button className="border border-white py-1  px-4 text-m gap-2 ">
 						<Image

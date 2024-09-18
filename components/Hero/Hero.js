@@ -1,13 +1,67 @@
 import React from "react";
-import AdminButtons from "./AdminButtons";
+
+import Image from "next/image";
+import Admin from "./Admin";
+import Link from "next/link";
 
 export default function Hero() {
 	return (
-		<div className="w-full h-full flex flex-col text-white pt-6">
-			<div className="w-full h-[47px] max-h-[47px]  pl-6">
-				<AdminButtons />
+		<div className="w-full h-full flex flex-col text-white pt-6 gap-14">
+			<Admin />
+			<div className=" mx-14 px-14 flex justify-between  h-full screenFold:h-auto ">
+				<div className="flex flex-col screenFold:justify-between gap-10 screenFold:gap-5 screenFold:w-[63%]">
+					<div className="flex flex-col gap-5">
+						<div>
+							<h1 className=" text-lg font-bold whitespace-normal screenFold:whitespace-nowrap ">
+								ייעוד החטיבה הטכנולוגית
+							</h1>
+
+							<p className="text-m   ">
+								להוות גוף טכנולוגי היוזם, מפתח ומאשר אמל״ח רב מימדי לכוחות היבשה
+								בהתאם לצרכים המבצעיים ואחראי על מוכנות ואורך נשימה של משקי היבשה
+								לשם יצירת
+							</p>
+						</div>
+						<div>
+							<h2 className="text-lightBlue text-lg font-semibold whitespace-normal screenFold:whitespace-nowrap">
+								עליונות טכנולוגית בשדה הקרב
+							</h2>
+							<p className="text-m max-h-[3lh]">
+								להוות גוף טכנולוגי ורגולטור למערכות מידע, DATA SCIENCE ובינה
+								מלאכותית באט״ל ובזרוע היבשה.
+							</p>
+						</div>
+					</div>
+					<div className=" flex justify-start items-center ">
+						<Link
+							href="#navigation"
+							className="flex items-center justify-center text-center font-main  rounded-lg button_pressed-effect disabled:opacity-30 disabled:cursor-not-allowed  cursor-pointer focus-visible:outline-lightBlue outline-offset-1  outline-none bg-blue font-medium text-m py-3 px-6 gap-2"
+						>
+							אתרים וקישורים שימושיים
+							<Image
+								alt="arrow icon"
+								width={24}
+								height={24}
+								src="/assets/icons/buttons/arrow-link.svg"
+								className="h-6 w-6"
+							/>
+						</Link>
+					</div>
+				</div>
+				<div className="hidden   items-center justify-center gap-6 shrink-0 screenFold:flex screenFold:flex-col ">
+					<Image
+						alt="hero image"
+						width={400}
+						height={477}
+						src="/assets/images/hero-placeholder.png"
+						className="hero__image-clamp  shrink-0 shadow-hero "
+					/>
+					<div className="flex flex-col text-center items-center justify-center ">
+						<h3 className="text-ml font-semibold">תא״ל ישראל ישראלי</h3>
+						<span className="text-base">ראש החט״ל</span>
+					</div>
+				</div>
 			</div>
-			<div className="px-[140px]">hero</div>
 		</div>
 	);
 }
