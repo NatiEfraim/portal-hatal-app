@@ -65,7 +65,9 @@ body {
 	background-image: url("/assets/images/hero-background.svg");
 	background-repeat: no-repeat;
 	background-size: cover;
-	z-index: 1;
+}
+::-webkit-scrollbar {
+	display: none;
 }
 
 /* font sizes 

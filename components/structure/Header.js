@@ -3,10 +3,17 @@ import React from "react";
 
 export default function Header() {
 	return (
-		<div className="w-full  text-white flex justify-center text-center screenS:text-right screenS:justify-between items-center px-14 py-8 border-b border-white border-opacity-50">
+		<div className="w-full  text-white flex justify-center text-center screenS:text-right screenS:justify-between items-center px-14 py-8 border-b border-white border-opacity-50 z-10">
 			<div className="flex flex-col whitespace-nowrap">
-				<h2 className="text-[44px] leading-tight font-bold  ">פורטל חט"ל</h2>
-				<p className="text-xl ">עליונות טכנולוגית - Hatal Inside</p>
+				<Image
+					width={180}
+					height={37}
+					alt="header title image"
+					src="/assets/images/header-title.svg"
+					quality={100}
+					className="w-[180px] h-[37px]  "
+				/>
+				<p className="text-base">עליונות טכנולוגית - Hatal Inside</p>
 			</div>
 			<div className="hidden shrink-0  screenS:flex">
 				<Image
@@ -15,7 +22,7 @@ export default function Header() {
 					alt="header icons"
 					src="/assets/icons/header-icons.svg"
 					quality={100}
-					className="w-fit h-[50px]  screenL:h-[70px]"
+					className="w-[234px] h-[50px]"
 				/>
 			</div>
 		</div>

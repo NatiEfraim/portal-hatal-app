@@ -1,5 +1,5 @@
 import React from "react";
 
 export default function Navigation() {
-	return <div>Navigation</div>;
+	return <div className="w-full h-full">Navigation</div>;
 }
