@@ -5,7 +5,7 @@ import Navigation from "@components/Navigation/Navigation";
 export default async function Home() {
 	return (
 		<div className="w-full h-full  flex flex-col justify-between overflow-y-scroll ">
-			<div>
+			<div className="w-full flex-auto">
 				<div className="flex flex-col w-full h-[1035px] background z-0 ">
 					<header className="">
 						<Header />
@@ -16,12 +16,12 @@ export default async function Home() {
 					</section>
 				</div>
 
-				<nav
-					className=""
+				<main
+					className="w-full h-fit"
 					id="navigation"
 				>
 					<Navigation />
-				</nav>
+				</main>
 			</div>
 			<footer
 				id="footer"

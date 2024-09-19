@@ -84,7 +84,7 @@ xl 48 - 68
 2xl 64 - 90
 I increase from 21inch to 27inch by 1.4
 */
-
+/* section clamps */
 .hero__image-clamp {
 	width: clamp(25rem, 6.25rem + 15.625vw, 31.25rem);
 	height: clamp(29.8125rem, 11.0625rem + 15.625vw, 36.0625rem);
@@ -99,6 +99,12 @@ I increase from 21inch to 27inch by 1.4
 	padding-left: clamp(0.5rem, -2.37rem + 15.3vw, 3.5rem);
 }
 
+.nav__sides-clamp {
+	padding-right: clamp(0.5rem, -2.37rem + 15.3vw, 3.5rem);
+	padding-left: clamp(0.5rem, -2.37rem + 15.3vw, 3.5rem);
+}
+
+/* font clamps */
 .lg__2xl-clamp {
 	/* 40px - 64px */
 	font-size: clamp(2.5rem, 1.58rem + 2.9448vw, 4rem);

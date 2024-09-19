@@ -33,6 +33,7 @@ module.exports = {
 			},
 			boxShadow: {
 				hero: "0px 0px 23.6px 5px rgba(8, 26, 101, 0.25)",
+				card: "0px 2.4px 8.4px 0px #00000014",
 			},
 		},
 	},
