@@ -1,5 +1,20 @@
-/* removes weird shadow on cards */
-.swiper-slide-shadow-left,
-.swiper-slide-shadow-right {
-	display: none;
+*,
+*::before,
+*::after {
+	box-sizing: border-box;
+}
+.swiper {
+	display: flex;
+
+	flex-direction: column;
+	gap: 32px;
+	width: 90%;
+	height: 100%;
+}
+.swiper-wrapper {
+	width: 100%;
+}
+.swiper-slide {
+	width: fit-content;
+	height: fit-content;
 }

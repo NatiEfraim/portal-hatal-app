@@ -100,8 +100,8 @@ I increase from 21inch to 27inch by 1.4
 }
 
 .nav__sides-clamp {
-	padding-right: clamp(0.5rem, -2.37rem + 15.3vw, 3.5rem);
-	padding-left: clamp(0.5rem, -2.37rem + 15.3vw, 3.5rem);
+	padding-right: clamp(0.5rem, -2.5rem + 15.923567vw, 3.625rem);
+	padding-left: clamp(0.5rem, -2.5rem + 15.923567vw, 3.625rem);
 }
 
 /* font clamps */
@@ -112,6 +112,10 @@ I increase from 21inch to 27inch by 1.4
 .ml__lg-clamp {
 	/* 28x - 40px */
 	font-size: clamp(1.75rem, 1.29rem + 1.4724vw, 2.5rem);
+}
+.ml__xl-clamp {
+	/* 28x - 48x */
+	font-size: clamp(1.75rem, 0.9831288343558282rem + 2.4539877300613497vw, 3rem);
 }
 .base__m-clamp {
 	/* 20x - 24px */

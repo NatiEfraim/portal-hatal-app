@@ -2,11 +2,12 @@ import Image from "next/image";
 import Link from "next/link";
 import React from "react";
 
-export default function Card({ title, description, image, url }) {
+export default function Card({ id, title, description, image, url }) {
 	return (
-		<div className="flex justify-center p-6 shrink-0 shadow-card rounded-2xl bg-white w-[368px] h-[322px]">
+		<div className="flex  justify-center p-6 shrink-0 shadow-card rounded-2xl bg-white  w-[368px] h-[322px] border border-[#EBEBEB]">
 			<Link
 				href={url}
+				target="_blank"
 				className="flex flex-col gap-6"
 			>
 				<div className="shrink-0">
