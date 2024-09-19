@@ -6,9 +6,9 @@ import Link from "next/link";
 
 export default function Hero() {
 	return (
-		<div className="w-full h-full flex flex-col text-white pt-6 screenS:gap-14">
+		<div className="w-full h-full flex flex-col text-white pt-6 hero__gap-clamp  screenS:gap-14">
 			<Admin />
-			<div className=" mx-14 screenS:px-14 flex justify-between  h-full screenFold:h-auto ">
+			<div className="hero__sides-clamp  flex justify-between  h-full screenFold:h-auto ">
 				<div className="flex flex-col screenFold:justify-between gap-10 screenFold:gap-5 screenFold:w-[63%]">
 					<div className="flex flex-col gap-5">
 						<div>
@@ -35,7 +35,7 @@ export default function Hero() {
 					<div className=" flex justify-start items-center ">
 						<Link
 							href="#navigation"
-							className="flex items-center justify-center text-center font-main  rounded-lg button_pressed-effect disabled:opacity-30 disabled:cursor-not-allowed  cursor-pointer focus-visible:outline-lightBlue outline-offset-1  outline-none bg-blue font-medium s__m-clamp py-3 px-6 gap-2"
+							className="flex items-center justify-center text-center font-main  rounded-lg button_pressed-effect disabled:opacity-30 disabled:cursor-not-allowed  cursor-pointer focus-visible:outline-lightBlue outline-offset-1  outline-none bg-blue font-medium s__m-clamp screenXS:py-3 screenXS:px-6 px-4 py-2 gap-2"
 						>
 							אתרים וקישורים שימושיים
 							<Image

@@ -8,6 +8,7 @@ module.exports = {
 	theme: {
 		extend: {
 			screens: {
+				screenXS: { raw: "(min-width: 320px)" },
 				screenS: { raw: "(min-width: 615px)" },
 				screenFold: { raw: "(min-width: 1315px)" },
 				screenN: { raw: "(min-width: 1900px)" },
