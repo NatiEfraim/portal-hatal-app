@@ -16,7 +16,7 @@ export default function Hero() {
 								ייעוד החטיבה הטכנולוגית
 							</h1>
 
-							<p className=" s__m-clamp  ">
+							<p className=" base__m-clamp  ">
 								להוות גוף טכנולוגי היוזם, מפתח ומאשר אמל״ח רב מימדי לכוחות היבשה
 								בהתאם לצרכים המבצעיים ואחראי על מוכנות ואורך נשימה של משקי היבשה
 								לשם יצירת
@@ -26,7 +26,7 @@ export default function Hero() {
 							<h2 className="text-lightBlue ml__lg-clamp font-semibold whitespace-normal screenFold:whitespace-nowrap">
 								עליונות טכנולוגית בשדה הקרב
 							</h2>
-							<p className="s__m-clamp">
+							<p className="base__m-clamp">
 								להוות גוף טכנולוגי ורגולטור למערכות מידע, DATA SCIENCE ובינה
 								מלאכותית באט״ל ובזרוע היבשה.
 							</p>
@@ -35,7 +35,7 @@ export default function Hero() {
 					<div className=" flex justify-start items-center ">
 						<Link
 							href="#navigation"
-							className="flex items-center justify-center text-center font-main  rounded-lg button_pressed-effect disabled:opacity-30 disabled:cursor-not-allowed  cursor-pointer focus-visible:outline-lightBlue outline-offset-1  outline-none bg-blue font-medium s__m-clamp screenXS:py-3 screenXS:px-6 px-4 py-2 gap-2"
+							className="flex items-center justify-center text-center font-main  rounded-lg button_pressed-effect disabled:opacity-30 disabled:cursor-not-allowed  cursor-pointer focus-visible:outline-lightBlue outline-offset-1  outline-none bg-blue font-medium base__m-clamp screenXS:py-3 screenXS:px-6 px-4 py-2 gap-2"
 						>
 							אתרים וקישורים שימושיים
 							<Image

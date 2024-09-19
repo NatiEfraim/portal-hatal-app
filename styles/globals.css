@@ -90,7 +90,7 @@ I increase from 21inch to 27inch by 1.4
 	height: clamp(29.8125rem, 11.0625rem + 15.625vw, 36.0625rem);
 }
 .hero__gap-clamp {
-	gap: clamp(0rem, -3.3333333333333335rem + 17.77777777777778vw, 3.5rem);
+	gap: clamp(0.5rem, -2.37rem + 15.3vw, 3.5rem);
 }
 .hero__sides-clamp {
 	margin-right: clamp(0.5rem, -2.37rem + 15.3vw, 3.5rem);
@@ -107,7 +107,7 @@ I increase from 21inch to 27inch by 1.4
 	/* 28x - 40px */
 	font-size: clamp(1.75rem, 1.29rem + 1.4724vw, 2.5rem);
 }
-.s__m-clamp {
-	/* 18x - 24px */
-	font-size: clamp(1.125rem, 0.9rem + 0.7362vw, 1.5rem);
+.base__m-clamp {
+	/* 20x - 24px */
+	font-size: clamp(1.25rem, 1.1rem + 0.5vw, 1.5rem);
 }
