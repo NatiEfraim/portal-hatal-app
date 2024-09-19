@@ -20,7 +20,6 @@ module.exports = {
 			},
 			fontSize: {
 				base: "20px",
-
 				m: "24px",
 				ml: "28px",
 				slg: "32x",

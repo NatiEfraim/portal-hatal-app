@@ -74,17 +74,31 @@ body {
 
 /* font sizes 
 21inch ~ 27inch
-20 - 28
-24 - 34
-28 - 40
-32 - 45
-40 - 56
-48 - 68
-64 - 90
+s 18 - 26
+base 20 - 28
+m 24 - 34
+ml 28 - 40
+slg 32 - 45
+lg 40 - 56
+xl 48 - 68
+2xl 64 - 90
 I increase from 21inch to 27inch by 1.4
 */
 
 .hero__image-clamp {
 	width: clamp(25rem, 6.25rem + 15.625vw, 31.25rem);
 	height: clamp(29.8125rem, 11.0625rem + 15.625vw, 36.0625rem);
+}
+
+.lg__2xl-clamp {
+	/* 40px - 64px */
+	font-size: clamp(2.5rem, 1.58rem + 2.9448vw, 4rem);
+}
+.ml__lg-clamp {
+	/* 28x - 40px */
+	font-size: clamp(1.75rem, 1.29rem + 1.4724vw, 2.5rem);
+}
+.s__m-clamp {
+	/* 18x - 24px */
+	font-size: clamp(1.125rem, 0.9rem + 0.7362vw, 1.5rem);
 }
