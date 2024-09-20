@@ -1,7 +1,12 @@
 "use client";
 
 import { Swiper, SwiperSlide } from "swiper/react";
-import { Navigation, Pagination, EffectCoverflow } from "swiper/modules";
+import {
+	Navigation,
+	Pagination,
+	EffectCoverflow,
+	Keyboard,
+} from "swiper/modules";
 import "swiper/css";
 import "swiper/css/navigation";
 import "swiper/css/pagination";
@@ -10,10 +15,11 @@ import "@styles/links.css";
 import Card from "./Card";
 import { useState } from "react";
 import Search from "@components/ui/Search";
+import clsx from "clsx";
 
 export default function Carousel() {
-	const [query, SetQuery] = useState("");
-	const slides = [
+	const [query, setQuery] = useState("");
+	const [slides, setSlides] = useState([
 		{
 			id: 1,
 			title: "1",
@@ -105,27 +111,45 @@ export default function Carousel() {
 			image: "/assets/images/slider/placeholder.png",
 			url: "https://www.google.com",
 		},
-	];
+	]);
 
+	const initialSlideIndex = Math.floor(slides.length / 2);
+	const cards = slides?.map((slide, index) => (
+		<SwiperSlide key={index}>
+			{({ isActive, isNext, isPrev, isVisible }) => (
+				<Card
+					{...slide}
+					className={clsx("", {
+						"opacity-100": isActive,
+						"opacity-80": isNext || isPrev,
+						"opacity-60 ": !isActive && !isNext && !isPrev,
+					})}
+				/>
+			)}
+		</SwiperSlide>
+	));
 	return (
 		<div className="relative w-full h-full flex flex-col gap-14">
 			<div className="w-1/2">
 				<Search />
 			</div>
-			<div className="w-full flex-auto">
+			<div className=" w-full flex-auto">
 				<Swiper
-					modules={[Navigation, Pagination, EffectCoverflow]}
-					effect="coverflow"
+					modules={[Navigation, Pagination, EffectCoverflow, Keyboard]}
 					grabCursor
 					centeredSlides
 					loop={true}
+					slidesPerView={"auto"}
 					spaceBetween={84}
-					slidesPerView="auto"
 					speed={300}
+					keyboard
+					onSwiper={(swiper) => console.log("swiper", swiper)}
+					initialSlide={initialSlideIndex}
 					navigation={{
 						nextEl: ".swiper-button-next",
 						prevEl: ".swiper-button-prev",
 					}}
+					effect="coverflow"
 					coverflowEffect={{
 						rotate: 0,
 						stretch: 0,
@@ -135,11 +159,7 @@ export default function Carousel() {
 					}}
 					pagination={{ clickable: true }}
 				>
-					{slides?.map((slide, index) => (
-						<SwiperSlide key={index}>
-							<Card {...slide} />
-						</SwiperSlide>
-					))}
+					{cards}
 				</Swiper>
 			</div>
 		</div>

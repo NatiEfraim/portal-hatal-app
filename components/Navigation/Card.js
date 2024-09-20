@@ -1,14 +1,22 @@
+import clsx from "clsx";
 import Image from "next/image";
 import Link from "next/link";
 import React from "react";
 
-export default function Card({ id, title, description, image, url }) {
+export default function Card({
+	id,
+	title,
+	description,
+	image,
+	url,
+	className,
+}) {
 	return (
 		<div className="flex  justify-center p-6 shrink-0 shadow-card rounded-2xl bg-white  w-[368px] h-[322px] border border-[#EBEBEB]">
 			<Link
 				href={url}
 				target="_blank"
-				className="flex flex-col gap-6"
+				className={clsx("flex flex-col gap-6", className)}
 			>
 				<div className="shrink-0">
 					<Image
@@ -16,7 +24,7 @@ export default function Card({ id, title, description, image, url }) {
 						width={320}
 						height={146}
 						src={image}
-						className="w-[320px] h-[146px]"
+						className="min-w-[320px] max-w-[320px] w-auto h-auto max-h-[146px]"
 					/>
 				</div>
 				<hr className="text-[#EBEBEB] border-[#EBEBEB]" />
