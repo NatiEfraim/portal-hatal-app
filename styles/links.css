@@ -48,4 +48,28 @@
 	height: 12px !important;
 }
 
+.swiper-controller {
+	padding: 2px;
+	position: relative;
+	height: fit-content !important;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+}
+.swiper-pagination {
+	position: static;
+	width: fit-content !important;
+}
+.swiper-button-next,
+.swiper-button-prev {
+	margin-top: 0;
+	position: static;
+	width: 40px;
+	height: 40px;
+}
+.swiper-button-next::after,
+.swiper-button-prev::after {
+	content: "" !important;
+}
+
 /* swiper-slide swiper-slide-visible swiper-slide-fully-visible swiper-slide-prev */

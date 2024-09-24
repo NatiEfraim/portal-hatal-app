@@ -12,11 +12,11 @@ export default function Card({
 	className,
 }) {
 	return (
-		<div className="flex  justify-center p-6 shrink-0 shadow-card rounded-2xl bg-white  w-[368px] h-[322px] border border-[#EBEBEB]">
+		<div className="flex  justify-center p-6 shrink-0 shadow-card rounded-2xl bg-white  w-[368px] h-[322px] border border-[#EBEBEB] focus-within:border-lightBlue outline-none">
 			<Link
 				href={url}
 				target="_blank"
-				className={clsx("flex flex-col gap-6", className)}
+				className={clsx("flex flex-col gap-6 outline-none", className)}
 			>
 				<div className="shrink-0">
 					<Image

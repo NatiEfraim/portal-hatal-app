@@ -16,6 +16,7 @@ import Card from "./Card";
 import { useState } from "react";
 import Search from "@components/ui/Search";
 import clsx from "clsx";
+import { ChevronsLeft, ChevronsRight } from "lucide-react";
 
 export default function Carousel() {
 	const [query, setQuery] = useState("");
@@ -130,7 +131,7 @@ export default function Carousel() {
 	));
 	return (
 		<div className="relative w-full h-full flex flex-col gap-14">
-			<div className="w-1/2">
+			<div className="w-full screenFold:w-1/2 nav__sides-clamp">
 				<Search />
 			</div>
 			<div className=" w-full flex-auto">
@@ -148,18 +149,46 @@ export default function Carousel() {
 					navigation={{
 						nextEl: ".swiper-button-next",
 						prevEl: ".swiper-button-prev",
+						clickable: true,
 					}}
 					effect="coverflow"
 					coverflowEffect={{
 						rotate: 0,
 						stretch: 0,
 						depth: 100,
-						modifier: 2.5,
+						modifier: 2,
 						slideShadows: false,
 					}}
-					pagination={{ clickable: true }}
+					pagination={{ el: ".swiper-pagination", clickable: true }}
 				>
 					{cards}
+					<div className="swiper-controller">
+						{/* right */}
+						<div
+							className="swiper-button-prev outline-none  group"
+							onKeyDown={(e) => {
+								if (e.key === "Enter") {
+									document.querySelector(".swiper-button-prev").click();
+								}
+							}}
+							tabIndex={0}
+						>
+							<ChevronsRight className="w-full h-full text-[#D3D3D3] hover:text-blue active:brightness-75 transition-all duration-200 ease-in-out !transform-none group-focus:text-lightBlue " />
+						</div>
+						<div className="swiper-pagination" />
+						{/* left */}
+						<div
+							className="swiper-button-next  outline-none group "
+							tabIndex={0}
+							onKeyDown={(e) => {
+								if (e.key === "Enter") {
+									document.querySelector(".swiper-button-next").click();
+								}
+							}}
+						>
+							<ChevronsLeft className="w-full h-full text-[#D3D3D3] hover:text-blue active:brightness-75 transition-all duration-200 ease-in-out !transform-none group-focus:text-lightBlue " />
+						</div>
+					</div>
 				</Swiper>
 			</div>
 		</div>
