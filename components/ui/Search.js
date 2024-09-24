@@ -1,10 +1,9 @@
 "use client";
+import clsx from "clsx";
 import { SearchIcon } from "lucide-react";
 import React from "react";
 
 export default function Search({ query, setQuery }) {
-	console.log("query", query);
-
 	return (
 		<div className=" group flex flex-1   items-center relative search-clamp  scree   ">
 			<input

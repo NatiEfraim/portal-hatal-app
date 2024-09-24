@@ -17,8 +17,7 @@ import { useEffect, useRef, useState } from "react";
 import Search from "@components/ui/Search";
 import clsx from "clsx";
 import { ChevronsLeft, ChevronsRight } from "lucide-react";
-
-import { useDebounce } from "use-debounce";
+import { toast } from "react-toastify";
 
 export default function Carousel() {
 	const [query, setQuery] = useState("");
@@ -104,31 +103,37 @@ export default function Carousel() {
 		{
 			id: 13,
 			title: "13",
-			description: "הנפקת אישורי סיווג לתעשיות",
+			description: "רועי סחייק ביותר סופר דופר הגדול הטכנולוגית של זרוע הייבשה",
+
 			image: "/assets/images/slider/placeholder.png",
 			url: "https://www.google.com",
 		},
 	]);
 	const swiperRef = useRef(null);
-	const [debouncedQuery] = useDebounce(query, 400);
+	const initialSlideIndex = Math.floor(slides.length / 2);
+
 	function searchSlide(query) {
 		const matchingSlide = slides.findIndex(
 			(slide) =>
 				slide.title.toLowerCase().includes(query.toLowerCase()) ||
 				slide.description.toLowerCase().includes(query.toLowerCase())
 		);
-		console.log("swiperRef", swiperRef);
 
 		if (matchingSlide !== -1) {
-			swiperRef.current.slideToLoop(matchingSlide);
+			swiperRef.current.slideToLoop(matchingSlide, 1000, true);
+			return;
+		}
+		if (!toast.isActive("searchNotFound")) {
+			toast.error("לא נמצא אתר", {
+				toastId: "searchNotFound",
+			});
 		}
 	}
 	useEffect(() => {
-		if (!debouncedQuery) return;
-		searchSlide(debouncedQuery);
-	}, [debouncedQuery]);
+		if (!query) return;
+		searchSlide(query);
+	}, [query]);
 
-	const initialSlideIndex = Math.floor(slides.length / 2);
 	const cards = slides?.map((slide) => (
 		<SwiperSlide key={slide?.id}>
 			{({ isActive, isNext, isPrev, isVisible }) => (

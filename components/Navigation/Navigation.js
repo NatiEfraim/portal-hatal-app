@@ -12,7 +12,7 @@ export default function Navigation() {
 					לדפדף בין האפשרויות.
 				</p>
 			</div>
-			<div className="w-full flex-1 flex justify-center mt-6  ">
+			<div className=" w-full flex-1 flex justify-center mt-6  ">
 				<Carousel />
 			</div>
 		</div>

@@ -16,12 +16,12 @@ export default async function Home() {
 					</section>
 				</div>
 
-				<main
+				<section
 					className="w-full h-fit"
 					id="navigation"
 				>
 					<Navigation />
-				</main>
+				</section>
 			</div>
 			<footer
 				id="footer"

@@ -12,11 +12,14 @@ export default function Card({
 	className,
 }) {
 	return (
-		<div className="flex  justify-center p-6 shrink-0 shadow-card rounded-2xl bg-white  w-[368px] h-[322px] border border-[#EBEBEB] focus-within:border-lightBlue outline-none">
+		<div className="flex  justify-center  shrink-0 shadow-card rounded-2xl bg-white  w-[368px] h-[322px] border border-[#EBEBEB] focus-within:border-lightBlue outline-none">
 			<Link
 				href={url}
 				target="_blank"
-				className={clsx("flex flex-col gap-6 outline-none", className)}
+				className={clsx(
+					"p-6 flex flex-col gap-4 outline-none w-full h-fit",
+					className
+				)}
 			>
 				<div className="shrink-0">
 					<Image
@@ -28,9 +31,11 @@ export default function Card({
 					/>
 				</div>
 				<hr className="text-[#EBEBEB] border-[#EBEBEB]" />
-				<div className="leading-tight">
+				<div className="leading-tight w-full  ">
 					<h3 className="text-ml font-bold ">{title}</h3>
-					<p className="text-m">{description}</p>
+					<p className="text-m  overflow-y-scroll text-ellipsis h-[2lh]">
+						{description}
+					</p>
 				</div>
 			</Link>
 		</div>
