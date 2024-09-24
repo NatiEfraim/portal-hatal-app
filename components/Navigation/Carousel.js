@@ -13,10 +13,12 @@ import "swiper/css/pagination";
 import "swiper/css/effect-coverflow";
 import "@styles/links.css";
 import Card from "./Card";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Search from "@components/ui/Search";
 import clsx from "clsx";
 import { ChevronsLeft, ChevronsRight } from "lucide-react";
+
+import { useDebounce } from "use-debounce";
 
 export default function Carousel() {
 	const [query, setQuery] = useState("");
@@ -91,16 +93,10 @@ export default function Carousel() {
 			image: "/assets/images/slider/placeholder.png",
 			url: "https://www.google.com",
 		},
+
 		{
 			id: 12,
-			title: "12",
-			description: "הנפקת אישורי סיווג לתעשיות",
-			image: "/assets/images/slider/placeholder.png",
-			url: "https://www.google.com",
-		},
-		{
-			id: 12,
-			title: "12",
+			title: "test",
 			description: "הנפקת אישורי סיווג לתעשיות",
 			image: "/assets/images/slider/placeholder.png",
 			url: "https://www.google.com",
@@ -113,10 +109,28 @@ export default function Carousel() {
 			url: "https://www.google.com",
 		},
 	]);
+	const swiperRef = useRef(null);
+	const [debouncedQuery] = useDebounce(query, 400);
+	function searchSlide(query) {
+		const matchingSlide = slides.findIndex(
+			(slide) =>
+				slide.title.toLowerCase().includes(query.toLowerCase()) ||
+				slide.description.toLowerCase().includes(query.toLowerCase())
+		);
+		console.log("swiperRef", swiperRef);
+
+		if (matchingSlide !== -1) {
+			swiperRef.current.slideToLoop(matchingSlide);
+		}
+	}
+	useEffect(() => {
+		if (!debouncedQuery) return;
+		searchSlide(debouncedQuery);
+	}, [debouncedQuery]);
 
 	const initialSlideIndex = Math.floor(slides.length / 2);
-	const cards = slides?.map((slide, index) => (
-		<SwiperSlide key={index}>
+	const cards = slides?.map((slide) => (
+		<SwiperSlide key={slide?.id}>
 			{({ isActive, isNext, isPrev, isVisible }) => (
 				<Card
 					{...slide}
@@ -132,19 +146,25 @@ export default function Carousel() {
 	return (
 		<div className="relative w-full h-full flex flex-col gap-14">
 			<div className="w-full screenFold:w-1/2 nav__sides-clamp">
-				<Search />
+				<Search
+					query={query}
+					setQuery={setQuery}
+				/>
 			</div>
 			<div className=" w-full flex-auto">
 				<Swiper
+					ref={swiperRef}
 					modules={[Navigation, Pagination, EffectCoverflow, Keyboard]}
 					grabCursor
 					centeredSlides
 					loop={true}
+					onInit={(swiper) => {
+						swiperRef.current = swiper;
+					}}
 					slidesPerView={"auto"}
 					spaceBetween={84}
 					speed={300}
 					keyboard
-					onSwiper={(swiper) => console.log("swiper", swiper)}
 					initialSlide={initialSlideIndex}
 					navigation={{
 						nextEl: ".swiper-button-next",
@@ -173,7 +193,7 @@ export default function Carousel() {
 							}}
 							tabIndex={0}
 						>
-							<ChevronsRight className="w-full h-full text-[#D3D3D3] hover:text-blue active:brightness-75 transition-all duration-200 ease-in-out !transform-none group-focus:text-lightBlue " />
+							<ChevronsRight className="w-full h-full text-[#D3D3D3] hover:text-blue active:brightness-75 transition-all duration-200 ease-in-out !transform-none group-focus-visible:text-lightBlue " />
 						</div>
 						<div className="swiper-pagination" />
 						{/* left */}
@@ -186,7 +206,7 @@ export default function Carousel() {
 								}
 							}}
 						>
-							<ChevronsLeft className="w-full h-full text-[#D3D3D3] hover:text-blue active:brightness-75 transition-all duration-200 ease-in-out !transform-none group-focus:text-lightBlue " />
+							<ChevronsLeft className="w-full h-full text-[#D3D3D3] hover:text-blue active:brightness-75 transition-all duration-200 ease-in-out !transform-none group-focus-visible:text-lightBlue " />
 						</div>
 					</div>
 				</Swiper>

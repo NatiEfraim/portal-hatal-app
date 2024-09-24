@@ -10,7 +10,6 @@ export default function Header() {
 					height={37}
 					alt="header title image"
 					src="/assets/images/header-title.svg"
-					quality={100}
 					className="w-[180px] h-[37px]  "
 				/>
 				<p className="text-base hidden screenXS:block ">
@@ -23,7 +22,7 @@ export default function Header() {
 					height={50}
 					alt="header icons"
 					src="/assets/icons/header-icons.svg"
-					quality={100}
+					priority
 					className="w-[234px] h-[50px]"
 				/>
 			</div>
