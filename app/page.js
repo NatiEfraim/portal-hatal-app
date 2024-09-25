@@ -8,7 +8,11 @@ export default async function Home() {
 			<div className="w-full flex-auto">
 				<div className="flex flex-col w-full h-[1035px] background z-0 ">
 					<header className="">
-						<Header />
+						<Header
+							title="/assets/images/header-title-white.svg"
+							icons="/assets/icons/header-icons-transparent.svg"
+							color="text-white border-white"
+						/>
 					</header>
 
 					<section className="w-full flex-1">

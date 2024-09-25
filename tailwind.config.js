@@ -23,7 +23,7 @@ module.exports = {
 				base: "20px",
 				m: "24px",
 				ml: "28px",
-				slg: "32x",
+				slg: "32px",
 				lg: "40px",
 				xl: "48px",
 				"2xl": "64px",

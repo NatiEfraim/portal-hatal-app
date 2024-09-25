@@ -68,6 +68,10 @@ body {
 	font-style: normal;
 }
 
+.special-image {
+	-webkit-box-reflect: below 1px
+		linear-gradient(transparent, transparent, #0002, #0004);
+}
 .background {
 	background-image: url("/assets/images/background.svg");
 	background-repeat: no-repeat;
