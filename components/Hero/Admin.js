@@ -1,12 +1,22 @@
 "use client";
-import React from "react";
+import React, { useState } from "react";
 import AdminButtons from "./AdminButtons";
+import Settings from "@components/ui/Settings";
 
 export default function Admin() {
 	const isAdmin = true;
+	const [editMode, setEditMode] = useState(false);
 	return (
-		<div className="w-full h-[47px] max-h-[47px]  pl-6">
-			{isAdmin && <AdminButtons />}
-		</div>
+		<>
+			<div className="w-full h-[47px] max-h-[47px]  pl-6">
+				{isAdmin && (
+					<AdminButtons
+						editMode={editMode}
+						setEditMode={setEditMode}
+					/>
+				)}
+			</div>
+			{editMode && <Settings />}
+		</>
 	);
 }
