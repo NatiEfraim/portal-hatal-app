@@ -24,7 +24,7 @@ export default function notFound() {
 				</div>
 				<div>
 					<Link
-						className=" flex w-full items-center justify-center text-center  button_pressed-effect whitespace-nowrap bg-blue text-white py-2 px-4 text-m font-medium rounded-lg"
+						className=" flex w-full items-center justify-center text-center   whitespace-nowrap bg-blue text-white py-2 px-4 text-m font-medium rounded-lg"
 						href="/login"
 					>
 						חזור לדף הבית

@@ -6,17 +6,23 @@ import Settings from "@components/ui/Settings";
 export default function Admin() {
 	const isAdmin = true;
 	const [editMode, setEditMode] = useState(false);
+	function closePopup() {
+		setEditMode(false);
+	}
+	function openPopup() {
+		setEditMode(true);
+	}
 	return (
 		<>
 			<div className="w-full h-[47px] max-h-[47px]  pl-6">
 				{isAdmin && (
 					<AdminButtons
 						editMode={editMode}
-						setEditMode={setEditMode}
+						openPopup={openPopup}
 					/>
 				)}
 			</div>
-			{editMode && <Settings />}
+			{editMode && <Settings closePopup={closePopup} />}
 		</>
 	);
 }

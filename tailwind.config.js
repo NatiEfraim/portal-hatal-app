@@ -18,6 +18,8 @@ module.exports = {
 				dark: "#2C2A2A",
 				blue: "#2884F4",
 				lightBlue: "#71B1FF",
+				settingsBg: "#F6F6F6",
+				gray: "#BEBEBE",
 			},
 			fontSize: {
 				base: "20px",
@@ -34,6 +36,7 @@ module.exports = {
 			boxShadow: {
 				hero: "0px 0px 23.6px 5px rgba(8, 26, 101, 0.25)",
 				card: "0px 2.4px 8.4px 0px #00000014",
+				popup: "0px 0px 19.1px 0px #00000040",
 			},
 		},
 	},
