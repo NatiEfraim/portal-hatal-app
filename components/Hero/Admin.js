@@ -1,7 +1,7 @@
 "use client";
 import React, { useState } from "react";
 import AdminButtons from "./AdminButtons";
-import Settings from "@components/ui/Settings";
+import Settings from "@components/Settings/Settings";
 
 export default function Admin() {
 	const isAdmin = true;

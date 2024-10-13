@@ -20,6 +20,8 @@ module.exports = {
 				lightBlue: "#71B1FF",
 				settingsBg: "#F6F6F6",
 				gray: "#BEBEBE",
+				lightGray: "#787878",
+				red: "#DE1E1E",
 			},
 			fontSize: {
 				base: "20px",
