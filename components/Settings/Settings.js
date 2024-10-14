@@ -1,12 +1,50 @@
 import clsx from "clsx";
 import { SettingsIcon, X } from "lucide-react";
 import { useState } from "react";
-import { settingSections as sections } from "@utils/data";
-import Button from "../ui/Button";
 
-export default function Settings({ closePopup }) {
+import { Link, SlidersHorizontal, UsersRound } from "lucide-react";
+import Button from "../ui/Button";
+import General from "./sections/General";
+import Admins from "./sections/Admins";
+import Websites from "./sections/Websites";
+
+export default function Settings({ closePopup, rahtal, admins, websites }) {
 	const [selected, setSelected] = useState(1);
 	const [hasChanges, setHasChanges] = useState(false);
+	const sections = [
+		{
+			id: 1,
+			title: "כללי",
+			icon: <SlidersHorizontal className="w-6 h-6" />,
+			page: General,
+			nameId: "rahtal",
+			data: rahtal,
+			primaryAction: "",
+			secondaryAction: closePopup,
+		},
+		{
+			id: 2,
+			title: "מנהלי מערכת",
+			icon: <UsersRound className="w-6 h-6" />,
+			page: Admins,
+			nameId: "admins",
+			data: admins,
+			primaryAction: "",
+			secondaryAction: closePopup,
+		},
+		{
+			id: 3,
+			title: "ניהול קישורים",
+			icon: <Link className="w-6 h-6" />,
+			page: Websites,
+			nameId: "websites",
+			data: websites,
+			primaryAction: "",
+			secondaryAction: closePopup,
+		},
+	];
+	console.log("sections", sections);
+
 	const selectedSection = sections?.find((section) => section?.id === selected);
 
 	return (
@@ -43,23 +81,30 @@ export default function Settings({ closePopup }) {
 						</div>
 					</div>
 				</div>
-				<section className="text-dark w-full h-full p-12">
+				<section className="text-dark w-full h-full p-12 pb-10  max-h-[1031px] scroll overflow-y-auto">
 					<div className="w-full h-full flex flex-col justify-between">
 						<h2 className="text-lg text-dark font-semibold mb-12">
 							{selectedSection?.title}
 						</h2>
 						<div className="flex-1">
 							{selected && (
-								<selectedSection.page setHasChanges={setHasChanges} />
+								<selectedSection.page
+									setHasChanges={setHasChanges}
+									{...{ [selectedSection?.nameId]: selectedSection?.data }}
+								/>
 							)}
 						</div>
-						<div className="flex gap-2 justify-end mt-5">
-							<Button className="text-lightGray border-[1.5px] border-[#F1F1F1] bg-white  text-m font-medium hover:brightness-95 transition-all duration-500 ease ">
+						<div className="flex gap-2 justify-end mt-5 pb-2">
+							<Button
+								className="text-lightGray border-[1.5px] border-[#F1F1F1] bg-white  text-m font-medium hover:brightness-95 transition-all duration-500 ease "
+								onClick={selectedSection?.secondaryAction}
+							>
 								ביטול
 							</Button>
 							<Button
 								disabled={!hasChanges}
 								className="text-white bg-blue text-m font-medium hover:brightness-90 transition-all duration-500 ease "
+								onClick={selectedSection?.primaryAction}
 							>
 								שמור שינויים
 							</Button>

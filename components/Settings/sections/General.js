@@ -3,9 +3,7 @@ import Input from "@components/ui/Input";
 import { ArrowLeftRight, Trash2 } from "lucide-react";
 import Image from "next/image";
 
-export default function General({ setHasChanges }) {
-	console.log(setHasChanges);
-
+export default function General({ rahtal }) {
 	let image = "";
 	return (
 		<div className="flex flex-col gap-12">
@@ -23,7 +21,7 @@ export default function General({ setHasChanges }) {
 					type="text"
 					nameId="full_name"
 					// handleChange={handleChange}
-					value={""}
+					// value={""}
 					placeholder='דרגה ושם הרחט"ל'
 					required={true}
 					disabled={false}

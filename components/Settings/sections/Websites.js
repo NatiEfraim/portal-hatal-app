@@ -1,3 +1,31 @@
-export default function Websites() {
-	return <div>Websites</div>;
+import Button from "@components/ui/Button";
+import Search from "@components/ui/Search";
+import { CirclePlus } from "lucide-react";
+import Card from "../Card";
+
+export default function Websites({ websites }) {
+	return (
+		<div className="h-full flex flex-col gap-11">
+			<div className="flex gap-2">
+				<Search />
+				<Button className="text-white bg-blue gap-2 text-base font-medium">
+					<CirclePlus className="w-6 h-6" /> קישור חדש
+				</Button>
+			</div>
+			<div
+				className="flex flex-col gap-2 h-full overflow-y-auto max-h-[570px] scrollbar pr-2"
+				dir="ltr"
+			>
+				{websites?.map((website) => (
+					<div
+						key={website?.uuid}
+						dir="rtl"
+						className="bg-settingsBg bg-opacity-45 rounded-lg"
+					>
+						<Card data={website} />
+					</div>
+				))}
+			</div>
+		</div>
+	);
 }

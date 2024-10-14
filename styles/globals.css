@@ -75,10 +75,51 @@ body {
 	background-repeat: no-repeat;
 	background-size: cover;
 }
-::-webkit-scrollbar {
+/* ::-webkit-scrollbar {
 	display: none;
-}
+} */
 
+@layer utilities {
+	.scrollbar::-webkit-scrollbar {
+		width: 7px;
+		height: 100%;
+		margin-left: 10px;
+		background: #edf0f7;
+		border-radius: 31px;
+		position: relative;
+	}
+
+	.scrollbar::-webkit-scrollbar-track {
+		background: #edf0f7;
+		margin-left: 10px;
+		border-radius: 31px;
+	}
+
+	.scrollbar::-webkit-scrollbar-thumb {
+		background: #2884f4;
+		border-radius: 31px;
+	}
+
+	.scrollbar::-webkit-scrollbar-button:single-button:vertical:decrement {
+		background-color: #edf0f7;
+		display: block;
+		border-left: 3.5px solid transparent;
+		border-right: 3.5px solid transparent;
+		border-bottom: 4px solid #2884f4;
+		border-radius: 31px 31px 0 0;
+		height: 7px;
+	}
+	.scrollbar::-webkit-scrollbar-button:single-button:vertical:increment {
+		background-color: #edf0f7;
+		display: flex;
+
+		border-left: 3.5px solid transparent;
+		border-right: 3.5px solid transparent;
+		border-top: 4px solid #2884f4;
+		border-radius: 0 0 31px 31px;
+		height: 7px;
+	}
+}
 /* font sizes 
 21inch ~ 27inch
 s 18 - 26

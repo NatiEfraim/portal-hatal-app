@@ -2,6 +2,7 @@
 import React, { useState } from "react";
 import AdminButtons from "./AdminButtons";
 import Settings from "@components/Settings/Settings";
+import { admins as adminsData } from "@utils/data";
 
 export default function Admin() {
 	const isAdmin = true;
@@ -12,6 +13,7 @@ export default function Admin() {
 	function openPopup() {
 		setEditMode(true);
 	}
+	const admins = adminsData;
 	return (
 		<>
 			<div className="w-full h-[47px] max-h-[47px]  pl-6">
@@ -22,7 +24,13 @@ export default function Admin() {
 					/>
 				)}
 			</div>
-			{editMode && <Settings closePopup={closePopup} />}
+			{editMode && (
+				<Settings
+					closePopup={closePopup}
+					admins={admins}
+					websites={websites}
+				/>
+			)}
 		</>
 	);
 }

@@ -24,6 +24,7 @@ module.exports = {
 				red: "#DE1E1E",
 			},
 			fontSize: {
+				sm: "18px",
 				base: "20px",
 				m: "24px",
 				ml: "28px",
