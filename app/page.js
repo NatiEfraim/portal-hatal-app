@@ -1,8 +1,10 @@
 import Header from "@components/Header";
 import Hero from "@components/Hero/Hero";
 import Navigation from "@components/Navigation/Navigation";
+import { websites as websitesData } from "@utils/data";
 
 export default async function Home() {
+	const websites = websitesData;
 	return (
 		<div className="w-full h-full  flex flex-col justify-between overflow-y-scroll ">
 			<div className="w-full flex-auto">
@@ -24,7 +26,7 @@ export default async function Home() {
 					className="w-full h-fit"
 					id="navigation"
 				>
-					<Navigation />
+					<Navigation websites={websites} />
 				</section>
 			</div>
 			<footer

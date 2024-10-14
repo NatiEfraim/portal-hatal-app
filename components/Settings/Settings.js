@@ -19,7 +19,7 @@ export default function Settings({ closePopup, rahtal, admins, websites }) {
 			page: General,
 			nameId: "rahtal",
 			data: rahtal,
-			primaryAction: "",
+			primaryAction: () => console.log("clicked"),
 			secondaryAction: closePopup,
 		},
 		{
@@ -29,7 +29,7 @@ export default function Settings({ closePopup, rahtal, admins, websites }) {
 			page: Admins,
 			nameId: "admins",
 			data: admins,
-			primaryAction: "",
+			primaryAction: () => console.log("clicked"),
 			secondaryAction: closePopup,
 		},
 		{
@@ -39,7 +39,7 @@ export default function Settings({ closePopup, rahtal, admins, websites }) {
 			page: Websites,
 			nameId: "websites",
 			data: websites,
-			primaryAction: "",
+			primaryAction: () => console.log("clicked"),
 			secondaryAction: closePopup,
 		},
 	];
@@ -50,10 +50,12 @@ export default function Settings({ closePopup, rahtal, admins, websites }) {
 	return (
 		<div className="absolute inset-0 flex justify-center items-center backdrop-blur-sm  z-50 ">
 			<div className="relative bg-white w-3/4 h-[90%] max-h-[1031px] rounded-2xl shadow-popup flex overflow-hidden ">
-				<X
-					className="w-8 h-8 text-gray absolute left-5 top-5 cursor-pointer"
+				<Button
 					onClick={closePopup}
-				/>
+					className="focus-visible:outline absolute left-5 top-5 !p-0 !rounded-full focus-visible:outline-lightBlue  "
+				>
+					<X className="w-8 h-8 text-gray  outline-none " />
+				</Button>
 				<div className="bg-settingsBg h-full whitespace-nowrap w-full max-w-[356px] text-black px-6 py-6 border-l border-gray">
 					<div className="flex flex-col w-full h-full gap-14">
 						<div className="flex gap-2 items-center leading-none">
@@ -63,11 +65,15 @@ export default function Settings({ closePopup, rahtal, admins, websites }) {
 						<div className="w-full  h-full ">
 							<nav className="flex flex-col gap-6">
 								{sections?.map((section) => (
-									<div
-										className={clsx(" py-3 pr-4 text-dark rounded-lg", {
-											"text-white bg-blue font-medium pointer-events-none":
-												selected === section?.id,
-										})}
+									<button
+										type="button"
+										className={clsx(
+											" py-3 pr-4 text-dark rounded-lg outline-none focus-visible:outline focus-visible:outline-lightBlue",
+											{
+												"text-white bg-blue font-medium pointer-events-none   ":
+													selected === section?.id,
+											}
+										)}
 										key={section?.id}
 										onClick={() => setSelected(section?.id)}
 									>
@@ -75,7 +81,7 @@ export default function Settings({ closePopup, rahtal, admins, websites }) {
 											{section?.icon}
 											<h2 className=" text-m">{section?.title}</h2>
 										</div>
-									</div>
+									</button>
 								))}
 							</nav>
 						</div>

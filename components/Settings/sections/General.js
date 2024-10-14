@@ -19,7 +19,7 @@ export default function General({ rahtal }) {
 				</div>
 				<Input
 					type="text"
-					nameId="full_name"
+					name="full_name"
 					// handleChange={handleChange}
 					// value={""}
 					placeholder='דרגה ושם הרחט"ל'

@@ -19,96 +19,9 @@ import clsx from "clsx";
 import { ChevronsLeft, ChevronsRight } from "lucide-react";
 import { toast } from "react-toastify";
 
-export default function Carousel() {
+export default function Carousel({ websites }) {
 	const [query, setQuery] = useState("");
-	const [slides, setSlides] = useState([
-		{
-			id: 1,
-			title: "1",
-			description: "הנפקת אישורי סיווג לתעשיות",
-			image: "/assets/images/slider/placeholder.png",
-			url: "https://www.google.com",
-		},
-		{
-			id: 2,
-			title: "2",
-			description: "הנפקת אישורי סיווג לתעשיות",
-			image: "/assets/images/slider/placeholder.png",
-			url: "https://www.google.com",
-		},
-		{
-			id: 3,
-			title: "3",
-			description: "הנפקת אישורי סיווג לתעשיות",
-			image: "/assets/images/slider/placeholder.png",
-			url: "https://www.google.com",
-		},
-		{
-			id: 4,
-			title: "4",
-			description: "הנפקת אישורי סיווג לתעשיות",
-			image: "/assets/images/slider/placeholder.png",
-			url: "https://www.google.com",
-		},
-		{
-			id: 5,
-			title: "5",
-			description: "הנפקת אישורי סיווג לתעשיות",
-			image: "/assets/images/slider/placeholder.png",
-			url: "https://www.google.com",
-		},
-		{
-			id: 6,
-			title: "6",
-			description: "הנפקת אישורי סיווג לתעשיות",
-			image: "/assets/images/slider/placeholder.png",
-			url: "https://www.google.com",
-		},
-		{
-			id: 7,
-			title: "7",
-			description: "הנפקת אישורי סיווג לתעשיות",
-			image: "/assets/images/slider/placeholder.png",
-			url: "https://www.google.com",
-		},
-		{
-			id: 8,
-			title: "8",
-			description: "הנפקת אישורי סיווג לתעשיות",
-			image: "/assets/images/slider/placeholder.png",
-			url: "https://www.google.com",
-		},
-		{
-			id: 10,
-			title: "10",
-			description: "הנפקת אישורי סיווג לתעשיות",
-			image: "/assets/images/slider/placeholder.png",
-			url: "https://www.google.com",
-		},
-		{
-			id: 11,
-			title: "11",
-			description: "הנפקת אישורי סיווג לתעשיות",
-			image: "/assets/images/slider/placeholder.png",
-			url: "https://www.google.com",
-		},
-
-		{
-			id: 12,
-			title: "test",
-			description: "הנפקת אישורי סיווג לתעשיות",
-			image: "/assets/images/slider/placeholder.png",
-			url: "https://www.google.com",
-		},
-		{
-			id: 13,
-			title: "13",
-			description: "רועי סחייק ביותר סופר דופר הגדול הטכנולוגית של זרוע הייבשה",
-
-			image: "/assets/images/slider/placeholder.png",
-			url: "https://www.google.com",
-		},
-	]);
+	const [slides, setSlides] = useState(websites);
 	const swiperRef = useRef(null);
 	const initialSlideIndex = Math.floor(slides.length / 2);
 
@@ -135,7 +48,7 @@ export default function Carousel() {
 	}, [query]);
 
 	const cards = slides?.map((slide) => (
-		<SwiperSlide key={slide?.id}>
+		<SwiperSlide key={slide?.uuid}>
 			{({ isActive, isNext, isPrev, isVisible }) => (
 				<Card
 					{...slide}

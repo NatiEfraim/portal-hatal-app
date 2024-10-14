@@ -4,17 +4,17 @@ import Link from "next/link";
 import React from "react";
 
 export default function Card({
-	id,
-	title,
+	uuid,
+	name,
+	link,
+	image_url,
 	description,
-	image,
-	url,
 	className,
 }) {
 	return (
 		<div className="flex  justify-center  shrink-0 shadow-card rounded-2xl bg-white  w-[368px] h-[322px] border border-[#EBEBEB] focus-within:border-lightBlue outline-none">
 			<Link
-				href={url}
+				href={link}
 				target="_blank"
 				className={clsx(
 					"p-6 flex flex-col gap-4 outline-none w-full h-fit",
@@ -26,14 +26,17 @@ export default function Card({
 						alt="card image"
 						width={320}
 						height={146}
-						src={image}
+						src={image_url}
 						className="min-w-[320px] max-w-[320px] w-auto h-auto max-h-[146px]"
 					/>
 				</div>
 				<hr className="text-[#EBEBEB] border-[#EBEBEB]" />
-				<div className="leading-tight w-full  ">
-					<h3 className="text-ml font-bold ">{title}</h3>
-					<p className="text-m  overflow-y-scroll text-ellipsis h-[2lh]">
+				<div className="leading-tight w-full flex flex-col gap-2  ">
+					<h3 className="text-ml font-bold truncate text-right">{name}</h3>
+					<p
+						className="text-m  overflow-y-auto scrollbar scroll-smooth text-ellipsis h-[2lh] leading-none text-right pr-1"
+						dir="ltr"
+					>
 						{description}
 					</p>
 				</div>

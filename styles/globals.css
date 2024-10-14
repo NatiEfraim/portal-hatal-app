@@ -75,12 +75,13 @@ body {
 	background-repeat: no-repeat;
 	background-size: cover;
 }
-/* ::-webkit-scrollbar {
+::-webkit-scrollbar {
 	display: none;
-} */
+}
 
 @layer utilities {
 	.scrollbar::-webkit-scrollbar {
+		display: block;
 		width: 7px;
 		height: 100%;
 		margin-left: 10px;

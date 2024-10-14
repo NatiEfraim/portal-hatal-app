@@ -1,35 +1,3 @@
-// import Admins from "@components/Settings/sections/Admins";
-// import General from "@components/Settings/sections/General";
-// import Websites from "@components/Settings/sections/Websites";
-// import { Link, SlidersHorizontal, UsersRound } from "lucide-react";
-
-// export const settingSections = [
-// 	{
-// 		id: 1,
-// 		title: "כללי",
-// 		icon: <SlidersHorizontal className="w-6 h-6" />,
-// 		page: General,
-// 		primaryAction: "",
-// 		secondaryAction: "",
-// 	},
-// 	{
-// 		id: 2,
-// 		title: "מנהלי מערכת",
-// 		icon: <UsersRound className="w-6 h-6" />,
-// 		page: Admins,
-// 		primaryAction: "",
-// 		secondaryAction: "",
-// 	},
-// 	{
-// 		id: 3,
-// 		title: "ניהול קישורים",
-// 		icon: <Link className="w-6 h-6" />,
-// 		page: Websites,
-// 		primaryAction: "",
-// 		secondaryAction: "",
-// 	},
-// ];
-
 export const admins = [
 	{
 		uuid: "f932c1a1-1ea5-4102-9838-b45802db9de0",
@@ -95,52 +63,52 @@ export const admins = [
 
 export const websites = [
 	{
-		uuid: "39af26e2-392c-42b5-ac3f-dcb91f00cc8e",
+		uuid: "6795d234-9fb7-484e-ad7f-aac52eaff7de",
 		name: "Class",
 		description: "מערכת לניהול אתרים פוריל",
 		link: "https://www.Class.com/",
-		image_url: "http://localhost:8000/storage/constants/placeholder.png",
+		image_url: "http://localhost:8000/storage/constants/websiteplaceholder.svg",
 	},
 	{
-		uuid: "359fbcae-6f16-460f-8da8-c063f423a611",
+		uuid: "68a545a6-ced3-46ed-a8fd-5916fb96511f",
 		name: "Ibiza",
 		description: "מערכת לניהול אתרים פוריל",
 		link: "https://www.Ibiza.com/",
-		image_url: "http://localhost:8000/storage/constants/placeholder.png",
+		image_url: "http://localhost:8000/storage/constants/websiteplaceholder.svg",
 	},
 	{
-		uuid: "bab8a80d-caf2-454c-b5de-58ebb9ec71a8",
+		uuid: "b4e6350f-863f-4b89-a399-23b2df28a035",
 		name: "Inzim",
 		description: "מערכת לניהול אתרים פוריל",
 		link: "https://www.Inzim.com/",
-		image_url: "http://localhost:8000/storage/constants/placeholder.png",
+		image_url: "http://localhost:8000/storage/constants/websiteplaceholder.svg",
 	},
 	{
-		uuid: "fcdf6b9b-9a1e-45f7-8c4a-12ea01ee87c1",
+		uuid: "7ca61fca-7afa-4cca-9ec0-61be3b29d159",
 		name: "Lo yodea",
 		description: "מערכת לניהול אתרים פוריל",
 		link: "https://www.Loyodea.com/",
-		image_url: "http://localhost:8000/storage/constants/placeholder.png",
+		image_url: "http://localhost:8000/storage/constants/websiteplaceholder.svg",
 	},
 	{
-		uuid: "253673be-753a-441b-a306-f4bc19c30791",
+		uuid: "fcedb9ca-506f-4efa-b581-681a0dbfb44b",
 		name: "Ronaldinio",
 		description: "מערכת לניהול אתרים פוריל",
 		link: "https://www.Ronaldinio.com/",
-		image_url: "http://localhost:8000/storage/constants/placeholder.png",
+		image_url: "http://localhost:8000/storage/constants/websiteplaceholder.svg",
 	},
 	{
-		uuid: "207092c9-7ea0-426d-86fa-8c6951b060aa",
+		uuid: "6f448ff4-7939-43fc-89f5-f2e41daa0fd0",
 		name: "Raccoon",
 		description: "מערכת לניהול אתרים פוריל",
 		link: "https://www.Raccoon.com/",
-		image_url: "http://localhost:8000/storage/constants/placeholder.png",
+		image_url: "http://localhost:8000/storage/constants/websiteplaceholder.svg",
 	},
 	{
-		uuid: "90ca9e6d-99b7-4ec0-8265-53fbb2692355",
+		uuid: "986d739a-aeeb-45b2-bf1f-78e985aadd39",
 		name: "Mathematics",
 		description: "מערכת לניהול אתרים פוריל",
 		link: "https://www.Mathematics.com/",
-		image_url: "http://localhost:8000/storage/constants/placeholder.png",
+		image_url: "http://localhost:8000/storage/constants/websiteplaceholder.svg",
 	},
 ];

@@ -20,7 +20,7 @@ export default function Websites({ websites }) {
 					<div
 						key={website?.uuid}
 						dir="rtl"
-						className="bg-settingsBg bg-opacity-45 rounded-lg"
+						className=""
 					>
 						<Card data={website} />
 					</div>

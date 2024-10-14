@@ -2,7 +2,7 @@ import React from "react";
 
 import Carousel from "./Carousel";
 
-export default function Navigation() {
+export default function Navigation({ websites }) {
 	return (
 		<div className=" flex flex-col w-full min-h-[777px]  pb-9 pt-24">
 			<div className="nav__sides-clamp">
@@ -13,7 +13,7 @@ export default function Navigation() {
 				</p>
 			</div>
 			<div className=" w-full flex-1 flex justify-center mt-6  ">
-				<Carousel />
+				<Carousel websites={websites} />
 			</div>
 		</div>
 	);
