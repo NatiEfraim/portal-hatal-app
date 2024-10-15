@@ -2,9 +2,19 @@ import Header from "@components/Header";
 import Hero from "@components/Hero/Hero";
 import Navigation from "@components/Navigation/Navigation";
 import { websites as websitesData } from "@utils/data";
+import axios from "./lib/axios";
 
 export default async function Home() {
-	const websites = websitesData;
+	let websites = [];
+
+	try {
+		const response = await axios.get("/websites");
+		console.log("response", response);
+
+		websites = response?.data ?? [];
+	} catch (error) {
+		console.error("Error fetching websites:", error);
+	}
 	return (
 		<div className="w-full h-full  flex flex-col justify-between overflow-y-scroll ">
 			<div className="w-full flex-auto">
