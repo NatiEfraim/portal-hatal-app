@@ -10,7 +10,7 @@ import Websites from "./sections/Websites";
 
 export default function Settings({ closePopup, rahtal, admins, websites }) {
 	const [selected, setSelected] = useState(1);
-	const [hasChanges, setHasChanges] = useState(false);
+
 	const sections = [
 		{
 			id: 1,
@@ -19,8 +19,6 @@ export default function Settings({ closePopup, rahtal, admins, websites }) {
 			page: General,
 			nameId: "rahtal",
 			data: rahtal,
-			primaryAction: () => console.log("clicked"),
-			secondaryAction: closePopup,
 		},
 		{
 			id: 2,
@@ -29,8 +27,6 @@ export default function Settings({ closePopup, rahtal, admins, websites }) {
 			page: Admins,
 			nameId: "admins",
 			data: admins,
-			primaryAction: () => console.log("clicked"),
-			secondaryAction: closePopup,
 		},
 		{
 			id: 3,
@@ -39,11 +35,8 @@ export default function Settings({ closePopup, rahtal, admins, websites }) {
 			page: Websites,
 			nameId: "websites",
 			data: websites,
-			primaryAction: () => console.log("clicked"),
-			secondaryAction: closePopup,
 		},
 	];
-	console.log("sections", sections);
 
 	const selectedSection = sections?.find((section) => section?.id === selected);
 
@@ -95,25 +88,10 @@ export default function Settings({ closePopup, rahtal, admins, websites }) {
 						<div className="flex-1">
 							{selected && (
 								<selectedSection.page
-									setHasChanges={setHasChanges}
 									{...{ [selectedSection?.nameId]: selectedSection?.data }}
+									closePopup={closePopup}
 								/>
 							)}
-						</div>
-						<div className="flex gap-2 justify-end mt-5 pb-2">
-							<Button
-								className="text-lightGray border-[1.5px] border-[#F1F1F1] bg-white  text-m font-medium hover:brightness-95 transition-all duration-500 ease "
-								onClick={selectedSection?.secondaryAction}
-							>
-								ביטול
-							</Button>
-							<Button
-								disabled={!hasChanges}
-								className="text-white bg-blue text-m font-medium hover:brightness-90 transition-all duration-500 ease "
-								onClick={selectedSection?.primaryAction}
-							>
-								שמור שינויים
-							</Button>
 						</div>
 					</div>
 				</section>

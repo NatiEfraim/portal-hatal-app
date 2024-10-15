@@ -29,8 +29,8 @@ export default function Carousel({ websites }) {
 	function searchSlide(query) {
 		const matchingSlide = slides.findIndex(
 			(slide) =>
-				slide.title.toLowerCase().includes(query.toLowerCase()) ||
-				slide.description.toLowerCase().includes(query.toLowerCase())
+				slide?.name?.toLowerCase()?.includes(query?.toLowerCase()) ||
+				slide?.description?.toLowerCase()?.includes(query?.toLowerCase())
 		);
 
 		if (matchingSlide !== -1) {
@@ -45,8 +45,9 @@ export default function Carousel({ websites }) {
 	}
 	useEffect(() => {
 		if (!query) return;
+
 		searchSlide(query);
-	}, [query]);
+	}, [query, searchSlide]);
 
 	const content =
 		slides && slides.length !== 0 ? (

@@ -4,10 +4,15 @@ import Image from "next/image";
 import Admin from "./Admin";
 import Link from "next/link";
 
-export default function Hero() {
+export default function Hero({ admins, websites, rahtal }) {
 	return (
 		<div className="w-full h-full flex flex-col text-white pt-6 hero__gap-clamp  screenS:gap-14">
-			<Admin />
+			<Admin
+				isAdmin={true}
+				admins={admins}
+				websites={websites}
+				rahtal={rahtal}
+			/>
 			<div className="hero__sides-clamp  flex justify-between  h-full screenFold:h-auto ">
 				<div className="flex flex-col screenFold:justify-between gap-10 screenFold:gap-5 screenFold:w-[63%]">
 					<div className="flex flex-col gap-5">
@@ -35,7 +40,7 @@ export default function Hero() {
 					<div className=" flex justify-start items-center ">
 						<Link
 							href="#navigation"
-							className="flex items-center justify-center text-center font-main  rounded-lg  disabled:opacity-30 disabled:cursor-not-allowed  cursor-pointer focus-visible:outline-lightBlue outline-offset-1  outline-none bg-blue font-medium base__m-clamp screenXS:py-3 screenXS:px-6 px-4 py-2 gap-2 hover:brightness-90 transition-all duration-500 ease "
+							className="flex items-center justify-center text-center font-main  rounded-lg  disabled:opacity-30 disabled:cursor-not-allowed  cursor-pointer focus-visible:outline-lightBlue outline-offset-1  outline-none bg-blue font-medium base__m-clamp screenXS:py-3 screenXS:px-6 px-4 py-2 gap-2 hover:brightness-90 transition-brightness duration-500 ease "
 						>
 							אתרים וקישורים שימושיים
 							<Image

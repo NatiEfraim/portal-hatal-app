@@ -112,3 +112,9 @@ export const websites = [
 		image_url: "http://localhost:8000/storage/constants/websiteplaceholder.svg",
 	},
 ];
+
+export const rahtal = {
+	uuid: "6dd82965-32b4-4fdf-8c3b-f4b8bc22adff",
+	full_name: 'סא"ל ניצנית נדב',
+	image_url: "http://localhost:8000/storage/constants/rahtalplaceholder.svg",
+};

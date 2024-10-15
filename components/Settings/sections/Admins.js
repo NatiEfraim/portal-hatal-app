@@ -2,10 +2,11 @@ import Button from "@components/ui/Button";
 import Item from "@components/Settings/Item";
 import Search from "@components/ui/Search";
 import { UserPlus } from "lucide-react";
+import { useState } from "react";
+import SettingsActions from "@components/ui/SettingsActions";
 
 export default function Admins({ admins }) {
-	console.log("admins", admins);
-
+	const [adminsData, setAdminsData] = useState(admins);
 	return (
 		<div className="h-full flex flex-col gap-11">
 			<div className="flex gap-2">
@@ -28,6 +29,7 @@ export default function Admins({ admins }) {
 					</div>
 				))}
 			</div>
+			<SettingsActions />
 		</div>
 	);
 }

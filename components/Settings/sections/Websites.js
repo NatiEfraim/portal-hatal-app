@@ -2,8 +2,11 @@ import Button from "@components/ui/Button";
 import Search from "@components/ui/Search";
 import { CirclePlus } from "lucide-react";
 import Card from "../Card";
+import { useState } from "react";
+import SettingsActions from "@components/ui/SettingsActions";
 
 export default function Websites({ websites }) {
+	const [websitesData, setWebsitesData] = useState(websites);
 	return (
 		<div className="h-full flex flex-col gap-11">
 			<div className="flex gap-2">
@@ -26,6 +29,7 @@ export default function Websites({ websites }) {
 					</div>
 				))}
 			</div>
+			<SettingsActions />
 		</div>
 	);
 }

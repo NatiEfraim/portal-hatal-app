@@ -1,20 +1,31 @@
 import Header from "@components/Header";
 import Hero from "@components/Hero/Hero";
 import Navigation from "@components/Navigation/Navigation";
-import { websites as websitesData } from "@utils/data";
 import axios from "./lib/axios";
+import {
+	admins as adminsData,
+	websites as websitesData,
+	rahtal as rahtalData,
+} from "@utils/data";
 
 export default async function Home() {
-	let websites = [];
+	// let websites = [];
+	// async function getWebsites() {
+	// 	try {
+	// 		const response = await axios.get("/websites");
+	// 		console.log("response", response);
 
-	try {
-		const response = await axios.get("/websites");
-		console.log("response", response);
+	// 		return response?.data ?? [];
+	// 	} catch (error) {
+	// 		console.error("Error fetching websites:", error);
+	// 		return []; // Fallback in case of error
+	// 	}
+	// }
+	// websites = await getWebsites();
+	const rahtal = rahtalData;
+	const websites = websitesData;
+	const admins = adminsData;
 
-		websites = response?.data ?? [];
-	} catch (error) {
-		console.error("Error fetching websites:", error);
-	}
 	return (
 		<div className="w-full h-full  flex flex-col justify-between overflow-y-scroll ">
 			<div className="w-full flex-auto">
@@ -28,7 +39,11 @@ export default async function Home() {
 					</header>
 
 					<section className="w-full flex-1">
-						<Hero />
+						<Hero
+							admins={admins}
+							websites={websites}
+							rahtal={rahtal}
+						/>
 					</section>
 				</div>
 
