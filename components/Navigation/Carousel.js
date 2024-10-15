@@ -18,6 +18,7 @@ import Search from "@components/ui/Search";
 import clsx from "clsx";
 import { ChevronsLeft, ChevronsRight } from "lucide-react";
 import { toast } from "react-toastify";
+import Image from "next/image";
 
 export default function Carousel({ websites }) {
 	const [query, setQuery] = useState("");
@@ -47,20 +48,35 @@ export default function Carousel({ websites }) {
 		searchSlide(query);
 	}, [query]);
 
-	const cards = slides?.map((slide) => (
-		<SwiperSlide key={slide?.uuid}>
-			{({ isActive, isNext, isPrev, isVisible }) => (
-				<Card
-					{...slide}
-					className={clsx("", {
-						"opacity-100": isActive,
-						"opacity-80": isNext || isPrev,
-						"opacity-60 ": !isActive && !isNext && !isPrev,
-					})}
+	const content =
+		slides && slides.length !== 0 ? (
+			slides?.map((slide) => (
+				<SwiperSlide key={slide?.uuid}>
+					{({ isActive, isNext, isPrev, isVisible }) => (
+						<Card
+							{...slide}
+							className={clsx("", {
+								"opacity-100": isActive,
+								"opacity-80": isNext || isPrev,
+								"opacity-60 ": !isActive && !isNext && !isPrev,
+							})}
+						/>
+					)}
+				</SwiperSlide>
+			))
+		) : (
+			<div className="w-full flex flex-col items-center gap-2 justify-center">
+				<Image
+					src={"/assets/images/notFound.svg"}
+					width={677}
+					height={450}
+					alt="notFound image"
+					className="w-[500px] h-auto "
+					priority
 				/>
-			)}
-		</SwiperSlide>
-	));
+				<span className="text-m">לא נמצאו אתרים</span>
+			</div>
+		);
 	return (
 		<div className="relative w-full h-full flex flex-col gap-14">
 			<div className="w-full screenFold:w-1/2 nav__sides-clamp">
@@ -99,7 +115,7 @@ export default function Carousel({ websites }) {
 					}}
 					pagination={{ el: ".swiper-pagination", clickable: true }}
 				>
-					{cards}
+					{content}
 					<div className="swiper-controller">
 						{/* right */}
 						<div
