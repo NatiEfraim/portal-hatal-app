@@ -5,7 +5,7 @@ import Card from "../Card";
 import { useState } from "react";
 import SettingsActions from "@components/ui/SettingsActions";
 
-export default function Websites({ websites }) {
+export default function Websites({ websites, closePopup }) {
 	const [websitesData, setWebsitesData] = useState(websites);
 	return (
 		<div className="h-full flex flex-col gap-11">
@@ -29,7 +29,11 @@ export default function Websites({ websites }) {
 					</div>
 				))}
 			</div>
-			<SettingsActions />
+			<SettingsActions
+			// hasChanges={hasChanges}
+			// primaryAction={primaryAction}
+			// secondaryAction={secondaryAction}
+			/>
 		</div>
 	);
 }

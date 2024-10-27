@@ -5,7 +5,7 @@ import { UserPlus } from "lucide-react";
 import { useState } from "react";
 import SettingsActions from "@components/ui/SettingsActions";
 
-export default function Admins({ admins }) {
+export default function Admins({ admins, closePopup }) {
 	const [adminsData, setAdminsData] = useState(admins);
 	return (
 		<div className="h-full flex flex-col gap-11">
@@ -29,7 +29,11 @@ export default function Admins({ admins }) {
 					</div>
 				))}
 			</div>
-			<SettingsActions />
+			<SettingsActions
+			// hasChanges={hasChanges}
+			// primaryAction={primaryAction}
+			// secondaryAction={secondaryAction}
+			/>
 		</div>
 	);
 }
