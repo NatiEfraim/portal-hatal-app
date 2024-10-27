@@ -6,7 +6,7 @@ import Link from "next/link";
 
 export default function Hero({ admins, websites, rahtal }) {
 	return (
-		<div className="w-full h-full flex flex-col text-white pt-6 hero__gap-clamp  screenS:gap-14 text-shadow">
+		<div className="w-full h-full flex flex-col text-white pt-6 hero__gap-clamp  screenS:gap-14 ">
 			<Admin
 				isAdmin={true}
 				admins={admins}
@@ -17,11 +17,11 @@ export default function Hero({ admins, websites, rahtal }) {
 				<div className="flex flex-col screenFold:justify-between gap-10 screenFold:gap-5 screenFold:w-[63%]">
 					<div className="flex flex-col gap-5">
 						<div>
-							<h1 className=" lg__2xl-clamp font-bold whitespace-normal screenFold:whitespace-nowrap ">
+							<h1 className=" lg__2xl-clamp font-bold whitespace-normal screenFold:whitespace-nowrap  ">
 								ייעוד החטיבה הטכנולוגית
 							</h1>
 
-							<p className=" base__m-clamp  ">
+							<p className=" base__m-clamp text-shadow ">
 								להוות גוף טכנולוגי היוזם, מפתח ומאשר אמל״ח רב מימדי לכוחות היבשה
 								בהתאם לצרכים המבצעיים ואחראי על מוכנות ואורך נשימה של משקי היבשה
 								לשם יצירת
@@ -31,7 +31,7 @@ export default function Hero({ admins, websites, rahtal }) {
 							<h2 className="text-lightBlue ml__lg-clamp font-semibold whitespace-normal screenFold:whitespace-nowrap">
 								עליונות טכנולוגית בשדה הקרב
 							</h2>
-							<p className="base__m-clamp">
+							<p className="base__m-clamp text-shadow">
 								להוות גוף טכנולוגי ורגולטור למערכות מידע, DATA SCIENCE ובינה
 								מלאכותית באט״ל ובזרוע היבשה.
 							</p>
@@ -62,8 +62,10 @@ export default function Hero({ admins, websites, rahtal }) {
 						className="hero__image-clamp  shrink-0 shadow-hero "
 					/>
 					<div className="flex flex-col text-center items-center justify-center ">
-						<h3 className="text-ml font-semibold">{rahtal?.full_name}</h3>
-						<span className="text-base">ראש החט״ל</span>
+						<h3 className="text-ml font-semibold text-shadow">
+							{rahtal?.full_name}
+						</h3>
+						<span className="text-base text-shadow">ראש החט״ל</span>
 					</div>
 				</div>
 			</div>
