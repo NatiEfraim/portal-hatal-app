@@ -16,10 +16,10 @@ axios.interceptors.response.use(
 	},
 	(error) => {
 		if (error?.code === "ERR_NETWORK") {
-			// window.location.replace("/login");
+			window.location.replace("/");
 		}
 		if (error?.response?.status === 401) {
-			// window.location.replace("/login");
+			window.location.replace("/");
 		}
 		return Promise.reject(error);
 	}
