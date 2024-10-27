@@ -33,7 +33,7 @@ export default function Admin({ isAdmin, websites, admins, rahtal }) {
 
 	return (
 		<>
-			<div className="w-full h-[47px] max-h-[47px]  pl-6">
+			<div className="w-full h-[50px] max-h-[50px]  pl-6">
 				{isAdmin && (
 					<AdminButtons
 						editMode={editMode}
@@ -42,7 +42,10 @@ export default function Admin({ isAdmin, websites, admins, rahtal }) {
 				)}
 			</div>
 			{editMode && (
-				<div ref={settingsRef}>
+				<div
+					className="absolute inset-0 flex justify-center items-center backdrop-blur-sm  z-50 "
+					ref={settingsRef}
+				>
 					<Settings
 						closePopup={closePopup}
 						admins={admins}
