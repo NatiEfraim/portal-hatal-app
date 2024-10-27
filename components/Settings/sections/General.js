@@ -1,32 +1,59 @@
 import Button from "@components/ui/Button";
 import Input from "@components/ui/Input";
 import SettingsActions from "@components/ui/SettingsActions";
+import axios from "axios";
 import { ArrowLeftRight, Trash2 } from "lucide-react";
 import Image from "next/image";
 import { useEffect, useState } from "react";
+import { toast } from "react-toastify";
 
 export default function General({ rahtal, closePopup }) {
-	const [data, setData] = useState(rahtal);
+	const initialData = {
+		...rahtal,
+		display_image: rahtal?.image_url,
+	};
+	const [data, setData] = useState(initialData);
 	const [errors, setErrors] = useState({});
 	const [hasChanges, setHasChanges] = useState(false);
-	useEffect(() => {
-		console.log("data", JSON.stringify(data));
-		console.log("initial data", JSON.stringify(rahtal));
+	async function updateRahtal(data) {
+		const formData = new FormData();
+		formData.append("full_name", data?.full_name);
+		formData.append("image_url", data?.image_url);
 
-		const hasChanges = JSON.stringify(data) === JSON.stringify(rahtal);
+		try {
+			const response = axios.post(`/rahtal/${data?.uuid}`, formData);
+		} catch (error) {
+			console.log("updateRahtalError", error);
+
+			toast.error(error);
+		}
+	}
+	useEffect(() => {
+		console.log("data", data);
+		console.log("initial data", initialData);
+
+		const hasChanges = JSON.stringify(data) === JSON.stringify(initialData);
 		setHasChanges(!hasChanges);
-	}, [data, rahtal]);
+	}, [data, initialData]);
 
 	function handleInputChange(event) {
 		const { name, value } = event?.target;
 		setData((prevData) => ({ ...prevData, [name]: value }));
 	}
-	function primaryAction() {}
+	// TODO: finish this
+	function primaryAction() {
+		// check for errors
+
+		// if no errors
+		if (true) {
+			updateRahtal(data);
+		}
+	}
 	function secondaryAction() {
 		if (!hasChanges) {
 			closePopup();
 		} else {
-			setData(rahtal);
+			setData(initialData);
 			setHasChanges(false);
 		}
 	}
@@ -36,15 +63,20 @@ export default function General({ rahtal, closePopup }) {
 		console.log("file", file);
 
 		if (file) {
+			setData((prevData) => ({ ...prevData, image_url: file }));
 			const imageUrl = URL.createObjectURL(file);
 			console.log("imageUrl", imageUrl);
 
-			setData((prevData) => ({ ...prevData, image_url: imageUrl }));
+			setData((prevData) => ({ ...prevData, display_image: imageUrl }));
 		}
 	}
 
 	function handleDelete() {
-		setData((prevData) => ({ ...prevData, image_url: "" }));
+		setData((prevData) => ({
+			...prevData,
+			image_url: "",
+			display_image: "/assets/images/settings_rahtal-placeholder.png",
+		}));
 	}
 	return (
 		<div className="flex flex-col gap-12">
@@ -85,11 +117,9 @@ export default function General({ rahtal, closePopup }) {
 						alt="rahtal image"
 						width={338}
 						height={374}
-						src={
-							data?.image_url ||
-							"/assets/images/settings_rahtal-placeholder.png"
-						}
-						className="w-[338px] h-[374px] !shrink-0 pointer-events-none"
+						draggable={false}
+						src={data?.display_image}
+						className="w-[338px] h-[374px] !shrink-0 "
 					/>
 				</div>
 				<div className="flex gap-2">
@@ -109,7 +139,7 @@ export default function General({ rahtal, closePopup }) {
 					<Button
 						onClick={handleDelete}
 						disabled={!data?.image_url}
-						className="gap-2 bg-[#FFF0F0] disabled:bg-red disabled:text-white disabled:transition-none text-red text-base font-medium hover:bg-red hover:text-white transition-colors duration-500 ease "
+						className="gap-2 bg-[#FFF0F0] disabled:opacity-60  text-red text-base font-medium hover:bg-red hover:text-white transition-colors duration-500 ease "
 					>
 						<Trash2 className="w-6 h-6" /> מחיקת תמונה
 					</Button>

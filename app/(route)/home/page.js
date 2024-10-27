@@ -1,3 +1,5 @@
+"use server";
+import axios from "@app/lib/axios";
 import Header from "@components/Header";
 import Hero from "@components/Hero/Hero";
 import Navigation from "@components/Navigation/Navigation";
@@ -7,6 +9,7 @@ import {
 	websites as websitesData,
 	rahtal as rahtalData,
 } from "@utils/data";
+import { toast } from "react-toastify";
 
 export default async function HomePage() {
 	const rahtal = rahtalData;
