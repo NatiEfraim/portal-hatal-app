@@ -41,61 +41,59 @@ export default function Settings({ closePopup, rahtal, admins, websites }) {
 	const selectedSection = sections?.find((section) => section?.id === selected);
 
 	return (
-		<div className="absolute inset-0 flex justify-center items-center backdrop-blur-sm  z-50 ">
-			<div className="relative bg-white w-3/4 h-[90%] max-h-[1031px] rounded-2xl shadow-popup flex overflow-hidden ">
-				<Button
-					onClick={closePopup}
-					className="focus-visible:outline absolute left-5 top-5 !p-0 !rounded-full focus-visible:outline-lightBlue  "
-				>
-					<X className="w-8 h-8 text-gray  outline-none " />
-				</Button>
-				<div className="bg-settingsBg h-full whitespace-nowrap w-full max-w-[356px] text-black px-6 py-6 border-l border-gray">
-					<div className="flex flex-col w-full h-full gap-14">
-						<div className="flex gap-2 items-center leading-none">
-							<SettingsIcon className="w-8 h-8" />
-							<h1 className="font-semibold text-dark text-lg">הגדרות</h1>
-						</div>
-						<div className="w-full  h-full ">
-							<nav className="flex flex-col gap-6">
-								{sections?.map((section) => (
-									<button
-										type="button"
-										className={clsx(
-											" py-3 pr-4 text-dark rounded-lg outline-none focus-visible:outline focus-visible:outline-lightBlue",
-											{
-												"text-white bg-blue font-medium pointer-events-none   ":
-													selected === section?.id,
-											}
-										)}
-										key={section?.id}
-										onClick={() => setSelected(section?.id)}
-									>
-										<div className="flex items-center gap-2 cursor-pointer ">
-											{section?.icon}
-											<h2 className=" text-m">{section?.title}</h2>
-										</div>
-									</button>
-								))}
-							</nav>
-						</div>
+		<div className="relative bg-white w-3/4 h-[90%] max-h-[1031px] rounded-2xl shadow-popup flex overflow-hidden ">
+			<Button
+				onClick={closePopup}
+				className="focus-visible:outline absolute left-5 top-5 !p-0 !rounded-full focus-visible:outline-lightBlue  "
+			>
+				<X className="w-8 h-8 text-gray  outline-none " />
+			</Button>
+			<div className="bg-settingsBg h-full whitespace-nowrap w-full max-w-[356px] text-black px-6 py-6 border-l border-gray">
+				<div className="flex flex-col w-full h-full gap-14">
+					<div className="flex gap-2 items-center leading-none">
+						<SettingsIcon className="w-8 h-8" />
+						<h1 className="font-semibold text-dark text-lg">הגדרות</h1>
+					</div>
+					<div className="w-full  h-full ">
+						<nav className="flex flex-col gap-6">
+							{sections?.map((section) => (
+								<button
+									type="button"
+									className={clsx(
+										" py-3 pr-4 text-dark rounded-lg outline-none focus-visible:outline focus-visible:outline-lightBlue",
+										{
+											"text-white bg-blue font-medium pointer-events-none   ":
+												selected === section?.id,
+										}
+									)}
+									key={section?.id}
+									onClick={() => setSelected(section?.id)}
+								>
+									<div className="flex items-center gap-2 cursor-pointer ">
+										{section?.icon}
+										<h2 className=" text-m">{section?.title}</h2>
+									</div>
+								</button>
+							))}
+						</nav>
 					</div>
 				</div>
-				<section className="text-dark w-full h-full p-12 pb-10  max-h-[1031px] scroll overflow-y-auto">
-					<div className="w-full h-full flex flex-col justify-between">
-						<h2 className="text-lg text-dark font-semibold mb-12">
-							{selectedSection?.title}
-						</h2>
-						<div className="flex-1">
-							{selected && (
-								<selectedSection.page
-									{...{ [selectedSection?.nameId]: selectedSection?.data }}
-									closePopup={closePopup}
-								/>
-							)}
-						</div>
-					</div>
-				</section>
 			</div>
+			<section className="text-dark w-full h-full p-12 pb-10  max-h-[1031px] scroll overflow-y-auto">
+				<div className="w-full h-full flex flex-col justify-between">
+					<h2 className="text-lg text-dark font-semibold mb-12">
+						{selectedSection?.title}
+					</h2>
+					<div className="flex-1">
+						{selected && (
+							<selectedSection.page
+								{...{ [selectedSection?.nameId]: selectedSection?.data }}
+								closePopup={closePopup}
+							/>
+						)}
+					</div>
+				</div>
+			</section>
 		</div>
 	);
 }
