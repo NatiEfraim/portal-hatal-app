@@ -6,7 +6,7 @@ import Link from "next/link";
 
 export default function Hero({ admins, websites, rahtal }) {
 	return (
-		<div className="w-full h-full flex flex-col text-white pt-6 hero__gap-clamp  screenS:gap-14">
+		<div className="w-full h-full flex flex-col text-white pt-6 hero__gap-clamp  screenS:gap-14 text-shadow">
 			<Admin
 				isAdmin={true}
 				admins={admins}
@@ -58,11 +58,11 @@ export default function Hero({ admins, websites, rahtal }) {
 						alt="hero image"
 						width={400}
 						height={477}
-						src="/assets/images/hero-placeholder.png"
+						src={rahtal?.image_url}
 						className="hero__image-clamp  shrink-0 shadow-hero "
 					/>
 					<div className="flex flex-col text-center items-center justify-center ">
-						<h3 className="text-ml font-semibold">תא״ל ישראל ישראלי</h3>
+						<h3 className="text-ml font-semibold">{rahtal?.full_name}</h3>
 						<span className="text-base">ראש החט״ל</span>
 					</div>
 				</div>
