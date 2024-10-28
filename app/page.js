@@ -1,7 +1,24 @@
-import axios from "./lib/axios";
+"use client";
+import Loader from "@components/ui/Loader";
+import useAuth from "./hooks/useAuth";
 
-export default async function Home() {
+import { useEffect, useState } from "react";
+import { useRouter } from "next/navigation";
+
+export default function Home() {
+	const { user, login } = useAuth({ middleware: "guest" });
+	const [errors, setErrors] = useState();
+	const router = useRouter();
+	useEffect(() => {
+		if (user) {
+			router.push("/home");
+		} else {
+			login(setErrors, { personal_id: "123456789" });
+		}
+	}, [user, login, router]);
 	return (
-		<div className="w-full h-full  flex flex-col justify-between overflow-y-scroll "></div>
+		<div className="w-full h-full  flex flex-col justify-between overflow-y-scroll ">
+			<Loader errors={errors} />
+		</div>
 	);
 }
