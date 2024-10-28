@@ -4,21 +4,41 @@ import SettingsActions from "@components/ui/SettingsActions";
 import axios from "axios";
 import { ArrowLeftRight, Trash2 } from "lucide-react";
 import Image from "next/image";
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { toast } from "react-toastify";
 
 export default function General({ rahtal, closePopup }) {
-	const initialData = {
-		...rahtal,
-		display_image: rahtal?.image_url,
-	};
+	const initialData = useMemo(
+		() => ({
+			...rahtal,
+			display_image: rahtal?.image_url,
+		}),
+		[rahtal]
+	);
 	const [data, setData] = useState(initialData);
-	const [errors, setErrors] = useState({});
+
 	const [hasChanges, setHasChanges] = useState(false);
-	async function updateRahtal(data) {
+	const fileInputRef = useRef(null);
+	// TODO: create GetRahtal, move it to parent and call it after updating
+	// async function getRahtal() {
+	// 	const formData = new FormData();
+	// 	for (const key in changedData) {
+	// 		formData.append(key, changedData[key]);
+	// 	}
+
+	// 	try {
+	// 		const response = axios.post(`/rahtal/${data?.uuid}`, formData);
+	// 	} catch (error) {
+	// 		console.log("updateRahtalError", error);
+
+	// 		toast.error(error);
+	// 	}
+	// }
+	async function updateRahtal(changedData) {
 		const formData = new FormData();
-		formData.append("full_name", data?.full_name);
-		formData.append("image_url", data?.image_url);
+		for (const key in changedData) {
+			formData.append(key, changedData[key]);
+		}
 
 		try {
 			const response = axios.post(`/rahtal/${data?.uuid}`, formData);
@@ -28,10 +48,8 @@ export default function General({ rahtal, closePopup }) {
 			toast.error(error);
 		}
 	}
-	useEffect(() => {
-		console.log("data", data);
-		console.log("initial data", initialData);
 
+	useEffect(() => {
 		const hasChanges = JSON.stringify(data) === JSON.stringify(initialData);
 		setHasChanges(!hasChanges);
 	}, [data, initialData]);
@@ -41,12 +59,20 @@ export default function General({ rahtal, closePopup }) {
 		setData((prevData) => ({ ...prevData, [name]: value }));
 	}
 	// TODO: finish this
+	function getChangedData() {
+		const changedData = {};
+		["image_url", "full_name"].forEach((key) => {
+			if (data[key] !== initialData[key]) {
+				changedData[key] = data[key];
+			}
+		});
+		return changedData;
+	}
 	function primaryAction() {
-		// check for errors
+		const changedData = getChangedData();
 
-		// if no errors
-		if (true) {
-			updateRahtal(data);
+		if (Object.keys(changedData).length > 0) {
+			updateRahtal(changedData);
 		}
 	}
 	function secondaryAction() {
@@ -60,7 +86,6 @@ export default function General({ rahtal, closePopup }) {
 	// Rahtal image actions
 	function handleAdd(event) {
 		const file = event.target.files[0];
-		console.log("file", file);
 
 		if (file) {
 			setData((prevData) => ({ ...prevData, image_url: file }));
@@ -77,6 +102,9 @@ export default function General({ rahtal, closePopup }) {
 			image_url: "",
 			display_image: "/assets/images/settings_rahtal-placeholder.png",
 		}));
+		if (fileInputRef.current) {
+			fileInputRef.current.value = "";
+		}
 	}
 	return (
 		<div className="flex flex-col gap-12">
@@ -97,29 +125,24 @@ export default function General({ rahtal, closePopup }) {
 						name="full_name"
 						handleChange={handleInputChange}
 						value={data?.full_name}
-						setErrors={setErrors}
-						errors={errors}
 						placeholder='דרגה ושם הרחט"ל'
-						required={true}
+						required={false}
 						validate={false}
 						disabled={false}
 						className="text-m !w-3/4"
 					/>
-					<p className="text-red text-sm font-medium leading-none h-5 min-h-5 whitespace-nowrap">
-						{errors["full_name"]}
-					</p>
 				</div>
 			</div>
 			<div className="flex flex-col gap-4 ">
 				<div className="flex flex-col gap-4 shrink-0">
-					<p className="text-lightGray text-base">תמונת הרחט״ל</p>
+					<p className="text-lightGray text-base">תמונת הרחט"ל</p>
 					<Image
 						alt="rahtal image"
 						width={338}
 						height={374}
 						draggable={false}
 						src={data?.display_image}
-						className="w-[338px] h-[374px] !shrink-0 "
+						className="w-[338px] h-[374px] !shrink-0 rounded-lg "
 					/>
 				</div>
 				<div className="flex gap-2">
@@ -129,6 +152,7 @@ export default function General({ rahtal, closePopup }) {
 					>
 						<ArrowLeftRight className="w-6 h-6" /> החלפת תמונה
 						<input
+							ref={fileInputRef}
 							type="file"
 							id="image_url"
 							onChange={handleAdd}
@@ -146,6 +170,8 @@ export default function General({ rahtal, closePopup }) {
 				</div>
 			</div>
 			<SettingsActions
+				// TODO: check what the intended behaivor should be
+				isDisabled={!hasChanges}
 				hasChanges={hasChanges}
 				primaryAction={primaryAction}
 				secondaryAction={secondaryAction}
