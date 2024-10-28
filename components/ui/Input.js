@@ -44,7 +44,7 @@ export default function Input({
 				className={clsx(
 					"border border-blue focus-visible:outline focus-visible:outline-lightBlue -outline-offset-1 rounded-lg w-full outline-none  px-6 py-2 placeholder:font-normal placeholder:text-m leading-none",
 					className,
-					{ "outline-red": errors[name] }
+					{ "outline-red": errors?.name }
 				)}
 				autoComplete="off"
 			/>
