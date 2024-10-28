@@ -26,28 +26,27 @@ export default function Carousel({ websites }) {
 	const swiperRef = useRef(null);
 	const initialSlideIndex = Math.floor(slides.length / 2);
 
-	function searchSlide(query) {
-		const matchingSlide = slides.findIndex(
-			(slide) =>
-				slide?.name?.toLowerCase()?.includes(query?.toLowerCase()) ||
-				slide?.description?.toLowerCase()?.includes(query?.toLowerCase())
-		);
-
-		if (matchingSlide !== -1) {
-			swiperRef.current.slideToLoop(matchingSlide, 1000, true);
-			return;
-		}
-		if (!toast.isActive("searchNotFound")) {
-			toast.error("לא נמצא אתר", {
-				toastId: "searchNotFound",
-			});
-		}
-	}
 	useEffect(() => {
 		if (!query) return;
+		function searchSlide(query) {
+			const matchingSlide = slides.findIndex(
+				(slide) =>
+					slide?.name?.toLowerCase()?.includes(query?.toLowerCase()) ||
+					slide?.description?.toLowerCase()?.includes(query?.toLowerCase())
+			);
 
+			if (matchingSlide !== -1) {
+				swiperRef.current.slideToLoop(matchingSlide, 1000, true);
+				return;
+			}
+			if (!toast.isActive("searchNotFound")) {
+				toast.error("לא נמצא אתר", {
+					toastId: "searchNotFound",
+				});
+			}
+		}
 		searchSlide(query);
-	}, [query, searchSlide]);
+	}, [query, slides]);
 
 	const content =
 		slides && slides.length !== 0 ? (
@@ -114,10 +113,14 @@ export default function Carousel({ websites }) {
 						modifier: 2,
 						slideShadows: false,
 					}}
-					pagination={{ el: ".swiper-pagination", clickable: true }}
+					pagination={{
+						el: ".swiper-pagination",
+						clickable: true,
+						dynamicBullets: true,
+					}}
 				>
 					{content}
-					<div className="swiper-controller">
+					<div className="swiper-controller w-full h-full">
 						{/* right */}
 						<div
 							className="swiper-button-prev outline-none  group"
@@ -128,9 +131,11 @@ export default function Carousel({ websites }) {
 							}}
 							tabIndex={0}
 						>
-							<ChevronsRight className="w-full h-full text-[#D3D3D3] hover:text-blue active:brightness-75 transition-all duration-200 ease-in-out !transform-none group-focus-visible:text-lightBlue " />
+							<ChevronsRight className="w-full h-full text-[#D3D3D3] hover:text-blue active:brightness-75 transition duration-200 ease-in-out !transform-none group-focus-visible:text-lightBlue " />
 						</div>
-						<div className="swiper-pagination" />
+
+						<div className="swiper-pagination " />
+
 						{/* left */}
 						<div
 							className="swiper-button-next  outline-none group "
@@ -141,7 +146,7 @@ export default function Carousel({ websites }) {
 								}
 							}}
 						>
-							<ChevronsLeft className="w-full h-full text-[#D3D3D3] hover:text-blue active:brightness-75 transition-all duration-200 ease-in-out !transform-none group-focus-visible:text-lightBlue " />
+							<ChevronsLeft className="w-full h-full text-[#D3D3D3] hover:text-blue active:brightness-75 transition duration-200 ease-in-out !transform-none group-focus-visible:text-lightBlue " />
 						</div>
 					</div>
 				</Swiper>
