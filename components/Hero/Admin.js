@@ -43,7 +43,7 @@ export default function Admin({ isAdmin, websites, admins, rahtal }) {
 			</div>
 			{editMode && (
 				<div
-					className="absolute inset-0 flex justify-center items-center backdrop-blur-sm  z-50 "
+					className="absolute inset-0 flex justify-center items-center backdrop-blur-sm  z-40 "
 					ref={settingsRef}
 				>
 					<Settings
