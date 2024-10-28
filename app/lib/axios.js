@@ -15,10 +15,10 @@ axios.interceptors.response.use(
 		return response;
 	},
 	(error) => {
-		if (error?.code === "ERR_NETWORK") {
+		if (error?.code === "ERR_NETWORK" && window.location.pathname !== "/") {
 			window.location.replace("/");
 		}
-		if (error?.response?.status === 401) {
+		if (error?.response?.status === 401 && window.location.pathname !== "/") {
 			window.location.replace("/");
 		}
 		return Promise.reject(error);
