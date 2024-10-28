@@ -40,7 +40,7 @@ export default function Hero({ admins, websites, rahtal }) {
 					<div className=" flex justify-start items-center ">
 						<Link
 							href="#navigation"
-							className="flex items-center justify-center text-center font-main  rounded-lg  disabled:opacity-30 disabled:cursor-not-allowed  cursor-pointer focus-visible:outline-lightBlue outline-offset-1  outline-none bg-blue font-medium base__m-clamp screenXS:py-3 screenXS:px-6 px-4 py-2 gap-2 hover:brightness-90 transition-brightness duration-500 ease "
+							className="flex items-center justify-center text-center font-main  rounded-lg  disabled:opacity-30 disabled:cursor-not-allowed  cursor-pointer focus-visible:outline-lightBlue outline-offset-1  outline-none bg-blue font-medium base__m-clamp screenXS:py-3 screenXS:px-6 px-4 py-2 gap-2 hover:brightness-90 transition duration-500 ease "
 						>
 							אתרים וקישורים שימושיים
 							<Image
@@ -58,8 +58,11 @@ export default function Hero({ admins, websites, rahtal }) {
 						alt="hero image"
 						width={400}
 						height={477}
-						src={rahtal?.image_url}
-						className="hero__image-clamp  shrink-0 shadow-hero "
+						src={
+							rahtal?.image_url ||
+							"/assets/images/placeholders/hero-placeholder.png"
+						}
+						className="hero__image-clamp  shrink-0 shadow-hero rounded-lg "
 					/>
 					<div className="flex flex-col text-center items-center justify-center ">
 						<h3 className="text-ml font-semibold text-shadow">
