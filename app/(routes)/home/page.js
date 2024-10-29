@@ -40,8 +40,10 @@ export default function HomePage() {
 			}
 		};
 
-		fetchData();
-	}, []);
+		if (!isLoading) {
+			fetchData();
+		}
+	}, [isLoading]);
 	async function getRahtal() {
 		try {
 			const response = await axios.get("/rahtal");
