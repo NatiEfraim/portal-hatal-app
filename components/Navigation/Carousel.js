@@ -22,17 +22,17 @@ import Image from "next/image";
 
 export default function Carousel({ websites }) {
 	const [query, setQuery] = useState("");
-	const [slides, setSlides] = useState(websites);
+
 	const swiperRef = useRef(null);
-	const initialSlideIndex = Math.floor(slides.length / 2);
+	const initialSlideIndex = Math.floor(websites.length / 2);
 
 	useEffect(() => {
 		if (!query) return;
-		function searchSlide(query) {
-			const matchingSlide = slides.findIndex(
-				(slide) =>
-					slide?.name?.toLowerCase()?.includes(query?.toLowerCase()) ||
-					slide?.description?.toLowerCase()?.includes(query?.toLowerCase())
+		function searchWebsite(query) {
+			const matchingSlide = websites.findIndex(
+				(website) =>
+					website?.name?.toLowerCase()?.includes(query?.toLowerCase()) ||
+					website?.description?.toLowerCase()?.includes(query?.toLowerCase())
 			);
 
 			if (matchingSlide !== -1) {
@@ -45,16 +45,16 @@ export default function Carousel({ websites }) {
 				});
 			}
 		}
-		searchSlide(query);
-	}, [query, slides]);
+		searchWebsite(query);
+	}, [query, websites]);
 
 	const content =
-		slides && slides.length !== 0 ? (
-			slides?.map((slide) => (
-				<SwiperSlide key={slide?.uuid}>
+		websites && websites.length !== 0 ? (
+			websites?.map((website) => (
+				<SwiperSlide key={website?.uuid}>
 					{({ isActive, isNext, isPrev, isVisible }) => (
 						<Card
-							{...slide}
+							{...website}
 							className={clsx("", {
 								"opacity-100": isActive,
 								"opacity-80": isNext || isPrev,
@@ -77,6 +77,7 @@ export default function Carousel({ websites }) {
 				<span className="text-m">לא נמצאו אתרים</span>
 			</div>
 		);
+	const isDynamic = websites?.length > 10 ? true : false;
 	return (
 		<div className="relative w-full h-full flex flex-col gap-14">
 			<div className="w-full screenFold:w-1/2 nav__sides-clamp">
@@ -116,7 +117,7 @@ export default function Carousel({ websites }) {
 					pagination={{
 						el: ".swiper-pagination",
 						clickable: true,
-						dynamicBullets: true,
+						dynamicBullets: isDynamic,
 					}}
 				>
 					{content}
