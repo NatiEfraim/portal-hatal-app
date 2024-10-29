@@ -1,6 +1,5 @@
 import Axios from "axios";
 const axios = Axios.create({
-	// baseURL: "https://class.development.local/api",
 	baseURL: "http://localhost:8000/api",
 	headers: {
 		"X-Requested-With": "XMLHttpRequest",
@@ -21,6 +20,7 @@ axios.interceptors.response.use(
 		if (error?.response?.status === 401 && window.location.pathname !== "/") {
 			window.location.replace("/");
 		}
+
 		return Promise.reject(error);
 	}
 );
