@@ -8,7 +8,15 @@ import General from "./sections/General";
 import Admins from "./sections/Admins";
 import Websites from "./sections/Websites";
 
-export default function Settings({ closePopup, rahtal, admins, websites }) {
+export default function Settings({
+	closePopup,
+	rahtal,
+	admins,
+	websites,
+	getRahtal,
+	getAdmins,
+	getWebsites,
+}) {
 	const [selected, setSelected] = useState(1);
 
 	const sections = [
@@ -19,6 +27,7 @@ export default function Settings({ closePopup, rahtal, admins, websites }) {
 			page: General,
 			nameId: "rahtal",
 			data: rahtal,
+			getData: getRahtal,
 		},
 		{
 			id: 2,
@@ -27,6 +36,7 @@ export default function Settings({ closePopup, rahtal, admins, websites }) {
 			page: Admins,
 			nameId: "admins",
 			data: admins,
+			getData: getAdmins,
 		},
 		{
 			id: 3,
@@ -35,6 +45,7 @@ export default function Settings({ closePopup, rahtal, admins, websites }) {
 			page: Websites,
 			nameId: "websites",
 			data: websites,
+			getData: getWebsites,
 		},
 	];
 
@@ -89,6 +100,7 @@ export default function Settings({ closePopup, rahtal, admins, websites }) {
 							<selectedSection.page
 								{...{ [selectedSection?.nameId]: selectedSection?.data }}
 								closePopup={closePopup}
+								getData={selectedSection?.getData}
 							/>
 						)}
 					</div>
