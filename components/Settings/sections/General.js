@@ -16,24 +16,11 @@ export default function General({ rahtal, closePopup }) {
 		[rahtal]
 	);
 	const [data, setData] = useState(initialData);
+	console.log("data", data);
 
 	const [hasChanges, setHasChanges] = useState(false);
 	const fileInputRef = useRef(null);
-	// TODO: create GetRahtal, move it to parent and call it after updating
-	// async function getRahtal() {
-	// 	const formData = new FormData();
-	// 	for (const key in changedData) {
-	// 		formData.append(key, changedData[key]);
-	// 	}
 
-	// 	try {
-	// 		const response = axios.post(`/rahtal/${data?.uuid}`, formData);
-	// 	} catch (error) {
-	// 		console.log("updateRahtalError", error);
-
-	// 		toast.error(error);
-	// 	}
-	// }
 	async function updateRahtal(changedData) {
 		const formData = new FormData();
 		for (const key in changedData) {
@@ -100,7 +87,7 @@ export default function General({ rahtal, closePopup }) {
 		setData((prevData) => ({
 			...prevData,
 			image_url: "",
-			display_image: "/assets/images/settings_rahtal-placeholder.png",
+			display_image: "/assets/images/placeholders/general-placeholder.png",
 		}));
 		if (fileInputRef.current) {
 			fileInputRef.current.value = "";
@@ -141,7 +128,10 @@ export default function General({ rahtal, closePopup }) {
 						width={338}
 						height={374}
 						draggable={false}
-						src={data?.display_image}
+						src={
+							data?.display_image ||
+							"/assets/images/placeholders/general-placeholder.png"
+						}
 						className="w-[338px] h-[374px] !shrink-0 rounded-lg "
 					/>
 				</div>
