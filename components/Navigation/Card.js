@@ -22,11 +22,15 @@ export default function Card({
 				)}
 			>
 				<div className="shrink-0">
-					<Image
+					<img
 						alt="card image"
 						width={320}
 						height={146}
 						src={image_url}
+						onError={(e) => {
+							e.currentTarget.src =
+								"./assets/images/placeholders/websites-placeholder.png";
+						}}
 						className="min-w-[320px] max-w-[320px] w-auto h-auto max-h-[146px]"
 					/>
 				</div>
