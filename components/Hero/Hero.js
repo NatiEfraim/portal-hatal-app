@@ -4,11 +4,11 @@ import Image from "next/image";
 import Admin from "./Admin";
 import Link from "next/link";
 
-export default function Hero({ admins, websites, rahtal }) {
+export default function Hero({ isAdmin, admins, websites, rahtal }) {
 	return (
 		<div className="w-full h-full flex flex-col text-white pt-6 hero__gap-clamp  screenS:gap-14 ">
 			<Admin
-				isAdmin={true}
+				isAdmin={isAdmin}
 				admins={admins}
 				websites={websites}
 				rahtal={rahtal}
@@ -65,7 +65,7 @@ export default function Hero({ admins, websites, rahtal }) {
 						className="hero__image-clamp  shrink-0 shadow-hero rounded-lg "
 					/>
 					<div className="flex flex-col text-center items-center justify-center ">
-						<h3 className="text-ml font-semibold text-shadow">
+						<h3 className="text-ml font-semibold text-shadow min-h-[37px]">
 							{rahtal?.full_name}
 						</h3>
 						<span className="text-base text-shadow">ראש החט״ל</span>

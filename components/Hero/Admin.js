@@ -5,6 +5,7 @@ import Settings from "@components/Settings/Settings";
 
 export default function Admin({ isAdmin, websites, admins, rahtal }) {
 	const [editMode, setEditMode] = useState(false);
+
 	const settingsRef = useRef(null);
 	useEffect(() => {
 		if (editMode && settingsRef.current) {
