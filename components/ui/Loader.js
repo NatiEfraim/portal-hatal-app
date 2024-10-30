@@ -2,12 +2,12 @@
 
 import dynamic from "next/dynamic";
 import * as animationData from "./loadingAnimation.json";
-
+import Lottie from "lottie-react";
+// TODO: fix lottie backdrop bug
 export default function Loader({ errors }) {
-	const Lottie = dynamic(() => import("lottie-react"), { ssr: false });
 	return (
-		<div className="absolute inset-0 flex flex-col justify-center items-center  backdrop-blur-sm  z-50">
-			<div className="min-w-[512px] min-h-[512px] z-50">
+		<div className="w-full h-full absolute inset-0 flex flex-col justify-center items-center  backdrop-blur-sm  z-50">
+			<div className="min-w-[512px] min-h-[512px] ">
 				<Lottie
 					animationData={animationData}
 					loop
@@ -15,9 +15,7 @@ export default function Loader({ errors }) {
 					speed={2}
 				/>
 			</div>
-			<p className="relative spinner__error-clamp  text-red text-ml">
-				{errors}
-			</p>
+			<p className=" spinner__error-clamp  text-red text-ml">{errors}</p>
 		</div>
 	);
 }
