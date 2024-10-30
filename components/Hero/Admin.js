@@ -3,7 +3,15 @@ import React, { useEffect, useRef, useState } from "react";
 import AdminButtons from "./AdminButtons";
 import Settings from "@components/Settings/Settings";
 
-export default function Admin({ isAdmin, websites, admins, rahtal }) {
+export default function Admin({
+	isAdmin,
+	websites,
+	admins,
+	rahtal,
+	getRahtal,
+	getAdmins,
+	getWebsites,
+}) {
 	const [editMode, setEditMode] = useState(false);
 
 	const settingsRef = useRef(null);
@@ -52,6 +60,9 @@ export default function Admin({ isAdmin, websites, admins, rahtal }) {
 						admins={admins}
 						websites={websites}
 						rahtal={rahtal}
+						getRahtal={getRahtal}
+						getAdmins={getAdmins}
+						getWebsites={getWebsites}
 					/>
 				</div>
 			)}

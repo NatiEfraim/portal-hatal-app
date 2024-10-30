@@ -1,10 +1,18 @@
-import React from "react";
-
 import Image from "next/image";
 import Admin from "./Admin";
 import Link from "next/link";
 
-export default function Hero({ isAdmin, admins, websites, rahtal }) {
+export default function Hero({
+	isAdmin,
+	admins,
+	websites,
+	rahtal,
+	getRahtal,
+	getAdmins,
+	getWebsites,
+}) {
+	console.log("websites", websites);
+
 	return (
 		<div className="w-full h-full flex flex-col text-white pt-6 hero__gap-clamp  screenS:gap-14 ">
 			<Admin
@@ -12,6 +20,9 @@ export default function Hero({ isAdmin, admins, websites, rahtal }) {
 				admins={admins}
 				websites={websites}
 				rahtal={rahtal}
+				getRahtal={getRahtal}
+				getAdmins={getAdmins}
+				getWebsites={getWebsites}
 			/>
 			<div className="hero__sides-clamp  flex justify-between  h-full screenFold:h-auto ">
 				<div className="flex flex-col screenFold:justify-between gap-10 screenFold:gap-5 screenFold:w-[63%]">
