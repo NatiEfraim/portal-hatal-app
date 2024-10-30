@@ -1,6 +1,7 @@
 import React from "react";
 
 import Carousel from "./Carousel";
+import Image from "next/image";
 
 export default function Navigation({ websites }) {
 	return (
@@ -13,7 +14,21 @@ export default function Navigation({ websites }) {
 				</p>
 			</div>
 			<div className=" w-full flex-1 flex justify-center mt-6  ">
-				<Carousel websites={websites} />
+				{websites.length > 0 ? (
+					<Carousel websites={websites} />
+				) : (
+					<div className="w-full flex flex-col items-center gap-2 justify-center">
+						<Image
+							src={"/assets/images/notFound.svg"}
+							width={677}
+							height={450}
+							alt="notFound image"
+							className="w-[500px] h-auto "
+							priority
+						/>
+						<span className="text-m">לא נמצאו אתרים</span>
+					</div>
+				)}
 			</div>
 		</div>
 	);

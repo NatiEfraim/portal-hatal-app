@@ -48,35 +48,20 @@ export default function Carousel({ websites }) {
 		searchWebsite(query);
 	}, [query, websites]);
 
-	const content =
-		websites && websites.length !== 0 ? (
-			websites?.map((website) => (
-				<SwiperSlide key={website?.uuid}>
-					{({ isActive, isNext, isPrev, isVisible }) => (
-						<Card
-							{...website}
-							className={clsx("", {
-								"opacity-100": isActive,
-								"opacity-80": isNext || isPrev,
-								"opacity-60 ": !isActive && !isNext && !isPrev,
-							})}
-						/>
-					)}
-				</SwiperSlide>
-			))
-		) : (
-			<div className="w-full flex flex-col items-center gap-2 justify-center">
-				<Image
-					src={"/assets/images/notFound.svg"}
-					width={677}
-					height={450}
-					alt="notFound image"
-					className="w-[500px] h-auto "
-					priority
+	const content = websites?.map((website) => (
+		<SwiperSlide key={website?.uuid}>
+			{({ isActive, isNext, isPrev, isVisible }) => (
+				<Card
+					{...website}
+					className={clsx("", {
+						"opacity-100": isActive,
+						"opacity-80": isNext || isPrev,
+						"opacity-60 ": !isActive && !isNext && !isPrev,
+					})}
 				/>
-				<span className="text-m">לא נמצאו אתרים</span>
-			</div>
-		);
+			)}
+		</SwiperSlide>
+	));
 	const isDynamic = websites?.length > 10 ? true : false;
 	return (
 		<div className="relative w-full h-full flex flex-col gap-14">
