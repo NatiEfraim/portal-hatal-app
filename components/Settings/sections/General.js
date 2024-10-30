@@ -1,13 +1,14 @@
+import axios from "@app/lib/axios";
 import Button from "@components/ui/Button";
 import Input from "@components/ui/Input";
 import SettingsActions from "@components/ui/SettingsActions";
-import axios from "axios";
+
 import { ArrowLeftRight, Trash2 } from "lucide-react";
 import Image from "next/image";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { toast } from "react-toastify";
 
-export default function General({ rahtal, closePopup }) {
+export default function General({ rahtal, getData, closePopup }) {
 	const initialData = useMemo(
 		() => ({
 			...rahtal,
@@ -29,6 +30,9 @@ export default function General({ rahtal, closePopup }) {
 
 		try {
 			const response = axios.post(`/rahtal/${data?.uuid}`, formData);
+			if (response) {
+				getData();
+			}
 		} catch (error) {
 			console.log("updateRahtalError", error);
 
@@ -75,13 +79,18 @@ export default function General({ rahtal, closePopup }) {
 		const file = event.target.files[0];
 
 		if (file) {
-			setData((prevData) => ({ ...prevData, image_url: file }));
-			const imageUrl = URL.createObjectURL(file);
-			console.log("imageUrl", imageUrl);
+			if (file) {
+				const imageUrl = URL.createObjectURL(file);
 
-			setData((prevData) => ({ ...prevData, display_image: imageUrl }));
+				setData((prevData) => ({
+					...prevData,
+					image_url: file,
+					display_image: imageUrl,
+				}));
+			}
 		}
 	}
+	console.log("state", data);
 
 	function handleDelete() {
 		setData((prevData) => ({
@@ -94,69 +103,71 @@ export default function General({ rahtal, closePopup }) {
 		}
 	}
 	return (
-		<div className="flex flex-col gap-12">
-			<div className="w-full flex flex-col gap-2">
-				<div className="flex flex-col leading-tight">
-					<label
-						htmlFor="full_name"
-						className="text-lightGray text-base"
-					>
-						שם ראש החט״ל
-					</label>
-					<span className="text-lightBlue">יש לציין את הדרגה בתחילת השם</span>
-				</div>
-				<div className="flex flex-col screenFold:flex-row screenFold:items-center gap-2">
-					<Input
-						type="text"
-						id="full_name"
-						name="full_name"
-						handleChange={handleInputChange}
-						value={data?.full_name}
-						placeholder='דרגה ושם הרחט"ל'
-						required={false}
-						validate={false}
-						disabled={false}
-						className="text-m !w-3/4"
-					/>
-				</div>
-			</div>
-			<div className="flex flex-col gap-4 ">
-				<div className="flex flex-col gap-4 shrink-0">
-					<p className="text-lightGray text-base">תמונת הרחט"ל</p>
-					<Image
-						alt="rahtal image"
-						width={338}
-						height={374}
-						draggable={false}
-						src={
-							data?.display_image ||
-							"/assets/images/placeholders/general-placeholder.png"
-						}
-						className="w-[338px] h-[374px] !shrink-0 rounded-lg "
-					/>
-				</div>
-				<div className="flex gap-2">
-					<label
-						htmlFor="image_url"
-						className="flex items-center justify-center text-center py-2 px-4 font-main  rounded-lg  disabled:opacity-40 disabled:cursor-not-allowed  cursor-pointer focus-visible:outline-lightBlue outline-offset-1  outline-none  gap-2 text-white bg-blue text-base font-medium hover:brightness-90 transition-brightness duration-500 ease"
-					>
-						<ArrowLeftRight className="w-6 h-6" /> החלפת תמונה
-						<input
-							ref={fileInputRef}
-							type="file"
-							id="image_url"
-							onChange={handleAdd}
-							accept="image/*"
-							className="hidden"
+		<div className="flex-1 flex flex-col justify-between gap-5  last:pb-10">
+			<div className="flex flex-col gap-12">
+				<div className="w-full settingsMenuNormal:w-4/5  flex flex-col gap-2">
+					<div className="flex flex-col leading-tight">
+						<label
+							htmlFor="full_name"
+							className="text-lightGray text-base"
+						>
+							שם ראש החט״ל
+						</label>
+						<span className="text-lightBlue">יש לציין את הדרגה בתחילת השם</span>
+					</div>
+					<div className="flex flex-col screenFold:flex-row screenFold:items-center gap-2">
+						<Input
+							type="text"
+							id="full_name"
+							name="full_name"
+							handleChange={handleInputChange}
+							value={data?.full_name}
+							placeholder='דרגה ושם הרחט"ל'
+							required={false}
+							validate={false}
+							disabled={false}
+							className="text-m"
 						/>
-					</label>
-					<Button
-						onClick={handleDelete}
-						disabled={!data?.image_url}
-						className="gap-2 bg-[#FFF0F0] disabled:opacity-60  text-red text-base font-medium hover:bg-red hover:text-white transition-colors duration-500 ease "
-					>
-						<Trash2 className="w-6 h-6" /> מחיקת תמונה
-					</Button>
+					</div>
+				</div>
+				<div className="flex flex-col gap-4 ">
+					<div className="flex flex-col gap-4 shrink-0">
+						<p className="text-lightGray text-base">תמונת הרחט"ל</p>
+						<Image
+							alt="rahtal image"
+							width={350}
+							height={350}
+							draggable={false}
+							src={
+								// data?.display_image ||
+								"/assets/images/placeholders/general-placeholder.png"
+							}
+							className="w-[350px] h-[350px] !shrink-0 rounded-lg  "
+						/>
+					</div>
+					<div className="flex gap-2">
+						<label
+							htmlFor="image_url"
+							className="flex items-center justify-center text-center py-2 px-4 font-main  rounded-lg  disabled:opacity-40 disabled:cursor-not-allowed  cursor-pointer focus-visible:outline-lightBlue outline-offset-1  outline-none  gap-2 text-white bg-blue text-base font-medium hover:brightness-90 transition-brightness duration-500 ease"
+						>
+							<ArrowLeftRight className="w-6 h-6 shrink-0" /> החלפת תמונה
+							<input
+								ref={fileInputRef}
+								type="file"
+								id="image_url"
+								onChange={handleAdd}
+								accept="image/*"
+								className="hidden"
+							/>
+						</label>
+						<Button
+							onClick={handleDelete}
+							disabled={!data?.image_url}
+							className="gap-2 bg-[#FFF0F0] disabled:opacity-60  text-red text-base font-medium hover:bg-red hover:text-white transition-colors duration-500 ease "
+						>
+							<Trash2 className="w-6 h-6 shrink-0" /> מחיקת תמונה
+						</Button>
+					</div>
 				</div>
 			</div>
 			<SettingsActions

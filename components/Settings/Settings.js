@@ -23,7 +23,8 @@ export default function Settings({
 		{
 			id: 1,
 			title: "כללי",
-			icon: <SlidersHorizontal className="w-6 h-6" />,
+			shortTitle: "כללי",
+			icon: <SlidersHorizontal className="w-6 h-6 " />,
 			page: General,
 			nameId: "rahtal",
 			data: rahtal,
@@ -32,7 +33,8 @@ export default function Settings({
 		{
 			id: 2,
 			title: "מנהלי מערכת",
-			icon: <UsersRound className="w-6 h-6" />,
+			shortTitle: "מנהלים",
+			icon: <UsersRound className="w-6 h-6 " />,
 			page: Admins,
 			nameId: "admins",
 			data: admins,
@@ -41,7 +43,8 @@ export default function Settings({
 		{
 			id: 3,
 			title: "ניהול קישורים",
-			icon: <Link className="w-6 h-6" />,
+			shortTitle: "קישורים",
+			icon: <Link className="w-6 h-6 " />,
 			page: Websites,
 			nameId: "websites",
 			data: websites,
@@ -52,26 +55,23 @@ export default function Settings({
 	const selectedSection = sections?.find((section) => section?.id === selected);
 
 	return (
-		<div className="relative bg-white w-3/4 h-[90%] max-h-[1031px] rounded-2xl shadow-popup flex overflow-hidden ">
-			<Button
-				onClick={closePopup}
-				className="focus-visible:outline absolute left-5 top-5 !p-0 !rounded-full focus-visible:outline-lightBlue  "
-			>
-				<X className="w-8 h-8 text-gray  outline-none " />
-			</Button>
-			<div className="bg-settingsBg h-full whitespace-nowrap w-full max-w-[356px] text-black px-6 py-6 border-l border-gray">
-				<div className="flex flex-col w-full h-full gap-14">
-					<div className="flex gap-2 items-center leading-none">
+		<div className=" bg-white w-3/4 h-[90%] max-h-[1031px] rounded-2xl shadow-popup flex overflow-hidden ">
+			{/* Menu */}
+			<div className="bg-settingsBg h-full whitespace-nowrap min-w-[57px] w-fit settings__sidebar-clamp max-w-[356px]  settings__sidebar-clamp text-black px-2 py-6  border-l border-gray ">
+				<div className="flex flex-col w-full h-full gap-14 overflow-y-auto">
+					<div className="flex gap-2 items-center justify-center settingsMenuShort:justify-start leading-none">
 						<SettingsIcon className="w-8 h-8" />
-						<h1 className="font-semibold text-dark text-lg">הגדרות</h1>
+						<h1 className="font-semibold text-dark text-lg hidden settingsMenuShort:block">
+							הגדרות
+						</h1>
 					</div>
 					<div className="w-full  h-full ">
-						<nav className="flex flex-col gap-6">
+						<nav className="w-full flex flex-col items-center justify-center settingsMenuShort:items-start gap-6">
 							{sections?.map((section) => (
 								<button
 									type="button"
 									className={clsx(
-										" py-3 pr-4 text-dark rounded-lg outline-none focus-visible:outline focus-visible:outline-lightBlue",
+										"p-2 w-full  screenFold:py-3 screenFold:px-4  text-dark rounded-lg outline-none focus-visible:outline focus-visible:outline-lightBlue",
 										{
 											"text-white bg-blue font-medium pointer-events-none   ":
 												selected === section?.id,
@@ -80,9 +80,14 @@ export default function Settings({
 									key={section?.id}
 									onClick={() => setSelected(section?.id)}
 								>
-									<div className="flex items-center gap-2 cursor-pointer ">
+									<div className=" w-full flex items-center justify-center settingsMenuShort:justify-start gap-2 cursor-pointer ">
 										{section?.icon}
-										<h2 className=" text-m">{section?.title}</h2>
+										<h2 className="max-w-[180px] text-m hidden settingsMenuNormal:block  truncate ">
+											{section?.title}
+										</h2>
+										<h2 className="text-m hidden settingsMenuShort:block settingsMenuFold:hidden settingsMenuNormal:hidden">
+											{section?.shortTitle}
+										</h2>
 									</div>
 								</button>
 							))}
@@ -90,20 +95,26 @@ export default function Settings({
 					</div>
 				</div>
 			</div>
-			<section className="text-dark w-full h-full p-12 pb-10  max-h-[1031px] scroll overflow-y-auto">
-				<div className="w-full h-full flex flex-col justify-between">
-					<h2 className="text-lg text-dark font-semibold mb-12">
+			{/* content */}
+			<section className="relative text-dark flex-1 h-full settings__section-clamp py-10  max-h-[1031px] scroll overflow-y-auto scroll-smooth overscroll-none">
+				<Button
+					onClick={closePopup}
+					className="focus-visible:outline absolute left-5 top-5 !p-0 !rounded-full focus-visible:outline-lightBlue  "
+				>
+					<X className="w-8 h-8 text-gray  outline-none " />
+				</Button>
+				<div className="w-full h-full flex flex-col gap-12">
+					<h2 className="text-lg text-dark font-semibold ">
 						{selectedSection?.title}
 					</h2>
-					<div className="flex-1">
-						{selected && (
-							<selectedSection.page
-								{...{ [selectedSection?.nameId]: selectedSection?.data }}
-								closePopup={closePopup}
-								getData={selectedSection?.getData}
-							/>
-						)}
-					</div>
+
+					{selected && (
+						<selectedSection.page
+							{...{ [selectedSection?.nameId]: selectedSection?.data }}
+							closePopup={closePopup}
+							getData={selectedSection?.getData}
+						/>
+					)}
 				</div>
 			</section>
 		</div>

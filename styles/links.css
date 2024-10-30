@@ -29,19 +29,26 @@
 	width: fit-content;
 	height: fit-content;
 }
-
-.swiper-pagination-bullet {
+.swiper-pagination-bullets {
+	white-space: nowrap !important;
+	width: fit-content !important;
+}
+.swiper-pagination-bullet.dynamic {
 	visibility: hidden !important;
 }
-
+.swiper-pagination-bullet.static {
+	white-space: no-wrap;
+}
+.swiper-pagination-bullet {
+	width: 12px;
+	height: 12px;
+}
 .swiper-pagination-bullet + .swiper-pagination-bullet-active-prev-prev,
 .swiper-pagination-bullet-active-prev,
 .swiper-pagination-bullet-active-main,
 .swiper-pagination-bullet-active-next,
 .swiper-pagination-bullet-active-next-next {
 	visibility: visible !important;
-	width: 12px;
-	height: 12px;
 }
 
 .swiper-controller {
@@ -54,12 +61,13 @@
 }
 
 .swiper-pagination {
-	width: 100px !important;
+	position: static !important;
 }
 
 .swiper-pagination.swiper-pagination-bullets-dynamic {
 	position: static;
 	transform: none !important;
+	width: 100px !important;
 }
 .swiper-button-next,
 .swiper-button-prev {

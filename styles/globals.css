@@ -173,3 +173,31 @@ I increase from 21inch to 27inch by 1.4
 	/* 20x - 24px */
 	font-size: clamp(1.25rem, 1.1rem + 0.5vw, 1.5rem);
 }
+
+.settings__sidebar-clamp {
+	padding-right: clamp(
+		0.5rem,
+		-7.47945205479452rem + 10.95890410958904vw,
+		1.5rem
+	);
+	padding-left: clamp(
+		0.5rem,
+		-7.47945205479452rem + 10.95890410958904vw,
+		1.5rem
+	);
+}
+.settings__section-clamp {
+	padding-right: clamp(
+		0.5rem,
+		-10.369565217391305rem + 34.78260869565217vw,
+		3rem
+	);
+	padding-left: clamp(
+		0.5rem,
+		-10.369565217391305rem + 34.78260869565217vw,
+		3rem
+	);
+}
+.lucide {
+	flex-shrink: 0;
+}

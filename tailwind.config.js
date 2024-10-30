@@ -10,6 +10,8 @@ module.exports = {
 			screens: {
 				screenXS: { raw: "(min-width: 320px)" },
 				screenS: { raw: "(min-width: 615px)" },
+				settingsMenuShort: { raw: "(min-width: 907px)" },
+				settingsMenuNormal: { raw: "(min-width: 1165px)" },
 				screenFold: { raw: "(min-width: 1315px)" },
 				screenN: { raw: "(min-width: 1900px)" },
 				screenL: { raw: "(min-width: 1921px)" },

@@ -1,7 +1,5 @@
 import Button from "@components/ui/Button";
 import { SettingsIcon } from "lucide-react";
-import Image from "next/image";
-
 import React from "react";
 
 export default function AdminButtons({ editMode, openPopup }) {

@@ -7,7 +7,7 @@ export default function SettingsActions({
 	hasChanges,
 }) {
 	return (
-		<div className="flex gap-2 justify-end mt-5 pb-2">
+		<div className="w-full  flex gap-2 justify-end  ">
 			<Button
 				className="text-lightGray border-[1.5px] border-[#F1F1F1] bg-white  text-m font-medium hover:brightness-95 transition duration-500 ease "
 				onClick={secondaryAction}
@@ -16,7 +16,7 @@ export default function SettingsActions({
 			</Button>
 			<Button
 				disabled={isDisabled}
-				className="text-white bg-blue text-m font-medium hover:brightness-90 transition duration-500 ease "
+				className="text-white bg-blue text-m font-medium hover:brightness-90 transition duration-500 ease whitespace-nowrap "
 				onClick={primaryAction}
 			>
 				שמור שינויים

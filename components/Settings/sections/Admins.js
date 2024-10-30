@@ -12,7 +12,7 @@ export default function Admins({ admins, closePopup }) {
 			<div className="flex gap-2">
 				<Search />
 				<Button className="text-white bg-blue gap-2 text-base font-medium">
-					<UserPlus className="w-6 h-6" /> הוספת מנהל מערכת
+					<UserPlus className="w-6 h-6 " /> הוספת מנהל מערכת
 				</Button>
 			</div>
 			<div
