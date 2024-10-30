@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Admin from "./Admin";
 import Link from "next/link";
+import ImageWithFallback from "@components/ui/ImageWithFallback";
 
 export default function Hero({
 	isAdmin,
@@ -11,8 +12,6 @@ export default function Hero({
 	getAdmins,
 	getWebsites,
 }) {
-	console.log("websites", websites);
-
 	return (
 		<div className="w-full h-full flex flex-col text-white pt-6 hero__gap-clamp  screenS:gap-14 ">
 			<Admin
@@ -65,16 +64,16 @@ export default function Hero({
 					</div>
 				</div>
 				<div className="hidden   items-center justify-center gap-6 shrink-0 screenFold:flex screenFold:flex-col ">
-					<Image
-						alt="hero image"
+					<ImageWithFallback
+						alt="rahtal hero image"
 						width={400}
 						height={477}
-						src={
-							rahtal?.image_url ||
-							"/assets/images/placeholders/hero-placeholder.png"
-						}
+						draggable={false}
+						src={rahtal?.image_url || ""}
+						fallBack={"/assets/images/placeholders/hero-placeholder.png"}
 						className="hero__image-clamp  shrink-0 shadow-hero rounded-lg "
 					/>
+
 					<div className="flex flex-col text-center items-center justify-center ">
 						<h3 className="text-ml font-semibold text-shadow min-h-[37px]">
 							{rahtal?.full_name}

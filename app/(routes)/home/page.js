@@ -10,7 +10,7 @@ import { useEffect, useState } from "react";
 import { toast } from "react-toastify";
 
 export default function HomePage() {
-	const { user, isLoading } = useAuth({ middleware: "auth" });
+	const { user } = useAuth({ middleware: "auth" });
 	const isAdmin = user?.data?.role?.name === "admin";
 	const [loading, setLoading] = useState(true);
 	const [rahtal, setRahtal] = useState({});
@@ -37,11 +37,8 @@ export default function HomePage() {
 				setLoading(false);
 			}
 		};
-
-		if (!isLoading) {
-			fetchData();
-		}
-	}, [isLoading]);
+		if (user) fetchData();
+	}, [user]);
 	async function getRahtal() {
 		try {
 			setLoading(true);
@@ -80,7 +77,7 @@ export default function HomePage() {
 			setLoading(false);
 		}
 	}
-	<Loader />;
+
 	return (
 		<>
 			{loading && <Loader />}

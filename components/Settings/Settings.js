@@ -58,7 +58,7 @@ export default function Settings({
 		<div className=" bg-white w-3/4 h-[90%] max-h-[1031px] rounded-2xl shadow-popup flex overflow-hidden ">
 			{/* Menu */}
 			<div className="bg-settingsBg h-full whitespace-nowrap min-w-[57px] w-fit settings__sidebar-clamp max-w-[356px]  settings__sidebar-clamp text-black px-2 py-6  border-l border-gray ">
-				<div className="flex flex-col w-full h-full gap-14 overflow-y-auto">
+				<div className="flex flex-col w-full h-full gap-14 overflow-y-auto scroll-smooth">
 					<div className="flex gap-2 items-center justify-center settingsMenuShort:justify-start leading-none">
 						<SettingsIcon className="w-8 h-8" />
 						<h1 className="font-semibold text-dark text-lg hidden settingsMenuShort:block">

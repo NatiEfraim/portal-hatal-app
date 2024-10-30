@@ -1,5 +1,6 @@
 import axios from "@app/lib/axios";
 import Button from "@components/ui/Button";
+import ImageWithFallback from "@components/ui/ImageWithFallback";
 import Input from "@components/ui/Input";
 import SettingsActions from "@components/ui/SettingsActions";
 
@@ -133,15 +134,14 @@ export default function General({ rahtal, getData, closePopup }) {
 				<div className="flex flex-col gap-4 ">
 					<div className="flex flex-col gap-4 shrink-0">
 						<p className="text-lightGray text-base">תמונת הרחט"ל</p>
-						<Image
-							alt="rahtal image"
+
+						<ImageWithFallback
+							alt="rahtal settings image"
 							width={350}
 							height={350}
 							draggable={false}
-							src={
-								// data?.display_image ||
-								"/assets/images/placeholders/general-placeholder.png"
-							}
+							src={data?.display_image || ""}
+							fallBack={"/assets/images/placeholders/general-placeholder.png"}
 							className="w-[350px] h-[350px] !shrink-0 rounded-lg  "
 						/>
 					</div>
