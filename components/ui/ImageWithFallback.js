@@ -4,21 +4,20 @@ import React, { useEffect, useState } from "react";
 import { toast } from "react-toastify";
 
 export default function ImageWithFallback({ src, alt, fallBack, ...props }) {
-	const [error, setError] = useState(false);
+	const [image, setImage] = useState(src || fallBack);
+
 	useEffect(() => {
-		setError(false);
-	}, [src]);
+		setImage(src || fallBack);
+	}, [src, fallBack]);
 
 	return (
 		<Image
 			alt={alt}
 			onError={(event) => {
-				console.log("error", event);
-
 				toast.error(`${alt} failed to load`, { toastId: "FailedToLoadImage" });
-				setError(true);
+				setImage(fallBack);
 			}}
-			src={error ? fallBack : src}
+			src={image}
 			{...props}
 		/>
 	);
