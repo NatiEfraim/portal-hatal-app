@@ -15,6 +15,9 @@ module.exports = {
 				screenFold: { raw: "(min-width: 1315px)" },
 				screenN: { raw: "(min-width: 1900px)" },
 				screenL: { raw: "(min-width: 1921px)" },
+
+				screen24: { raw: "(min-height: 1048px)" },
+				screen27: { raw: "(min-height: 1200px)" },
 			},
 			colors: {
 				dark: "#2C2A2A",
