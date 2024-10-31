@@ -55,7 +55,7 @@ export default function Settings({
 	const selectedSection = sections?.find((section) => section?.id === selected);
 
 	return (
-		<div className=" bg-white w-3/4 h-[90%] max-h-[1031px] rounded-2xl shadow-popup flex overflow-hidden ">
+		<div className=" bg-white min-w-[425px] w-3/4 h-[90%] max-h-[1031px] rounded-2xl shadow-popup flex overflow-hidden ">
 			{/* Menu */}
 			<div className="bg-settingsBg h-full whitespace-nowrap min-w-[57px] w-fit settings__sidebar-clamp max-w-[356px]  settings__sidebar-clamp text-black px-2 py-6  border-l border-gray ">
 				<div className="flex flex-col w-full h-full gap-14 overflow-y-auto scroll-smooth">
@@ -71,7 +71,7 @@ export default function Settings({
 								<button
 									type="button"
 									className={clsx(
-										"p-2 w-full  screenFold:py-3 screenFold:px-4  text-dark rounded-lg outline-none focus-visible:outline focus-visible:outline-lightBlue",
+										"py-3 px-3 w-full   text-dark rounded-lg outline-none focus-visible:outline focus-visible:outline-lightBlue",
 										{
 											"text-white bg-blue font-medium pointer-events-none   ":
 												selected === section?.id,
@@ -96,7 +96,7 @@ export default function Settings({
 				</div>
 			</div>
 			{/* content */}
-			<section className="relative text-dark flex-1 h-full settings__section-clamp py-10  max-h-[1031px] scroll overflow-y-auto scroll-smooth overscroll-none">
+			<section className="relative text-dark flex-1 h-full settings__section-clamp pt-10  max-h-[1031px] scroll overflow-y-auto scroll-smooth overscroll-none">
 				<Button
 					onClick={closePopup}
 					className="focus-visible:outline absolute left-5 top-5 !p-0 !rounded-full focus-visible:outline-lightBlue  "
