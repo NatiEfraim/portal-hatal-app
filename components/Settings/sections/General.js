@@ -18,7 +18,6 @@ export default function General({ rahtal, getData, closePopup }) {
 		[rahtal]
 	);
 	const [data, setData] = useState(initialData);
-	console.log("data", data);
 
 	const [hasChanges, setHasChanges] = useState(false);
 	const fileInputRef = useRef(null);
@@ -91,7 +90,6 @@ export default function General({ rahtal, getData, closePopup }) {
 			}
 		}
 	}
-	console.log("state", data);
 
 	function handleDelete() {
 		setData((prevData) => ({
@@ -104,17 +102,20 @@ export default function General({ rahtal, getData, closePopup }) {
 		}
 	}
 	return (
-		<div className="flex-1 flex flex-col justify-between gap-5  last:pb-10">
+		<div className="flex-1 flex flex-col justify-between gap-5  last:pb-3">
 			<div className="flex flex-col gap-12">
 				<div className="w-full settingsMenuNormal:w-4/5  flex flex-col gap-2">
 					<div className="flex flex-col leading-tight">
 						<label
 							htmlFor="full_name"
-							className="text-lightGray text-base"
+							className="text-lightGray w-fit text-base"
 						>
 							שם ראש החט״ל
 						</label>
-						<span className="text-lightBlue">יש לציין את הדרגה בתחילת השם</span>
+
+						<span className="text-lightBlue w-fit">
+							יש לציין את הדרגה בתחילת השם
+						</span>
 					</div>
 					<div className="flex flex-col screenFold:flex-row screenFold:items-center gap-2">
 						<Input
@@ -133,7 +134,7 @@ export default function General({ rahtal, getData, closePopup }) {
 				</div>
 				<div className="flex flex-col gap-4 ">
 					<div className="flex flex-col gap-4 shrink-0">
-						<p className="text-lightGray text-base">תמונת הרחט"ל</p>
+						<p className="text-lightGray text-base w-fit">תמונת הרחט"ל</p>
 
 						<ImageWithFallback
 							alt="rahtal settings image"
