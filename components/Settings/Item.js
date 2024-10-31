@@ -4,7 +4,7 @@ import Delete from "../ui/Delete";
 export default function Item({ data }) {
 	const initialCharacter = data?.full_name?.split(" ")[0]?.[0];
 	return (
-		<div className="w-full h-full flex justify-between items-center px-2  py-[14px] screen24:py-4 text-sm">
+		<div className="w-full  flex justify-between items-center px-2 h-14 py-3 text-sm">
 			<div className="flex gap-[10px] items-center ">
 				<div className="bg-blue rounded-full min-w-8 min-h-8 settingsMenuNormal:flex items-center justify-center text-white ml-2 hidden ">
 					{initialCharacter}

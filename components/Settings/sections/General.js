@@ -146,12 +146,16 @@ export default function General({ rahtal, getData, closePopup }) {
 							className="w-[350px] h-[350px] !shrink-0 rounded-lg  "
 						/>
 					</div>
-					<div className="flex gap-2">
+					<div className="flex  gap-2">
 						<label
 							htmlFor="image_url"
 							className="flex items-center justify-center text-center py-2 px-4 font-main  rounded-lg  disabled:opacity-40 disabled:cursor-not-allowed  cursor-pointer focus-visible:outline-lightBlue outline-offset-1  outline-none  gap-2 text-white bg-blue text-base font-medium hover:brightness-90 transition-brightness duration-500 ease"
 						>
-							<ArrowLeftRight className="w-6 h-6 shrink-0" /> החלפת תמונה
+							<ArrowLeftRight className="w-6 h-6 shrink-0" />{" "}
+							<span className="settingsMenuShort:hidden">החלפה</span>
+							<span className="hidden settingsMenuShort:block">
+								החלפת תמונה
+							</span>
 							<input
 								ref={fileInputRef}
 								type="file"
@@ -166,7 +170,11 @@ export default function General({ rahtal, getData, closePopup }) {
 							disabled={!data?.image_url}
 							className="gap-2 bg-[#FFF0F0] disabled:opacity-60  text-red text-base font-medium hover:bg-red hover:text-white transition-colors duration-500 ease "
 						>
-							<Trash2 className="w-6 h-6 shrink-0" /> מחיקת תמונה
+							<Trash2 className="w-6 h-6 shrink-0" />{" "}
+							<span className="settingsMenuShort:hidden">מחיקה</span>
+							<span className="hidden settingsMenuShort:block">
+								מחיקת תמונה
+							</span>
 						</Button>
 					</div>
 				</div>
