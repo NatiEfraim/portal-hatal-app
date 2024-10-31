@@ -79,6 +79,10 @@ body {
 	display: none;
 }
 
+.lucide {
+	flex-shrink: 0;
+}
+
 @layer utilities {
 	.scrollbar::-webkit-scrollbar {
 		display: block;
@@ -189,15 +193,12 @@ I increase from 21inch to 27inch by 1.4
 .settings__section-clamp {
 	padding-right: clamp(
 		0.5rem,
-		-10.369565217391305rem + 34.78260869565217vw,
+		-1.0337423312883436rem + 4.9079754601226995vw,
 		3rem
 	);
 	padding-left: clamp(
 		0.5rem,
-		-10.369565217391305rem + 34.78260869565217vw,
+		-1.0337423312883436rem + 4.9079754601226995vw,
 		3rem
 	);
-}
-.lucide {
-	flex-shrink: 0;
 }
