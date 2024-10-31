@@ -16,7 +16,7 @@ export default function SettingsActions({
 			</Button>
 			<Button
 				disabled={isDisabled}
-				className="text-white bg-blue text-m font-medium hover:brightness-90 transition duration-500 ease whitespace-nowrap "
+				className="text-white bg-blue text-m font-medium hover:brightness-90 transition duration-500 ease whitespace-nowrap"
 				onClick={primaryAction}
 			>
 				שמור שינויים
