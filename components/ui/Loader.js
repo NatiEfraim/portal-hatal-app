@@ -1,9 +1,10 @@
 "use client";
 
 import * as animationData from "./loadingAnimation.json";
-import Lottie from "lottie-react";
+import dynamic from "next/dynamic";
 
 export default function Loader({ errors }) {
+	const Lottie = dynamic(() => import("lottie-react"), { ssr: false });
 	return (
 		<div className="w-full h-full fixed inset-0 flex justify-center items-center z-50">
 			{/* Backdrop Blur */}
