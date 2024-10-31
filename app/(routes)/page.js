@@ -17,7 +17,8 @@ export default function Home() {
 		}
 	}, [user, login, router]);
 	return (
-		<div className="w-full h-full  flex flex-col justify-between overflow-y-scroll ">
+		<div className="  w-full h-full  flex flex-col justify-between overflow-y-scroll ">
+			<div className="background w-full h-[1035px]"></div>
 			<Loader errors={errors} />
 		</div>
 	);

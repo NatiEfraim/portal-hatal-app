@@ -1,7 +1,6 @@
 "use client";
 import Image from "next/image";
 import React, { useEffect, useState } from "react";
-import { toast } from "react-toastify";
 
 export default function ImageWithFallback({ src, alt, fallBack, ...props }) {
 	const [image, setImage] = useState(src || fallBack);
@@ -13,8 +12,7 @@ export default function ImageWithFallback({ src, alt, fallBack, ...props }) {
 	return (
 		<Image
 			alt={alt}
-			onError={(event) => {
-				toast.error(`${alt} failed to load`, { toastId: "FailedToLoadImage" });
+			onError={() => {
 				setImage(fallBack);
 			}}
 			src={image}
