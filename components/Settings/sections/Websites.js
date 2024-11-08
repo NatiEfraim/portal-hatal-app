@@ -4,33 +4,42 @@ import { CirclePlus } from "lucide-react";
 import Card from "../Card";
 import { useState } from "react";
 import SettingsActions from "@components/ui/SettingsActions";
+import Delete from "../Delete";
 
 export default function Websites({ websites, closePopup }) {
 	const [data, setData] = useState(websites);
 	console.log("data", data);
 
 	return (
-		<div className="h-full flex flex-col gap-11 last:pb-3">
-			<div className="flex gap-2">
-				<Search />
-				<Button className="text-white bg-blue gap-2 text-base font-medium">
-					<CirclePlus className="w-6 h-6" /> קישור חדש
-				</Button>
-			</div>
-			<div
-				className="flex flex-col gap-2 h-full overflow-y-auto max-h-[570px] scrollbar pr-2"
-				dir="ltr"
-			>
-				{data?.map((website) => (
+		<div className=" flex-1 flex flex-col gap-5 justify-between last:pb-3">
+			<div className=" flex flex-col gap-10 ">
+				<div className="flex gap-2">
+					<Search />
+					<Button className="text-white bg-blue gap-2 text-base font-medium">
+						<CirclePlus className="w-6 h-6" />{" "}
+						<span className="hidden settingsMenuNormal:block">קישור חדש</span>
+					</Button>
+				</div>
+				<div className="relative ">
 					<div
-						key={website?.uuid}
-						dir="rtl"
-						className=""
+						className="relative flex flex-col gap-2 h-full overflow-y-auto max-h-[56vh] screen24:max-h-[60vh] screen27:max-h-[56vh] scrollbar pr-2 "
+						dir="ltr"
 					>
-						<Card data={data} />
+						{data?.map((website) => (
+							<div
+								key={website?.uuid}
+								dir="rtl"
+								className="flex items-center gap-6 last:z-10 pl-2 "
+							>
+								<Card data={data} />
+								<Delete />
+							</div>
+						))}
 					</div>
-				))}
+					<div className="absolute   h-10 bottom-0  w-full pointer-events-none bg-gradient-to-t from-white to-transparent" />
+				</div>
 			</div>
+
 			<SettingsActions
 			// hasChanges={hasChanges}
 			// primaryAction={primaryAction}

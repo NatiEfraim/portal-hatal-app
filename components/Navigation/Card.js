@@ -1,3 +1,4 @@
+import ImageWithFallback from "@components/ui/ImageWithFallback";
 import clsx from "clsx";
 import Image from "next/image";
 import Link from "next/link";
@@ -22,14 +23,13 @@ export default function Card({
 				)}
 			>
 				<div className="shrink-0">
-					<Image
+					<ImageWithFallback
 						alt="card image"
 						width={320}
 						height={146}
-						src={
-							image_url ||
-							"./assets/images/placeholders/websites-placeholder.png"
-						}
+						draggable={false}
+						src={image_url || ""}
+						fallBack={"/assets/images/placeholders/websites-placeholder.png"}
 						className="min-w-[320px] max-w-[320px] w-auto h-auto max-h-[146px]"
 					/>
 				</div>

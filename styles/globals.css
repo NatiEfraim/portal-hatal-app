@@ -202,3 +202,7 @@ I increase from 21inch to 27inch by 1.4
 		3rem
 	);
 }
+.admins-item-clamp {
+	padding-right: clamp(0.5rem, 0rem + 1.6vw, 1.5rem);
+	padding-left: clamp(0.5rem, 0rem + 1.6vw, 1.5rem);
+}

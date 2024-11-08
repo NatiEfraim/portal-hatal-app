@@ -16,7 +16,7 @@ module.exports = {
 				screenN: { raw: "(min-width: 1900px)" },
 				screenL: { raw: "(min-width: 1921px)" },
 
-				screen24: { raw: "(min-height: 1048px)" },
+				screen24: { raw: "(min-height: 1030px)" },
 				screen27: { raw: "(min-height: 1200px)" },
 			},
 			colors: {
@@ -27,6 +27,7 @@ module.exports = {
 				gray: "#BEBEBE",
 				lightGray: "#787878",
 				red: "#DE1E1E",
+				lightRed: "#FFF0F0",
 			},
 			fontSize: {
 				sm: "18px",

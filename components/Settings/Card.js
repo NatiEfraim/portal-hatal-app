@@ -1,3 +1,4 @@
+import ImageWithFallback from "@components/ui/ImageWithFallback";
 import Input from "@components/ui/Input";
 import Image from "next/image";
 
@@ -5,15 +6,19 @@ export default function Card({ data }) {
 	console.log("data", data);
 
 	return (
-		<div className="bg-settingsBg  rounded-lg px-6 py-7">
+		<div className="bg-settingsBg  rounded-2xl px-6 py-7 flex-1">
 			<div className="w-full h-full flex gap-6">
-				<div>
-					<Image
+				<div className="shrink-0 hidden settingsMenuShort:block">
+					<ImageWithFallback
 						alt="card image"
-						src={data?.image_url}
 						width={200}
 						height={160}
-						className="w-[200px] h-[160px]"
+						draggable={false}
+						src={data?.image_url || ""}
+						fallBack={
+							"/assets/images/placeholders/websites-placeholder-settings.png"
+						}
+						className="w-[200px] h-[160px] !shrink-0"
 					/>
 				</div>
 				<div className="flex-1 flex flex-col gap-2">
@@ -26,7 +31,7 @@ export default function Card({ data }) {
 						placeholder="שם"
 						required={true}
 						disabled={false}
-						className="text-ml leading-none !py-[4.5px] !border-[#EDEDED] font-bold "
+						className="text-ml leading-none !py-[4.5px] !border-[#EDEDED] font-bold truncate "
 					/>
 					<Input
 						type="text"
@@ -37,7 +42,7 @@ export default function Card({ data }) {
 						placeholder="תיאור"
 						required={true}
 						disabled={false}
-						className="text-m py-[7px] !border-[#EDEDED]"
+						className="text-m py-[7px] !border-[#EDEDED] truncate"
 					/>
 					<Input
 						type="text"
@@ -48,7 +53,7 @@ export default function Card({ data }) {
 						placeholder="קישור"
 						required={true}
 						disabled={false}
-						className="text-m py-[7px] !border-[#EDEDED]"
+						className="text-m py-[7px] !border-[#EDEDED] truncate"
 					/>
 				</div>
 			</div>

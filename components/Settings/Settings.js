@@ -73,7 +73,7 @@ export default function Settings({
 									className={clsx(
 										"py-3 px-3 w-full   text-dark rounded-lg outline-none focus-visible:outline focus-visible:outline-lightBlue",
 										{
-											"text-white bg-blue font-medium pointer-events-none   ":
+											"text-white bg-blue font-medium pointer-events-none outline-none  ":
 												selected === section?.id,
 										}
 									)}
@@ -82,7 +82,7 @@ export default function Settings({
 								>
 									<div className=" w-full flex items-center justify-center settingsMenuShort:justify-start gap-2 cursor-pointer ">
 										{section?.icon}
-										<h2 className="max-w-[180px] text-m hidden settingsMenuNormal:block  truncate ">
+										<h2 className="w-[136px] text-right text-m hidden settingsMenuNormal:block  truncate ">
 											{section?.title}
 										</h2>
 										<h2 className="text-m hidden settingsMenuShort:block settingsMenuFold:hidden settingsMenuNormal:hidden">
@@ -96,14 +96,14 @@ export default function Settings({
 				</div>
 			</div>
 			{/* content */}
-			<section className="relative text-dark flex-1 h-full settings__section-clamp pt-10  max-h-[1031px] scroll overflow-y-auto scroll-smooth overscroll-none">
+			<section className="relative text-dark flex-1 h-full settings__section-clamp pt-10  max-h-[1031px] scroll overflow-y-auto scroll-smooth  ">
 				<Button
 					onClick={closePopup}
 					className="focus-visible:outline absolute left-5 top-5 !p-0 !rounded-full focus-visible:outline-lightBlue  "
 				>
 					<X className="w-8 h-8 text-gray  outline-none " />
 				</Button>
-				<div className="w-full h-full flex flex-col gap-12">
+				<div className="w-full h-full flex flex-col gap-12 ">
 					<h2 className="text-lg text-dark font-semibold ">
 						{selectedSection?.title}
 					</h2>
