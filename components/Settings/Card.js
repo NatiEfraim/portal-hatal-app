@@ -4,7 +4,7 @@ import Image from "next/image";
 
 export default function Card({ data }) {
 	console.log("data", data);
-
+	// TODO: figure out what to do with the image in lower resolutions
 	return (
 		<div className="bg-settingsBg  rounded-2xl px-6 py-7 flex-1">
 			<div className="w-full h-full flex gap-6">
