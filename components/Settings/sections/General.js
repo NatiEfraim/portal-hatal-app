@@ -4,10 +4,9 @@ import ImageWithFallback from "@components/ui/ImageWithFallback";
 import Input from "@components/ui/Input";
 import SettingsActions from "@components/ui/SettingsActions";
 
-import { ArrowLeftRight, Trash2 } from "lucide-react";
-import Image from "next/image";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { toast } from "react-toastify";
+import ImageButtons from "../ImageButtons";
 
 export default function General({ rahtal, getData, closePopup }) {
 	const initialData = useMemo(
@@ -29,7 +28,7 @@ export default function General({ rahtal, getData, closePopup }) {
 		}
 
 		try {
-			const response = axios.post(`/rahtal/${data?.uuid}`, formData);
+			const response = await axios.post(`/rahtal/${data?.uuid}`, formData);
 			if (response) {
 				getData();
 			}
@@ -59,11 +58,11 @@ export default function General({ rahtal, getData, closePopup }) {
 		});
 		return changedData;
 	}
-	function primaryAction() {
+	async function primaryAction() {
 		const changedData = getChangedData();
 
 		if (Object.keys(changedData).length > 0) {
-			updateRahtal(changedData);
+			await updateRahtal(changedData);
 		}
 	}
 	function secondaryAction() {
@@ -74,20 +73,18 @@ export default function General({ rahtal, getData, closePopup }) {
 			setHasChanges(false);
 		}
 	}
-	// Rahtal image actions
+
 	function handleAdd(event) {
 		const file = event.target.files[0];
 
 		if (file) {
-			if (file) {
-				const imageUrl = URL.createObjectURL(file);
+			const imageUrl = URL.createObjectURL(file);
 
-				setData((prevData) => ({
-					...prevData,
-					image_url: file,
-					display_image: imageUrl,
-				}));
-			}
+			setData((prevData) => ({
+				...prevData,
+				image_url: file,
+				display_image: imageUrl,
+			}));
 		}
 	}
 
@@ -146,37 +143,14 @@ export default function General({ rahtal, getData, closePopup }) {
 							className="w-[350px] h-[350px] !shrink-0 rounded-lg  "
 						/>
 					</div>
-					<div className="flex  gap-2">
-						<label
-							htmlFor="image_url"
-							className="flex items-center justify-center text-center py-2 px-4 font-main  rounded-lg  disabled:opacity-40 disabled:cursor-not-allowed  cursor-pointer focus-visible:outline-lightBlue outline-offset-1  outline-none  gap-2 text-white bg-blue text-base font-medium hover:brightness-90 transition-brightness duration-500 ease"
-						>
-							<ArrowLeftRight className="w-6 h-6 shrink-0" />{" "}
-							<span className="settingsMenuShort:hidden">החלפה</span>
-							<span className="hidden settingsMenuShort:block">
-								החלפת תמונה
-							</span>
-							<input
-								ref={fileInputRef}
-								type="file"
-								id="image_url"
-								onChange={handleAdd}
-								accept="image/*"
-								className="hidden"
-							/>
-						</label>
-						<Button
-							onClick={handleDelete}
-							disabled={!data?.image_url}
-							className="gap-2 bg-[#FFF0F0] disabled:opacity-60  text-red text-base font-medium hover:bg-red hover:text-white transition-colors duration-500 ease "
-						>
-							<Trash2 className="w-6 h-6 shrink-0" />{" "}
-							<span className="settingsMenuShort:hidden">מחיקה</span>
-							<span className="hidden settingsMenuShort:block">
-								מחיקת תמונה
-							</span>
-						</Button>
-					</div>
+					<ImageButtons
+						fileInputRef={fileInputRef}
+						textMode="full"
+						fileID="image_url"
+						handleAdd={handleAdd}
+						handleDelete={handleDelete}
+						isDisabled={!data?.image_url}
+					/>
 				</div>
 			</div>
 			<SettingsActions

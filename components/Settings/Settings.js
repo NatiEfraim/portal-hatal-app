@@ -55,7 +55,7 @@ export default function Settings({
 	const selectedSection = sections?.find((section) => section?.id === selected);
 
 	return (
-		<div className=" bg-white min-w-[425px] w-3/4 h-[90%] max-h-[1031px] rounded-2xl shadow-popup flex overflow-hidden ">
+		<div className=" bg-white min-w-[425px] w-4/5 h-[90%] max-h-[1031px] rounded-2xl shadow-popup flex overflow-hidden ">
 			{/* Menu */}
 			<div className="bg-settingsBg h-full whitespace-nowrap min-w-[57px] w-fit settings__sidebar-clamp max-w-[356px]  settings__sidebar-clamp text-black px-2 py-6  border-l border-gray ">
 				<div className="flex flex-col w-full h-full gap-14 overflow-y-auto scroll-smooth">
