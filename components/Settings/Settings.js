@@ -98,6 +98,7 @@ export default function Settings({
 			{/* content */}
 			<section className="relative text-dark flex-1 h-full settings__section-clamp pt-10  max-h-[1031px] scroll overflow-y-auto scroll-smooth  ">
 				<Button
+					title="close button"
 					onClick={closePopup}
 					className="focus-visible:outline absolute left-5 top-5 !p-0 !rounded-full focus-visible:outline-lightBlue  "
 				>

@@ -7,6 +7,8 @@ import ImageButtons from "./ImageButtons";
 import { useRef } from "react";
 
 export default function Card({ data }) {
+	console.log("data", data);
+
 	const fileInputRef = useRef(null);
 	// TODO: figure out what to do with the image in lower resolutions
 	return (
@@ -25,7 +27,15 @@ export default function Card({ data }) {
 						className="w-[200px] h-[160px] !shrink-0"
 					/>
 					<div className=" bg-black bg-opacity-40 rounded-lg absolute inset-0 group-hover:opacity-100 opacity-0 flex items-center justify-center transition-opacity duration-500 ease">
-						stuff
+						<ImageButtons
+							fileInputRef={fileInputRef}
+							textMode="none"
+							fileID={`file-${data?.uuid}`}
+
+							// handleAdd={}
+							// handleDelete={}
+							// isDisabled
+						/>
 					</div>
 				</div>
 				<div className="flex-1 flex flex-col gap-2">
@@ -46,7 +56,7 @@ export default function Card({ data }) {
 						id={`name-${data?.uuid}`}
 						name="name"
 						// handleChange={}
-						// value={}
+						value={data?.name}
 						placeholder="שם"
 						required={true}
 						disabled={false}
@@ -57,7 +67,7 @@ export default function Card({ data }) {
 						id={`description-${data?.uuid}`}
 						name="description"
 						// handleChange={}
-						// value={}
+						value={data?.description}
 						placeholder="תיאור"
 						required={true}
 						disabled={false}
@@ -68,11 +78,12 @@ export default function Card({ data }) {
 						id={`link-${data?.uuid}`}
 						name="link"
 						// handleChange={}
-						// value={}
+						dir="ltr"
+						value={data?.link}
 						placeholder="קישור"
 						required={true}
 						disabled={false}
-						className="websites__inputs-clamp  max-h-12  !border-[#EDEDED] truncate"
+						className="websites__inputs-clamp  max-h-12   !border-[#EDEDED] truncate"
 					/>
 				</div>
 			</div>

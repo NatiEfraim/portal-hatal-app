@@ -14,6 +14,7 @@ export default function Input({
 	pattern,
 	max,
 	min,
+	dir,
 	disabled,
 	className,
 	errors,
@@ -37,6 +38,7 @@ export default function Input({
 					if (!validate) return;
 					handleBlur();
 				}}
+				dir={dir}
 				value={value}
 				placeholder={placeholder}
 				required={required}
