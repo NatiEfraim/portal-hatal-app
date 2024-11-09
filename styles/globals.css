@@ -206,3 +206,10 @@ I increase from 21inch to 27inch by 1.4
 	padding-right: clamp(0.5rem, 0rem + 1.6vw, 1.5rem);
 	padding-left: clamp(0.5rem, 0rem + 1.6vw, 1.5rem);
 }
+
+.websites__inputs-clamp {
+	font-size: clamp(1.125rem, 0.843rem + 0.9vw, 1.5rem);
+}
+.websites__inputs-title-clamp {
+	font-size: clamp(1.25rem, 0.874rem + 1.203vw, 1.75rem);
+}

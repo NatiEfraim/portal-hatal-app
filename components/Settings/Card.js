@@ -1,14 +1,18 @@
+import Button from "@components/ui/Button";
 import ImageWithFallback from "@components/ui/ImageWithFallback";
 import Input from "@components/ui/Input";
+import { ArrowLeftRight, Trash2 } from "lucide-react";
 import Image from "next/image";
+import ImageButtons from "./ImageButtons";
+import { useRef } from "react";
 
 export default function Card({ data }) {
-	console.log("data", data);
+	const fileInputRef = useRef(null);
 	// TODO: figure out what to do with the image in lower resolutions
 	return (
 		<div className="bg-settingsBg  rounded-2xl px-6 py-7 flex-1">
 			<div className="w-full h-full flex gap-6">
-				<div className="shrink-0 hidden settingsMenuShort:block">
+				<div className="group relative shrink-0 hidden settingsMenuShort:block">
 					<ImageWithFallback
 						alt="card image"
 						width={200}
@@ -20,40 +24,55 @@ export default function Card({ data }) {
 						}
 						className="w-[200px] h-[160px] !shrink-0"
 					/>
+					<div className=" bg-black bg-opacity-40 rounded-lg absolute inset-0 group-hover:opacity-100 opacity-0 flex items-center justify-center transition-opacity duration-500 ease">
+						stuff
+					</div>
 				</div>
 				<div className="flex-1 flex flex-col gap-2">
+					<div className="settingsMenuShort:hidden flex items-center gap-2">
+						<h2 className="font-medium text-m">תמונה:</h2>
+						<ImageButtons
+							fileInputRef={fileInputRef}
+							textMode="partial"
+							fileID={`file-${data?.uuid}`}
+
+							// handleAdd={}
+							// handleDelete={}
+							// isDisabled
+						/>
+					</div>
 					<Input
 						type="text"
-						id={data?.uuid}
+						id={`name-${data?.uuid}`}
 						name="name"
 						// handleChange={}
 						// value={}
 						placeholder="שם"
 						required={true}
 						disabled={false}
-						className="text-ml leading-none !py-[4.5px] !border-[#EDEDED] font-bold truncate "
+						className="websites__inputs-title-clamp    max-h-12  !border-[#EDEDED] font-bold truncate "
 					/>
 					<Input
 						type="text"
-						id={data?.uuid}
+						id={`description-${data?.uuid}`}
 						name="description"
 						// handleChange={}
 						// value={}
 						placeholder="תיאור"
 						required={true}
 						disabled={false}
-						className="text-m py-[7px] !border-[#EDEDED] truncate"
+						className="websites__inputs-clamp max-h-12  !border-[#EDEDED] truncate"
 					/>
 					<Input
 						type="text"
-						id={data?.uuid}
+						id={`link-${data?.uuid}`}
 						name="link"
 						// handleChange={}
 						// value={}
 						placeholder="קישור"
 						required={true}
 						disabled={false}
-						className="text-m py-[7px] !border-[#EDEDED] truncate"
+						className="websites__inputs-clamp  max-h-12  !border-[#EDEDED] truncate"
 					/>
 				</div>
 			</div>
