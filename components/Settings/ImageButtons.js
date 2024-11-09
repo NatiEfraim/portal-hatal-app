@@ -16,21 +16,32 @@ export default function ImageButtons({
 				htmlFor={fileID}
 				className={clsx(
 					"flex items-center justify-center text-center py-2 px-4 font-main rounded-lg disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer focus-visible:outline-lightBlue outline-offset-1 outline-none gap-2 text-white bg-blue text-base font-medium hover:brightness-90 transition-brightness duration-500 ease",
-					{ "": textMode === "partial" },
-					{ "": textMode === "none" }
+					{
+						"!p-2": textMode === "partial",
+					},
+					{ "!p-2": textMode === "none" }
 				)}
 			>
 				<ArrowLeftRight className="w-6 h-6 shrink-0" />
 				<span
 					className={clsx(
 						"settingsMenuShort:hidden",
-						{ "": textMode === "partial" },
-						{ "": textMode === "none" }
+						{
+							" !hidden settingsMenuSmall:!block settingsMenuShort:!block":
+								textMode === "partial",
+						},
+						{ "!hidden": textMode === "none" }
 					)}
 				>
 					החלפה
 				</span>
-				<span className={clsx("hidden settingsMenuShort:block")}>
+				<span
+					className={clsx(
+						"hidden settingsMenuShort:block",
+						{ "settingsMenuShort:!hidden": textMode === "partial" },
+						{ "!hidden": textMode === "none" }
+					)}
+				>
 					החלפת תמונה
 				</span>
 				<input
@@ -47,16 +58,19 @@ export default function ImageButtons({
 				disabled={isDisabled}
 				className={clsx(
 					"gap-2 bg-[#FFF0F0] disabled:opacity-60 text-red text-base font-medium hover:bg-red hover:text-white transition-colors duration-500 ease",
-					{ "": textMode === "partial" },
-					{ "": textMode === "none" }
+					{ "!p-2": textMode === "partial" },
+					{ "!p-2": textMode === "none" }
 				)}
 			>
 				<Trash2 className="w-6 h-6 shrink-0" />
 				<span
 					className={clsx(
 						"settingsMenuShort:hidden",
-						{ "": textMode === "partial" },
-						{ "": textMode === "none" }
+						{
+							"!hidden settingsMenuSmall:!block settingsMenuShort:!block":
+								textMode === "partial",
+						},
+						{ "!hidden": textMode === "none" }
 					)}
 				>
 					מחיקה
@@ -64,8 +78,8 @@ export default function ImageButtons({
 				<span
 					className={clsx(
 						"hidden settingsMenuShort:block",
-						{ "": textMode === "partial" },
-						{ "": textMode === "none" }
+						{ "settingsMenuShort:!hidden": textMode === "partial" },
+						{ "!hidden": textMode === "none" }
 					)}
 				>
 					מחיקת תמונה
