@@ -14,7 +14,7 @@ export default function Websites({ websites, closePopup }) {
 		<div className=" flex-1 flex flex-col gap-5 justify-between last:pb-3">
 			<div className=" flex flex-col gap-10 ">
 				<div className="flex gap-2">
-					<Search />
+					<Search id={"websites-search"} />
 					<Button className="text-white bg-blue gap-2 text-base font-medium">
 						<CirclePlus className="w-6 h-6" />{" "}
 						<span className="hidden settingsMenuNormal:block">קישור חדש</span>
@@ -31,7 +31,7 @@ export default function Websites({ websites, closePopup }) {
 								dir="rtl"
 								className="flex items-center gap-6 last:z-10 pl-2 "
 							>
-								<Card data={data} />
+								<Card data={website} />
 								<Delete />
 							</div>
 						))}

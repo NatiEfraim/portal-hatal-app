@@ -12,7 +12,7 @@ export default function Admins({ admins, closePopup }) {
 		<div className="flex-1 flex flex-col justify-between gap-5  last:pb-3">
 			<div className="flex flex-col gap-10">
 				<div className="flex gap-2">
-					<Search />
+					<Search id={"admins-search"} />
 					<Button className="text-white bg-blue gap-2 text-base font-medium">
 						<UserPlus className="w-6 h-6 " />{" "}
 						<span className="hidden settingsMenuNormal:block">
@@ -25,7 +25,6 @@ export default function Admins({ admins, closePopup }) {
 						className="flex flex-col gap-2 h-full overflow-y-auto max-h-[56vh] screen24:gap-3 screen24:max-h-[59vh] screen27:max-h-[54vh]   scrollbar pr-2"
 						dir="ltr"
 					>
-						{/* max-h-[504px] screen24:max-h-[570px] */}
 						{data?.map((admin) => (
 							<div
 								key={admin?.uuid}

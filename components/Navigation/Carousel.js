@@ -67,6 +67,7 @@ export default function Carousel({ websites }) {
 		<div className="relative w-full h-full flex flex-col gap-14">
 			<div className="w-full screenFold:w-1/2 nav__sides-clamp">
 				<Search
+					id={"carousel-search"}
 					query={query}
 					setQuery={setQuery}
 				/>
