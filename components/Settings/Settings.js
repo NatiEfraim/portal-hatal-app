@@ -54,11 +54,11 @@ export default function Settings({
 	];
 
 	const selectedSection = sections?.find((section) => section?.id === selected);
-
+	// TODO: create focus trap for settings and create popups
 	return (
 		<div className="bg-white min-w-[425px]  w-4/5 h-[90%] max-h-[1031px] rounded-2xl overflow-hidden shadow-popup flex  bg-clip-border  ">
 			{/* Menu */}
-			<div className="bg-settingsBg   h-full whitespace-nowrap min-w-[57px] w-fit settings__sidebar-clamp max-w-[356px]  settings__sidebar-clamp text-black px-2 py-6  border-l border-gray  ">
+			<div className="bg-settingsBg z-10  h-full whitespace-nowrap min-w-[57px] w-fit settings__sidebar-clamp max-w-[356px]  settings__sidebar-clamp text-black px-2 py-6  border-l border-gray  ">
 				<div className="flex flex-col w-full h-full gap-14 overflow-y-auto scroll-smooth">
 					<div className="flex gap-2 items-center justify-center settingsMenuShort:justify-start leading-none">
 						<SettingsIcon className="w-8 h-8" />
@@ -67,12 +67,12 @@ export default function Settings({
 						</h1>
 					</div>
 					<div className="w-full  h-full ">
-						<nav className="w-full flex flex-col items-center justify-center settingsMenuShort:items-start gap-6">
+						<nav className="w-full flex flex-col items-center justify-center settingsMenuShort:items-start gap-6 px-1">
 							{sections?.map((section) => (
 								<button
 									type="button"
 									className={clsx(
-										"py-3 px-3 w-full   text-dark rounded-lg outline-none focus-visible:outline focus-visible:outline-lightBlue",
+										"py-3 px-2 w-full   text-dark rounded-lg outline-none focus-visible:outline focus-visible:outline-lightBlue z-20",
 										{
 											"text-white bg-blue font-medium pointer-events-none outline-none  ":
 												selected === section?.id,
@@ -81,7 +81,7 @@ export default function Settings({
 									key={section?.id}
 									onClick={() => setSelected(section?.id)}
 								>
-									<div className=" w-full flex items-center justify-center settingsMenuShort:justify-start gap-2 cursor-pointer ">
+									<div className=" w-full flex items-center justify-center settingsMenuShort:justify-start gap-2 cursor-pointer  ">
 										{section?.icon}
 										<h2 className="w-[136px] text-right text-m hidden settingsMenuNormal:block  truncate ">
 											{section?.title}

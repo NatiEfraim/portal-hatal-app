@@ -19,6 +19,7 @@ export default function Input({
 	className,
 	errors,
 	setErrors,
+	tabIndex,
 }) {
 	function handleBlur() {
 		const error = validateField(required, value, pattern);
@@ -38,6 +39,7 @@ export default function Input({
 					if (!validate) return;
 					handleBlur();
 				}}
+				tabIndex={tabIndex}
 				dir={dir}
 				value={value}
 				placeholder={placeholder}

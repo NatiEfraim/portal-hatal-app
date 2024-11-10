@@ -9,10 +9,12 @@ export default function Delete({
 	isDisabled,
 	buttonClassName,
 	iconClassName,
+	tabIndex,
 }) {
 	return (
 		<Button
 			type="button"
+			tabIndex={tabIndex}
 			className={buttonClassName}
 			title="Delete Button"
 			disabled={isDisabled}

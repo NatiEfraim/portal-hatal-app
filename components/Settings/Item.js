@@ -23,6 +23,7 @@ export default function Item({ data, handleDelete, isDisabled }) {
 			</div>
 
 			<Delete
+				tabIndex={-1}
 				isDisabled={isDisabled}
 				handleDelete={handleDelete}
 				uuid={data?.uuid}

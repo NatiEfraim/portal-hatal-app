@@ -147,6 +147,7 @@ export default function General({ rahtal, getData, closePopup }) {
 						handleAdd={handleAdd}
 						handleDelete={handleDelete}
 						isDisabled={!data?.image_url}
+						tabIndex={0}
 					/>
 				</div>
 			</div>

@@ -8,7 +8,7 @@ import Delete from "@components/ui/Delete";
 
 export default function Websites({ websites, closePopup }) {
 	const [data, setData] = useState(websites);
-	console.log("data", data);
+	const [hasChanges, setHasChanges] = useState(false);
 
 	return (
 		<div className=" flex-1 flex flex-col gap-5 justify-between last:pb-3">
@@ -34,6 +34,7 @@ export default function Websites({ websites, closePopup }) {
 								<Card data={website} />
 								<Delete
 									uuid={website?.uuid}
+									tabIndex={-1}
 									// handleDelete
 									// isDisabled,
 									buttonClassName="!p-3 !rounded-full w-fit bg-lightRed "
@@ -48,7 +49,7 @@ export default function Websites({ websites, closePopup }) {
 
 			<SettingsActions
 				primaryText="שמור שינויים"
-				// secondaryText={hasChanges ? "ביטול" : "סגור"}
+				secondaryText={hasChanges ? "ביטול" : "סגור"}
 				// hasChanges={hasChanges}
 				// primaryAction={primaryAction}
 				// secondaryAction={secondaryAction}

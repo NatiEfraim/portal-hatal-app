@@ -31,6 +31,7 @@ export default function Card({ data }) {
 							fileInputRef={fileInputRef}
 							textMode="none"
 							fileID={`file-${data?.uuid}`}
+							tabIndex={-1}
 
 							// handleAdd={}
 							// handleDelete={}
@@ -45,7 +46,7 @@ export default function Card({ data }) {
 							fileInputRef={fileInputRef}
 							textMode="partial"
 							fileID={`file-${data?.uuid}`}
-
+							tabIndex={-1}
 							// handleAdd={}
 							// handleDelete={}
 							// isDisabled
@@ -57,6 +58,7 @@ export default function Card({ data }) {
 						name="name"
 						// handleChange={}
 						value={data?.name}
+						tabIndex={-1}
 						placeholder="שם"
 						required={true}
 						disabled={false}
@@ -68,6 +70,7 @@ export default function Card({ data }) {
 						name="description"
 						// handleChange={}
 						value={data?.description}
+						tabIndex={-1}
 						placeholder="תיאור"
 						required={true}
 						disabled={false}
@@ -78,6 +81,7 @@ export default function Card({ data }) {
 						id={`link-${data?.uuid}`}
 						name="link"
 						// handleChange={}
+						tabIndex={-1}
 						dir="ltr"
 						value={data?.link}
 						placeholder="קישור"
