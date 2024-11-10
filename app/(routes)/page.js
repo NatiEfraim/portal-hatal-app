@@ -13,7 +13,7 @@ export default function Home() {
 		if (user) {
 			router.push("/home");
 		} else {
-			login(setErrors, { personal_id: "123456789" });
+			login(setErrors, { personal_number: "1234567" });
 		}
 	}, [user, login, router]);
 	return (
