@@ -21,6 +21,7 @@ export default function Settings({
 	getWebsites,
 }) {
 	const [selected, setSelected] = useState(1);
+	// TODO: make this into a wrapper componeent
 	useEffect(() => {
 		if (editMode) {
 			const container = settingsRef.current;
