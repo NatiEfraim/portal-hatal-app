@@ -15,23 +15,6 @@ export default function Admin({
 	const [editMode, setEditMode] = useState(false);
 
 	const settingsRef = useRef(null);
-	useEffect(() => {
-		if (editMode && settingsRef.current) {
-			const container = settingsRef.current;
-			const handleFocusOut = (ev) => {
-				if (container && !container.contains(ev.relatedTarget)) {
-					container.focus();
-				}
-			};
-
-			container.setAttribute("tabindex", "-1");
-			container.addEventListener("focusout", handleFocusOut);
-
-			return () => {
-				container.removeEventListener("focusout", handleFocusOut);
-			};
-		}
-	}, [editMode]);
 
 	function closePopup() {
 		setEditMode(false);
