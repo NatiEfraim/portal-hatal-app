@@ -4,7 +4,7 @@ import { CirclePlus } from "lucide-react";
 import Card from "../Card";
 import { useState } from "react";
 import SettingsActions from "@components/ui/SettingsActions";
-import Delete from "../Delete";
+import Delete from "@components/ui/Delete";
 
 export default function Websites({ websites, closePopup }) {
 	const [data, setData] = useState(websites);
@@ -22,7 +22,7 @@ export default function Websites({ websites, closePopup }) {
 				</div>
 				<div className="relative ">
 					<div
-						className="relative flex flex-col gap-2 h-full overflow-y-auto max-h-[56vh] screen24:max-h-[60vh] screen27:max-h-[56vh] scrollbar pr-2 "
+						className="relative flex flex-col gap-2  overflow-y-auto h-[56vh]  screen24:h-[60vh] screen27:h-[56vh]  scrollbar pr-2 "
 						dir="ltr"
 					>
 						{data?.map((website) => (
@@ -32,7 +32,13 @@ export default function Websites({ websites, closePopup }) {
 								className="flex items-center gap-6 last:z-10 pl-2 "
 							>
 								<Card data={website} />
-								<Delete />
+								<Delete
+									uuid={website?.uuid}
+									// handleDelete
+									// isDisabled,
+									buttonClassName="!p-3 !rounded-full w-fit bg-lightRed "
+									iconClassName="w-6 h-6 text-red settingsMenuNormal:w-8 settingsMenuNormal:h-8"
+								/>
 							</div>
 						))}
 					</div>
@@ -41,9 +47,11 @@ export default function Websites({ websites, closePopup }) {
 			</div>
 
 			<SettingsActions
-			// hasChanges={hasChanges}
-			// primaryAction={primaryAction}
-			// secondaryAction={secondaryAction}
+				primaryText="שמור שינויים"
+				// secondaryText={hasChanges ? "ביטול" : "סגור"}
+				// hasChanges={hasChanges}
+				// primaryAction={primaryAction}
+				// secondaryAction={secondaryAction}
 			/>
 		</div>
 	);

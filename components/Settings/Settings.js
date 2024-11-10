@@ -10,6 +10,7 @@ import Websites from "./sections/Websites";
 
 export default function Settings({
 	closePopup,
+	user,
 	rahtal,
 	admins,
 	websites,
@@ -57,7 +58,7 @@ export default function Settings({
 	return (
 		<div className=" bg-white min-w-[425px] w-4/5 h-[90%] max-h-[1031px] rounded-2xl shadow-popup flex overflow-hidden ">
 			{/* Menu */}
-			<div className="bg-settingsBg h-full whitespace-nowrap min-w-[57px] w-fit settings__sidebar-clamp max-w-[356px]  settings__sidebar-clamp text-black px-2 py-6  border-l border-gray ">
+			<div className="bg-settingsBg h-full whitespace-nowrap min-w-[57px] w-fit settings__sidebar-clamp max-w-[356px]  settings__sidebar-clamp text-black px-2 py-6  border-l border-gray  ">
 				<div className="flex flex-col w-full h-full gap-14 overflow-y-auto scroll-smooth">
 					<div className="flex gap-2 items-center justify-center settingsMenuShort:justify-start leading-none">
 						<SettingsIcon className="w-8 h-8" />
@@ -96,7 +97,7 @@ export default function Settings({
 				</div>
 			</div>
 			{/* content */}
-			<section className="relative text-dark flex-1 h-full settings__section-clamp pt-10  max-h-[1031px] scroll overflow-y-auto scroll-smooth  ">
+			<section className="relative text-dark flex-1 h-full settings__section-clamp pt-10  max-h-[1031px] scroll overflow-y-auto scroll-smooth rounded-tl-2xl rounded-bl-2xl  ">
 				<Button
 					title="close button"
 					onClick={closePopup}
@@ -113,6 +114,7 @@ export default function Settings({
 						<selectedSection.page
 							{...{ [selectedSection?.nameId]: selectedSection?.data }}
 							closePopup={closePopup}
+							user={user}
 							getData={selectedSection?.getData}
 						/>
 					)}

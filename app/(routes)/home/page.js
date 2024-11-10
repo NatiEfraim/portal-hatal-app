@@ -11,11 +11,12 @@ import { toast } from "react-toastify";
 
 export default function HomePage() {
 	const { user } = useAuth({ middleware: "auth" });
-	const isAdmin = user?.data?.role?.name === "admin";
+
 	const [loading, setLoading] = useState(true);
 	const [rahtal, setRahtal] = useState({});
 	const [admins, setAdmins] = useState([]);
 	const [websites, setWebsites] = useState([]);
+	console.log(admins, websites);
 
 	useEffect(() => {
 		const fetchData = async () => {
@@ -25,6 +26,9 @@ export default function HomePage() {
 					axios.get("/users/admins"),
 					axios.get("/websites"),
 				]);
+				console.log("rahtalRes", rahtalRes);
+				console.log("adminsRes", adminsRes);
+				console.log("websitesRes", websitesRes);
 
 				setRahtal(rahtalRes?.data?.data ?? {});
 				setAdmins(adminsRes?.data?.data ?? []);
@@ -94,7 +98,7 @@ export default function HomePage() {
 
 						<section className="w-full flex-1">
 							<Hero
-								isAdmin={isAdmin}
+								user={user?.data}
 								admins={admins}
 								websites={websites}
 								rahtal={rahtal}

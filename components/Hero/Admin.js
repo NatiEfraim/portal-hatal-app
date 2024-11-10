@@ -4,7 +4,7 @@ import AdminButtons from "./AdminButtons";
 import Settings from "@components/Settings/Settings";
 
 export default function Admin({
-	isAdmin,
+	user,
 	websites,
 	admins,
 	rahtal,
@@ -39,6 +39,7 @@ export default function Admin({
 	function openPopup() {
 		setEditMode(true);
 	}
+	const isAdmin = user?.role?.name === "admin";
 
 	return (
 		<>
@@ -57,6 +58,7 @@ export default function Admin({
 				>
 					<Settings
 						closePopup={closePopup}
+						user={user}
 						admins={admins}
 						websites={websites}
 						rahtal={rahtal}

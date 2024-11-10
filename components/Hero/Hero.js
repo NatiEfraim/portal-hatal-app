@@ -4,7 +4,7 @@ import Link from "next/link";
 import ImageWithFallback from "@components/ui/ImageWithFallback";
 
 export default function Hero({
-	isAdmin,
+	user,
 	admins,
 	websites,
 	rahtal,
@@ -15,7 +15,7 @@ export default function Hero({
 	return (
 		<div className="w-full h-full flex flex-col text-white pt-6 hero__gap-clamp  screenS:gap-14 ">
 			<Admin
-				isAdmin={isAdmin}
+				user={user}
 				admins={admins}
 				websites={websites}
 				rahtal={rahtal}

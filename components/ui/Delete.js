@@ -1,13 +1,24 @@
 import { Trash2 } from "lucide-react";
 import React from "react";
+import Button from "./Button";
+import clsx from "clsx";
 
-export default function Delete() {
+export default function Delete({
+	uuid,
+	handleDelete,
+	isDisabled,
+	buttonClassName,
+	iconClassName,
+}) {
 	return (
-		<button
+		<Button
 			type="button"
-			className=""
+			className={buttonClassName}
+			title="Delete Button"
+			disabled={isDisabled}
+			onClick={() => handleDelete(uuid)}
 		>
-			<Trash2 className="text-red w-6 h-6" />
-		</button>
+			<Trash2 className={clsx("text-red", iconClassName)} />
+		</Button>
 	);
 }

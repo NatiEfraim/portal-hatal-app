@@ -1,21 +1,18 @@
 import axios from "@app/lib/axios";
-import Button from "@components/ui/Button";
 import ImageWithFallback from "@components/ui/ImageWithFallback";
 import Input from "@components/ui/Input";
 import SettingsActions from "@components/ui/SettingsActions";
 
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { toast } from "react-toastify";
 import ImageButtons from "../ImageButtons";
 
 export default function General({ rahtal, getData, closePopup }) {
-	const initialData = useMemo(
-		() => ({
-			...rahtal,
-			display_image: rahtal?.image_url,
-		}),
-		[rahtal]
-	);
+	const initialData = {
+		...rahtal,
+		display_image: rahtal?.image_url,
+	};
+
 	const [data, setData] = useState(initialData);
 
 	const [hasChanges, setHasChanges] = useState(false);
@@ -156,7 +153,8 @@ export default function General({ rahtal, getData, closePopup }) {
 			<SettingsActions
 				// TODO: check what the intended behaivor should be
 				isDisabled={!hasChanges}
-				hasChanges={hasChanges}
+				primaryText="שמור שינויים"
+				secondaryText={hasChanges ? "ביטול" : "סגור"}
 				primaryAction={primaryAction}
 				secondaryAction={secondaryAction}
 			/>

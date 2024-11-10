@@ -1,7 +1,7 @@
 import React from "react";
 import Delete from "../ui/Delete";
 
-export default function Item({ data }) {
+export default function Item({ data, handleDelete, isDisabled }) {
 	const initialCharacter = data?.full_name?.split(" ")[0]?.[0];
 	return (
 		<div className="w-full  flex justify-between items-center admins-item-clamp h-14 py-4 screen24:text-base  text-sm">
@@ -22,7 +22,13 @@ export default function Item({ data }) {
 				</p>
 			</div>
 
-			<Delete />
+			<Delete
+				isDisabled={isDisabled}
+				handleDelete={handleDelete}
+				uuid={data?.uuid}
+				buttonClassName="!p-1"
+				iconClassName="w-6 h-6 "
+			/>
 		</div>
 	);
 }

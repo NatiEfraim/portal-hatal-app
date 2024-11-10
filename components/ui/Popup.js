@@ -1,0 +1,34 @@
+import { X } from "lucide-react";
+import React from "react";
+import Button from "./Button";
+import SettingsActions from "./SettingsActions";
+
+export default function Popup({ content, closePopup, title }) {
+	return (
+		<div className="w-full h-full absolute  inset-0 flex justify-center items-center bg-[#00000073] backdrop-blur-sm  z-40  ">
+			<div className="relative bg-white w-fit  h-fit rounded-2xl shadow-popup flex overflow-hidden p-8">
+				<Button
+					title="close button"
+					onClick={closePopup}
+					className="focus-visible:outline absolute left-2 top-3 !p-0 !rounded-full focus-visible:outline-lightBlue"
+				>
+					<X className="w-8 h-8 text-gray  outline-none " />
+				</Button>
+				<div className="w-full h-full flex flex-col justify-between gap-6">
+					<div className="flex flex-col gap-10">
+						<h1 className="text-lg font-semibold">{title}</h1>
+
+						{content}
+					</div>
+					<div className="w-full flex items-center justify-start">
+						<SettingsActions
+							primaryText="הוסף"
+							secondaryText="ביטול"
+							secondaryAction={closePopup}
+						/>
+					</div>
+				</div>
+			</div>
+		</div>
+	);
+}
