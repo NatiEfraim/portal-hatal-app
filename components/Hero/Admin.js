@@ -53,7 +53,7 @@ export default function Admin({
 			</div>
 			{editMode && (
 				<div
-					className="absolute inset-0 flex justify-center items-center backdrop-blur-sm  z-40 "
+					className="absolute inset-0 flex justify-center items-center backdrop-blur-sm   z-40 "
 					ref={settingsRef}
 				>
 					<Settings

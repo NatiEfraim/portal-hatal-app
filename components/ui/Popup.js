@@ -5,7 +5,7 @@ import SettingsActions from "./SettingsActions";
 
 export default function Popup({ content, closePopup, title }) {
 	return (
-		<div className="w-full h-full absolute  inset-0 flex justify-center items-center bg-[#00000073] backdrop-blur-sm  z-40  ">
+		<div className="w-full h-full absolute  inset-0 flex justify-center  items-center bg-[#00000040] backdrop-blur-sm   z-40  ">
 			<div className="relative bg-white w-fit  h-fit rounded-2xl shadow-popup flex overflow-hidden p-8">
 				<Button
 					title="close button"
