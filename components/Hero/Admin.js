@@ -40,6 +40,8 @@ export default function Admin({
 					ref={settingsRef}
 				>
 					<Settings
+						editMode={editMode}
+						settingsRef={settingsRef}
 						closePopup={closePopup}
 						user={user}
 						admins={admins}

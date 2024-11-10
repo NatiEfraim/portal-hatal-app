@@ -1,6 +1,6 @@
 import clsx from "clsx";
 import { SettingsIcon, X } from "lucide-react";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 
 import { Link, SlidersHorizontal, UsersRound } from "lucide-react";
 import Button from "../ui/Button";
@@ -9,6 +9,8 @@ import Admins from "./sections/Admins";
 import Websites from "./sections/Websites";
 
 export default function Settings({
+	editMode,
+	settingsRef,
 	closePopup,
 	user,
 	rahtal,
@@ -19,7 +21,40 @@ export default function Settings({
 	getWebsites,
 }) {
 	const [selected, setSelected] = useState(1);
+	useEffect(() => {
+		if (editMode) {
+			const container = settingsRef.current;
+			const focusableElements = Array.from(
+				container.querySelectorAll(
+					'button:not([disabled]):not([tabIndex="-1"]), input:not([disabled]):not([tabIndex="-1"]):not(.hidden), [tabindex]:not([tabindex="-1"])'
+				)
+			);
+			console.log("focusable elements: ", focusableElements);
 
+			const firstElement = focusableElements[0];
+			const lastElement = focusableElements[focusableElements.length - 1];
+
+			const handleTabKeyPress = (event) => {
+				if (event.key === "Tab") {
+					if (event.shiftKey && document.activeElement === firstElement) {
+						event.preventDefault();
+						lastElement.focus();
+					} else if (
+						!event.shiftKey &&
+						document.activeElement === lastElement
+					) {
+						event.preventDefault();
+						firstElement.focus();
+					}
+				}
+			};
+
+			document.addEventListener("keydown", handleTabKeyPress);
+			return () => {
+				document.removeEventListener("keydown", handleTabKeyPress);
+			};
+		}
+	}, [editMode, selected]);
 	const sections = [
 		{
 			id: 1,

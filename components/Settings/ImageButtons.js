@@ -58,7 +58,7 @@ export default function ImageButtons({
 			<Button
 				onClick={handleDelete}
 				disabled={isDisabled}
-				tabIndex={tabIndex}
+				tabIndex={isDisabled ? -1 : tabIndex}
 				title="Delete Image"
 				className={clsx(
 					"gap-2 bg-[#FFF0F0] disabled:opacity-60 text-red text-base font-medium hover:bg-red hover:text-white transition-colors duration-500 ease",
