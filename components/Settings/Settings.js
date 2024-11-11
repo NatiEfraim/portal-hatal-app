@@ -20,7 +20,6 @@ export default function Settings({
 	updateRahtal,
 }) {
 	const [selected, setSelected] = useState(1);
-	// TODO: make this into a wrapper componeent
 
 	const sections = [
 		{

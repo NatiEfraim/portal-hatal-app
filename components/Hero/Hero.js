@@ -9,6 +9,7 @@ export default function Hero({
 	websites,
 	rahtal,
 	getRahtal,
+	updateRahtal,
 	getAdmins,
 	getWebsites,
 }) {
@@ -20,6 +21,7 @@ export default function Hero({
 				websites={websites}
 				rahtal={rahtal}
 				getRahtal={getRahtal}
+				updateRahtal={updateRahtal}
 				getAdmins={getAdmins}
 				getWebsites={getWebsites}
 			/>
@@ -69,7 +71,7 @@ export default function Hero({
 						width={400}
 						height={477}
 						draggable={false}
-						src={rahtal?.image_url || ""}
+						src={rahtal?.image || ""}
 						fallBack={"/assets/images/placeholders/hero-placeholder.png"}
 						className="hero__image-clamp  shrink-0 shadow-hero rounded-lg "
 					/>

@@ -7,39 +7,20 @@ import { useEffect, useRef, useState } from "react";
 import { toast } from "react-toastify";
 import ImageButtons from "../ImageButtons";
 
-export default function General({ rahtal, getData, closePopup }) {
-	const initialData = {
-		...rahtal,
-		display_image: rahtal?.image_url,
-	};
-
-	const [data, setData] = useState(initialData);
+export default function General({ rahtal, updateData, closePopup }) {
+	const [data, setData] = useState(rahtal);
+	useEffect(() => {
+		setData(rahtal);
+	}, [rahtal]);
 
 	const [hasChanges, setHasChanges] = useState(false);
 	const fileInputRef = useRef(null);
 
-	async function updateRahtal(changedData) {
-		const formData = new FormData();
-		for (const key in changedData) {
-			formData.append(key, changedData[key]);
-		}
-
-		try {
-			const response = await axios.post(`/rahtal/${data?.uuid}`, formData);
-			if (response) {
-				getData();
-			}
-		} catch (error) {
-			console.log("updateRahtalError", error);
-
-			toast.error(error);
-		}
-	}
-
 	useEffect(() => {
-		const hasChanges = JSON.stringify(data) === JSON.stringify(initialData);
+		const hasChanges = JSON.stringify(data) === JSON.stringify(rahtal);
+
 		setHasChanges(!hasChanges);
-	}, [data, initialData]);
+	}, [data, rahtal]);
 
 	function handleInputChange(event) {
 		const { name, value } = event?.target;
@@ -48,8 +29,8 @@ export default function General({ rahtal, getData, closePopup }) {
 	// TODO: finish this
 	function getChangedData() {
 		const changedData = {};
-		["image_url", "full_name"].forEach((key) => {
-			if (data[key] !== initialData[key]) {
+		["image", "full_name"].forEach((key) => {
+			if (data[key] !== rahtal[key]) {
 				changedData[key] = data[key];
 			}
 		});
@@ -59,14 +40,22 @@ export default function General({ rahtal, getData, closePopup }) {
 		const changedData = getChangedData();
 
 		if (Object.keys(changedData).length > 0) {
-			await updateRahtal(changedData);
+			setHasChanges(false);
+			try {
+				await updateData(changedData, data?.uuid);
+			} catch (error) {
+				console.error("Update failed:", error);
+				toast.error("העדכון נכשל");
+				setHasChanges(true);
+			}
 		}
 	}
+
 	function secondaryAction() {
 		if (!hasChanges) {
 			closePopup();
 		} else {
-			setData(initialData);
+			setData(rahtal);
 			setHasChanges(false);
 		}
 	}
@@ -75,12 +64,9 @@ export default function General({ rahtal, getData, closePopup }) {
 		const file = event.target.files[0];
 
 		if (file) {
-			const imageUrl = URL.createObjectURL(file);
-
 			setData((prevData) => ({
 				...prevData,
-				image_url: file,
-				display_image: imageUrl,
+				image: file,
 			}));
 		}
 	}
@@ -88,8 +74,7 @@ export default function General({ rahtal, getData, closePopup }) {
 	function handleDelete() {
 		setData((prevData) => ({
 			...prevData,
-			image_url: "",
-			display_image: "/assets/images/placeholders/general-placeholder.png",
+			image: "",
 		}));
 		if (fileInputRef.current) {
 			fileInputRef.current.value = "";
@@ -135,7 +120,11 @@ export default function General({ rahtal, getData, closePopup }) {
 							width={350}
 							height={350}
 							draggable={false}
-							src={data?.display_image || ""}
+							src={
+								data?.image instanceof Blob
+									? URL.createObjectURL(data?.image)
+									: data?.image || ""
+							}
 							fallBack={"/assets/images/placeholders/general-placeholder.png"}
 							className="w-[350px] h-[350px] !shrink-0 rounded-lg  "
 						/>
@@ -143,10 +132,10 @@ export default function General({ rahtal, getData, closePopup }) {
 					<ImageButtons
 						fileInputRef={fileInputRef}
 						textMode="full"
-						fileID="image_url"
+						fileID="image"
 						handleAdd={handleAdd}
 						handleDelete={handleDelete}
-						isDisabled={!data?.image_url}
+						isDisabled={!data?.image}
 						tabIndex={0}
 					/>
 				</div>

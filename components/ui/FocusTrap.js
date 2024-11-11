@@ -7,7 +7,6 @@ export default function FocusTrap({ children, className, dependencies }) {
 		const container = containerRef.current;
 		if (!container) return;
 
-		// Function to update the focusable elements within the container
 		const updateFocusableElements = () => {
 			return Array.from(
 				container.querySelectorAll(
@@ -17,7 +16,6 @@ export default function FocusTrap({ children, className, dependencies }) {
 		};
 
 		let focusableElements = updateFocusableElements();
-		console.log(focusableElements);
 
 		let firstElement = focusableElements[0];
 		let lastElement = focusableElements[focusableElements.length - 1];
@@ -52,7 +50,7 @@ export default function FocusTrap({ children, className, dependencies }) {
 			document.removeEventListener("keydown", handleTabKeyPress);
 			observer.disconnect();
 		};
-	}, [...dependencies]); // Adding `children` as a dependency to ensure re-run when content changes
+	}, [...dependencies]);
 
 	return (
 		<div

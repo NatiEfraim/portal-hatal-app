@@ -24,6 +24,7 @@ export default function Websites({ websites, closePopup }) {
 					<div
 						className="relative flex flex-col gap-2  overflow-y-auto h-[56vh]  screen24:h-[60vh] screen27:h-[56vh]  scrollbar pr-2 "
 						dir="ltr"
+						tabIndex={-1}
 					>
 						{data?.map((website) => (
 							<div

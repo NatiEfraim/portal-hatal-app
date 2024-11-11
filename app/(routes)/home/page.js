@@ -16,7 +16,6 @@ export default function HomePage() {
 	const [rahtal, setRahtal] = useState({});
 	const [admins, setAdmins] = useState([]);
 	const [websites, setWebsites] = useState([]);
-	console.log(admins, websites);
 
 	useEffect(() => {
 		const fetchData = async () => {
@@ -26,17 +25,13 @@ export default function HomePage() {
 					axios.get("/users/admins"),
 					axios.get("/websites"),
 				]);
-				console.log("rahtalRes", rahtalRes);
-				console.log("adminsRes", adminsRes);
-				console.log("websitesRes", websitesRes);
 
 				setRahtal(rahtalRes?.data?.data ?? {});
 				setAdmins(adminsRes?.data?.data ?? []);
 				setWebsites(websitesRes?.data?.data ?? []);
 			} catch (error) {
-				console.log("fetch data error", error);
 				// TODO: use toastify
-				toast.error(error?.message);
+				toast.error(error?.message ?? "אירעה שגיאה. פנה למנהל המערכת");
 			} finally {
 				setLoading(false);
 			}
@@ -55,6 +50,25 @@ export default function HomePage() {
 			setLoading(false);
 		}
 	}
+	async function updateRahtal(changedData, uuid) {
+		const formData = new FormData();
+		for (const key in changedData) {
+			formData.append(key, changedData[key]);
+		}
+
+		try {
+			setLoading(true);
+			const response = await axios.post(`/rahtal/${uuid}`, formData);
+			await getRahtal();
+			return response;
+		} catch (error) {
+			throw error;
+		} finally {
+			setLoading(false);
+		}
+	}
+	async function updateAdmins(changedData) {}
+	async function updateWebsites(changedData) {}
 
 	async function getAdmins() {
 		try {
@@ -102,9 +116,9 @@ export default function HomePage() {
 								admins={admins}
 								websites={websites}
 								rahtal={rahtal}
-								getRahtal={getRahtal}
-								getAdmins={getAdmins}
-								getWebsites={getWebsites}
+								updateRahtal={updateRahtal}
+								updateAdmins={updateAdmins}
+								updateWebsites={updateWebsites}
 							/>
 						</section>
 					</div>

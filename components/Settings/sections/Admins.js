@@ -14,8 +14,6 @@ export default function Admins({ admins, closePopup, user }) {
 		const hasChanges = JSON.stringify(data) === JSON.stringify(admins);
 		setHasChanges(!hasChanges);
 	}, [data, admins]);
-	console.log(hasChanges);
-	console.log("data", data);
 
 	function handleAdminDelete(uuid) {
 		// TODO: delete admin from the API and update the state accordingly.
