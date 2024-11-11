@@ -1,11 +1,16 @@
 import { X } from "lucide-react";
-import React from "react";
+import React, { useState } from "react";
 import Button from "./Button";
 import SettingsActions from "./SettingsActions";
+import FocusTrap from "./FocusTrap";
 
 export default function Popup({ content, closePopup, title }) {
+	const [data, setData] = useState("test");
 	return (
-		<div className="w-full h-full absolute  inset-0 flex justify-center  items-center bg-[#00000040] backdrop-blur-sm   z-40  ">
+		<FocusTrap
+			dependencies={[]}
+			className="w-full h-full absolute  inset-0 flex justify-center  items-center bg-[#00000040] backdrop-blur-sm   z-40  "
+		>
 			<div className="relative bg-white w-fit  h-fit rounded-2xl shadow-popup flex overflow-hidden p-8">
 				<Button
 					title="close button"
@@ -18,7 +23,7 @@ export default function Popup({ content, closePopup, title }) {
 					<div className="flex flex-col gap-10">
 						<h1 className="text-lg font-semibold">{title}</h1>
 
-						{content}
+						{content({ data, setData })}
 					</div>
 					<div className="w-full flex items-center justify-start">
 						<SettingsActions
@@ -29,6 +34,6 @@ export default function Popup({ content, closePopup, title }) {
 					</div>
 				</div>
 			</div>
-		</div>
+		</FocusTrap>
 	);
 }
