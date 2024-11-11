@@ -1,5 +1,5 @@
 import React from "react";
-import Delete from "../ui/Delete";
+import Delete from "../../../ui/Delete";
 
 export default function Item({ data, handleDelete, isDisabled }) {
 	const initialCharacter = data?.full_name?.split(" ")[0]?.[0];

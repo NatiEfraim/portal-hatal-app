@@ -1,10 +1,11 @@
 import Button from "@components/ui/Button";
-import Item from "@components/Settings/Item";
+import Item from "@components/Settings/sections/Admins/Item";
 import Search from "@components/ui/Search";
 import { UserPlus } from "lucide-react";
 import { useEffect, useState } from "react";
 import SettingsActions from "@components/ui/SettingsActions";
 import Popup from "@components/ui/Popup";
+import PopupConent from "./PopupConent";
 
 export default function Admins({ admins, closePopup, user }) {
 	const [data, setData] = useState(admins);
@@ -44,7 +45,7 @@ export default function Admins({ admins, closePopup, user }) {
 					</Button>
 					{popup && (
 						<Popup
-							content={<div>test</div>}
+							content={(props) => <PopupConent {...props} />}
 							closePopup={() => setPopup(false)}
 							title="הוספת מנהל מערכת"
 						/>

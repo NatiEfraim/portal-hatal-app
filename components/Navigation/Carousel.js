@@ -12,13 +12,12 @@ import "swiper/css/navigation";
 import "swiper/css/pagination";
 import "swiper/css/effect-coverflow";
 import "@styles/links.css";
-import Card from "./Card";
 import { useEffect, useRef, useState } from "react";
 import Search from "@components/ui/Search";
 import clsx from "clsx";
 import { ChevronsLeft, ChevronsRight } from "lucide-react";
 import { toast } from "react-toastify";
-import Image from "next/image";
+import Slide from "./Slide";
 
 export default function Carousel({ websites }) {
 	const [query, setQuery] = useState("");
@@ -51,7 +50,7 @@ export default function Carousel({ websites }) {
 	const content = websites?.map((website) => (
 		<SwiperSlide key={website?.uuid}>
 			{({ isActive, isNext, isPrev, isVisible }) => (
-				<Card
+				<Slide
 					{...website}
 					className={clsx("", {
 						"opacity-100": isActive,

@@ -1,9 +1,6 @@
-import Button from "@components/ui/Button";
 import ImageWithFallback from "@components/ui/ImageWithFallback";
 import Input from "@components/ui/Input";
-import { ArrowLeftRight, Trash2 } from "lucide-react";
-import Image from "next/image";
-import ImageButtons from "./ImageButtons";
+import ImageButtons from "../../ImageButtons";
 import { useRef } from "react";
 
 export default function Card({ data }) {

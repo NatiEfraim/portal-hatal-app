@@ -1,11 +1,9 @@
-import axios from "@app/lib/axios";
+import ImageButtons from "@components/Settings/ImageButtons";
 import ImageWithFallback from "@components/ui/ImageWithFallback";
-import Input from "@components/ui/Input";
 import SettingsActions from "@components/ui/SettingsActions";
 
 import { useEffect, useRef, useState } from "react";
 import { toast } from "react-toastify";
-import ImageButtons from "../ImageButtons";
 
 export default function General({ rahtal, updateData, closePopup }) {
 	const [data, setData] = useState(rahtal);
@@ -97,17 +95,14 @@ export default function General({ rahtal, updateData, closePopup }) {
 						</span>
 					</div>
 					<div className="flex flex-col screenFold:flex-row screenFold:items-center gap-2">
-						<Input
+						<input
 							type="text"
 							id="full_name"
 							name="full_name"
-							handleChange={handleInputChange}
+							onChange={handleInputChange}
 							value={data?.full_name}
 							placeholder='דרגה ושם הרחט"ל'
-							required={false}
-							validate={false}
-							disabled={false}
-							className="text-m"
+							className="border border-blue focus-visible:outline focus-visible:outline-lightBlue -outline-offset-1 text-right rounded-lg w-full outline-none  px-6 py-2 placeholder:font-normal placeholder:text-m leading-none text-m"
 						/>
 					</div>
 				</div>

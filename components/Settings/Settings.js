@@ -4,10 +4,11 @@ import { useState } from "react";
 
 import { Link, SlidersHorizontal, UsersRound } from "lucide-react";
 import Button from "../ui/Button";
-import General from "./sections/General";
-import Admins from "./sections/Admins";
-import Websites from "./sections/Websites";
+
 import FocusTrap from "@components/ui/FocusTrap";
+import General from "./sections/General/General";
+import Admins from "./sections/Admins/Admins";
+import Websites from "./sections/Websites/Websites";
 
 export default function Settings({
 	editMode,

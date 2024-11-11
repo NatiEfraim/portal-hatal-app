@@ -1,10 +1,10 @@
 import Button from "@components/ui/Button";
 import Search from "@components/ui/Search";
 import { CirclePlus } from "lucide-react";
-import Card from "../Card";
 import { useState } from "react";
 import SettingsActions from "@components/ui/SettingsActions";
 import Delete from "@components/ui/Delete";
+import Card from "@components/Settings/sections/Websites/Card";
 
 export default function Websites({ websites, closePopup }) {
 	const [data, setData] = useState(websites);
