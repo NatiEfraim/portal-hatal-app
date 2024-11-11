@@ -30,56 +30,60 @@ export default function Admins({ admins, closePopup, user }) {
 		}
 	}
 	return (
-		<div className="flex-1 flex flex-col justify-between gap-5  last:pb-3">
-			<div className="flex flex-col gap-10">
-				<div className="flex gap-2">
-					<Search id={"admins-search"} />
-					<Button
-						onClick={() => setPopup(true)}
-						className="text-white bg-blue gap-2 text-base font-medium"
-					>
-						<UserPlus className="w-6 h-6 " />{" "}
-						<span className="hidden settingsMenuNormal:block">
-							הוספת מנהל מערכת
-						</span>
-					</Button>
-					{popup && (
-						<Popup
-							content={(props) => <PopupConent {...props} />}
-							closePopup={() => setPopup(false)}
-							title="הוספת מנהל מערכת"
-						/>
-					)}
-				</div>
-				<div className="relative">
-					<div
-						className="flex flex-col gap-2  overflow-y-auto h-[56vh] screen24:gap-3  screen24:h-[59vh]  screen27:h-[54vh]   scrollbar pr-2"
-						dir="ltr"
-					>
-						{data?.map((admin) => (
-							<div
-								key={admin?.uuid}
-								dir="rtl"
-								className="bg-settingsBg bg-opacity-45 rounded-lg last:z-10"
-							>
-								<Item
-									data={admin}
-									isDisabled={admin?.uuid === user?.uuid}
-									handleDelete={handleAdminDelete}
-								/>
-							</div>
-						))}
+		<>
+			{popup && (
+				<Popup
+					className="!w-2/3"
+					initialData={{ personal_number: "", full_name: "" }}
+					content={(props) => <PopupConent {...props} />}
+					closePopup={() => setPopup(false)}
+					title="הוספת מנהל מערכת"
+				/>
+			)}
+			<div className="flex-1 flex flex-col justify-between gap-5  last:pb-3">
+				<div className="flex flex-col gap-10">
+					<div className="flex gap-2">
+						<Search id={"admins-search"} />
+						<Button
+							onClick={() => setPopup(true)}
+							className="text-white bg-blue gap-2 text-base font-medium"
+						>
+							<UserPlus className="w-6 h-6 " />{" "}
+							<span className="hidden settingsMenuNormal:block">
+								הוספת מנהל מערכת
+							</span>
+						</Button>
 					</div>
-					<div className="absolute   h-10 bottom-0  w-full pointer-events-none bg-gradient-to-t from-white to-transparent" />
+					<div className="relative">
+						<div
+							className="flex flex-col gap-2  overflow-y-auto h-[56vh] screen24:gap-3  screen24:h-[59vh]  screen27:h-[54vh]   scrollbar pr-2"
+							dir="ltr"
+						>
+							{data?.map((admin) => (
+								<div
+									key={admin?.uuid}
+									dir="rtl"
+									className="bg-settingsBg bg-opacity-45 rounded-lg last:z-10"
+								>
+									<Item
+										data={admin}
+										isDisabled={admin?.uuid === user?.uuid}
+										handleDelete={handleAdminDelete}
+									/>
+								</div>
+							))}
+						</div>
+						<div className="absolute   h-10 bottom-0  w-full pointer-events-none bg-gradient-to-t from-white to-transparent" />
+					</div>
 				</div>
+				<SettingsActions
+					isDisabled={!hasChanges}
+					primaryText="שמור שינויים"
+					secondaryText={hasChanges ? "ביטול" : "סגור"}
+					primaryAction={primaryAction}
+					secondaryAction={secondaryAction}
+				/>
 			</div>
-			<SettingsActions
-				isDisabled={!hasChanges}
-				primaryText="שמור שינויים"
-				secondaryText={hasChanges ? "ביטול" : "סגור"}
-				primaryAction={primaryAction}
-				secondaryAction={secondaryAction}
-			/>
-		</div>
+		</>
 	);
 }

@@ -2,29 +2,45 @@ import clsx from "clsx";
 
 export default function InlineInput({
 	label,
+	nameId,
 	containerStyles,
 	labelStyles,
 	inputStyles,
+	readOnly,
+	handleChange,
+	value,
 	max,
+	tabIndex,
 }) {
 	return (
-		<div className={clsx("flex   items-center rounded-lg", containerStyles)}>
-			<div className="w-1/2">
-				<label className={clsx("w-fit bg-transparent", labelStyles)}>
-					{label}
-				</label>
-			</div>
-			<div className="w-1/2">
-				<input
-					type="text"
-					placeholder="---"
-					max={max}
-					className={clsx(
-						"w-fit bg-transparent outline-none text-right ",
-						inputStyles
-					)}
-				/>
-			</div>
+		<div
+			className={clsx(
+				"flex-1  flex  items-center rounded-lg text-m justify-center    whitespace-nowrap border border-transparent ",
+				containerStyles
+			)}
+		>
+			<label
+				htmlFor={nameId}
+				className={clsx("w-fit bg-transparent py-3 px-10 ", labelStyles)}
+			>
+				{label}
+			</label>
+
+			<input
+				id={nameId}
+				tabIndex={tabIndex}
+				name={nameId}
+				type="text"
+				placeholder="---"
+				max={max}
+				value={value}
+				onChange={handleChange}
+				readOnly={readOnly}
+				className={clsx(
+					"w-1/2 py-3 bg-transparent outline-none text-right truncate text-blue placeholder:text-blue",
+					inputStyles
+				)}
+			/>
 		</div>
 	);
 }

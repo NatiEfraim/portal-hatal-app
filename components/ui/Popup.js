@@ -3,15 +3,27 @@ import React, { useState } from "react";
 import Button from "./Button";
 import SettingsActions from "./SettingsActions";
 import FocusTrap from "./FocusTrap";
+import clsx from "clsx";
 
-export default function Popup({ content, closePopup, title }) {
-	const [data, setData] = useState("test");
+export default function Popup({
+	content,
+	closePopup,
+	title,
+	className,
+	initialData,
+}) {
+	const [data, setData] = useState(initialData);
 	return (
 		<FocusTrap
 			dependencies={[]}
 			className="w-full h-full absolute  inset-0 flex justify-center  items-center bg-[#00000040] backdrop-blur-sm   z-40  "
 		>
-			<div className="relative bg-white w-fit  h-fit rounded-2xl shadow-popup flex overflow-hidden p-8">
+			<div
+				className={clsx(
+					"relative bg-white w-fit  h-fit rounded-2xl shadow-popup flex overflow-hidden p-8",
+					className
+				)}
+			>
 				<Button
 					title="close button"
 					onClick={closePopup}
