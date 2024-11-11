@@ -1,5 +1,5 @@
 "use client";
-import React, { useEffect, useRef, useState } from "react";
+import React, { useState } from "react";
 import AdminButtons from "./AdminButtons";
 import Settings from "@components/Settings/Settings";
 
@@ -9,12 +9,11 @@ export default function Admin({
 	admins,
 	rahtal,
 	getRahtal,
+	updateRahtal,
 	getAdmins,
 	getWebsites,
 }) {
 	const [editMode, setEditMode] = useState(false);
-
-	const settingsRef = useRef(null);
 
 	function closePopup() {
 		setEditMode(false);
@@ -35,23 +34,18 @@ export default function Admin({
 				)}
 			</div>
 			{editMode && (
-				<div
-					className="absolute inset-0 flex justify-center items-center backdrop-blur-sm   z-40 "
-					ref={settingsRef}
-				>
-					<Settings
-						editMode={editMode}
-						settingsRef={settingsRef}
-						closePopup={closePopup}
-						user={user}
-						admins={admins}
-						websites={websites}
-						rahtal={rahtal}
-						getRahtal={getRahtal}
-						getAdmins={getAdmins}
-						getWebsites={getWebsites}
-					/>
-				</div>
+				<Settings
+					editMode={editMode}
+					closePopup={closePopup}
+					user={user}
+					admins={admins}
+					websites={websites}
+					rahtal={rahtal}
+					getRahtal={getRahtal}
+					updateRahtal={updateRahtal}
+					getAdmins={getAdmins}
+					getWebsites={getWebsites}
+				/>
 			)}
 		</>
 	);
