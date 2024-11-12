@@ -32,7 +32,7 @@ export default function Admins({ admins, closePopup, user, updateData }) {
 	function handleAdminAdd() {
 		setData((prevData) => [...prevData, userData]);
 	}
-
+	// TODO: refactor this to try and remove the delay and not have to use hasChanges
 	async function primaryAction() {
 		const deletedAdmins = admins
 			.filter((admin) => !data.some((item) => item.uuid === admin.uuid))
