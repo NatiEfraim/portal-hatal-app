@@ -116,9 +116,9 @@ export default function HomePage() {
 						<section className="w-full flex-1">
 							<Hero
 								user={user?.data}
+								rahtal={rahtal}
 								admins={admins}
 								websites={websites}
-								rahtal={rahtal}
 								updateRahtal={updateRahtal}
 								updateAdmins={updateAdmins}
 								updateWebsites={updateWebsites}

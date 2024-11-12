@@ -1,5 +1,5 @@
 import { X } from "lucide-react";
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import Button from "./Button";
 import SettingsActions from "./SettingsActions";
 import FocusTrap from "./FocusTrap";
@@ -11,6 +11,7 @@ export default function Popup({
 	data,
 	setData,
 	content,
+	handleAdd,
 	closePopup,
 	title,
 	className,
@@ -41,6 +42,10 @@ export default function Popup({
 							isDisabled={!data?.full_name && !data?.personal_number}
 							primaryText="הוסף"
 							secondaryText="ביטול"
+							primaryAction={() => {
+								handleAdd();
+								closePopup();
+							}}
 							secondaryAction={closePopup}
 						/>
 					</div>

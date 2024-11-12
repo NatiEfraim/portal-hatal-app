@@ -26,6 +26,9 @@ export default function Admins({ admins, closePopup, user }) {
 		// TODO: delete admin from the API and update the state accordingly.
 		setData(data.filter((admin) => admin.uuid !== uuid));
 	}
+	function handleAdminAdd() {
+		setData((prevData) => [...prevData, userData]);
+	}
 	function primaryAction() {}
 	function secondaryAction() {
 		if (!hasChanges) {
@@ -38,6 +41,7 @@ export default function Admins({ admins, closePopup, user }) {
 	function checkPersonalNumberExists(personalNumber) {
 		return data.some((admin) => admin?.personal_number === personalNumber);
 	}
+
 	return (
 		<>
 			{popup && (
@@ -46,6 +50,7 @@ export default function Admins({ admins, closePopup, user }) {
 					data={userData}
 					setData={setUserData}
 					checkAlreadyExists={checkPersonalNumberExists}
+					handleAdd={handleAdminAdd}
 					className="!w-2/3"
 					content={(props) => <PopupConent {...props} />}
 					closePopup={() => setPopup(false)}
