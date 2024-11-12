@@ -1,7 +1,8 @@
-import { useEffect, useRef } from "react";
+import { useEffect, useMemo, useRef } from "react";
 
-export default function FocusTrap({ children, className, dependencies }) {
+export default function FocusTrap({ children, className, dependencies = [] }) {
 	const containerRef = useRef(null);
+	const memoizedDependencies = useMemo(() => dependencies, [dependencies]);
 
 	useEffect(() => {
 		const container = containerRef.current;
@@ -49,7 +50,7 @@ export default function FocusTrap({ children, className, dependencies }) {
 			document.removeEventListener("keydown", handleTabKeyPress);
 			observer.disconnect();
 		};
-	}, [...dependencies]);
+	}, [memoizedDependencies]);
 
 	return (
 		<div
