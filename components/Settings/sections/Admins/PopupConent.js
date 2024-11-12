@@ -28,7 +28,7 @@ export default function PopupConent({
 
 			const getUser = async () => {
 				const user = await getADFSUser(debounchedPersonalNumber);
-				setData(user?.data?.data ?? {});
+				setData(user?.data?.data ?? initialData);
 			};
 			getUser();
 		} else {
