@@ -34,7 +34,7 @@ export default function PopupConent({
 		} else {
 			setData(initialData);
 		}
-	}, [debounchedPersonalNumber, checkAlreadyExists, initialData, setData]);
+	}, [debounchedPersonalNumber]);
 	function handleChange(e) {
 		const { value } = e.target;
 		const maxLength = value.startsWith("9") ? 8 : 7;
