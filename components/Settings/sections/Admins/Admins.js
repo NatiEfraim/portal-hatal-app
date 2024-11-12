@@ -16,12 +16,17 @@ export default function Admins({ admins, closePopup, user, updateData }) {
 	});
 	const [hasChanges, setHasChanges] = useState(false);
 	const [popup, setPopup] = useState(false);
+	// console.log("data", data);
+	// console.log("admins", admins);
 
 	useEffect(() => {
+		console.log("check for changes");
 		const hasChanges = JSON.stringify(data) === JSON.stringify(admins);
 		setHasChanges(!hasChanges);
-	}, [data, admins]);
+	}, [data]);
+
 	useEffect(() => {
+		console.log("updateData");
 		setData(admins);
 	}, [admins]);
 
@@ -43,6 +48,7 @@ export default function Admins({ admins, closePopup, user, updateData }) {
 			.map((item) => item?.uuid);
 		try {
 			setHasChanges(false);
+			console.log("save");
 			await updateData(deletedAdmins, addedAdmins);
 		} catch (error) {
 			console.error("Update failed:", error);

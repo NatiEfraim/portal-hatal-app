@@ -16,6 +16,7 @@ export default function HomePage() {
 	const [rahtal, setRahtal] = useState({});
 	const [admins, setAdmins] = useState([]);
 	const [websites, setWebsites] = useState([]);
+	console.log("loading", loading);
 
 	useEffect(() => {
 		const fetchData = async () => {
@@ -72,16 +73,14 @@ export default function HomePage() {
 	// ADMINS
 	async function getAdmins() {
 		try {
-			setLoading(true);
 			const response = await axios.get("/users/admins");
 			setAdmins(response?.data?.data ?? []);
 		} catch (error) {
 			// TODO: use toastify
 			console.error("Error fetching Admins data:", error);
-		} finally {
-			setLoading(false);
 		}
 	}
+	// TODO: refactor this function
 	async function updateAdmins(deletedAdmins, addedAdmins) {
 		console.log("deleteAdmins: ", deletedAdmins);
 		console.log("addedAdmins: ", addedAdmins);
