@@ -9,7 +9,7 @@ export default function InlineInput({
 	readOnly,
 	handleChange,
 	value,
-	max,
+
 	tabIndex,
 }) {
 	return (
@@ -32,7 +32,6 @@ export default function InlineInput({
 				name={nameId}
 				type="text"
 				placeholder="---"
-				max={max}
 				value={value}
 				onChange={handleChange}
 				readOnly={readOnly}

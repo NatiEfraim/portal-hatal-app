@@ -16,8 +16,6 @@ export default function FocusTrap({ children, className, dependencies }) {
 		};
 
 		let focusableElements = updateFocusableElements();
-		console.log("focusable elements", focusableElements);
-
 		let firstElement = focusableElements[0];
 		let lastElement = focusableElements[focusableElements.length - 1];
 
