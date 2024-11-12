@@ -18,6 +18,7 @@ export default function Settings({
 	admins,
 	websites,
 	updateRahtal,
+	updateAdmins,
 }) {
 	const [selected, setSelected] = useState(1);
 
@@ -40,7 +41,7 @@ export default function Settings({
 			page: Admins,
 			nameId: "admins",
 			data: admins,
-			// updateData: updateAdmins,
+			updateData: updateAdmins,
 		},
 		{
 			id: 3,

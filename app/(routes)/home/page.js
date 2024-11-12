@@ -82,7 +82,34 @@ export default function HomePage() {
 			setLoading(false);
 		}
 	}
-	async function updateAdmins(changedData) {}
+	async function updateAdmins(deletedAdmins, addedAdmins) {
+		console.log("deleteAdmins: ", deletedAdmins);
+		console.log("addedAdmins: ", addedAdmins);
+		try {
+			setLoading(true);
+			if (deletedAdmins?.length !== 0 && addedAdmins?.length !== 0) {
+				const [deletedRes, addedRes] = await Promise.all([
+					axios.delete("/users/admins", { data: deletedAdmins }),
+					axios.post("/users/admins", addedAdmins),
+				]);
+				console.log("Delete response:", deletedRes);
+				console.log("Add response:", addedRes);
+			} else if (deletedAdmins?.length !== 0) {
+				const deletedRes = await axios.delete("/users/admins", {
+					data: deletedAdmins,
+				});
+				console.log("Delete response:", deletedRes);
+			} else if (addedAdmins?.length !== 0) {
+				const addedRes = await axios.post("/users/admins", addedAdmins);
+				console.log("Add response:", addedRes);
+			}
+			await getAdmins();
+		} catch (error) {
+			throw error;
+		} finally {
+			setLoading(false);
+		}
+	}
 
 	// WEBSITES
 	async function getWebsites() {

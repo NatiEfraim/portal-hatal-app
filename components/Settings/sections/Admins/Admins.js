@@ -7,7 +7,7 @@ import SettingsActions from "@components/ui/SettingsActions";
 import Popup from "@components/ui/Popup";
 import PopupConent from "./PopupConent";
 
-export default function Admins({ admins, closePopup, user }) {
+export default function Admins({ admins, closePopup, user, updateData }) {
 	const [data, setData] = useState(admins);
 	const [userData, setUserData] = useState({
 		uuid: "",
@@ -21,6 +21,9 @@ export default function Admins({ admins, closePopup, user }) {
 		const hasChanges = JSON.stringify(data) === JSON.stringify(admins);
 		setHasChanges(!hasChanges);
 	}, [data, admins]);
+	useEffect(() => {
+		setData(admins);
+	}, [admins]);
 
 	function handleAdminDelete(uuid) {
 		// TODO: delete admin from the API and update the state accordingly.
@@ -29,7 +32,23 @@ export default function Admins({ admins, closePopup, user }) {
 	function handleAdminAdd() {
 		setData((prevData) => [...prevData, userData]);
 	}
-	function primaryAction() {}
+
+	async function primaryAction() {
+		const deletedAdmins = admins
+			.filter((admin) => !data.some((item) => item.uuid === admin.uuid))
+			.map((admin) => admin.uuid);
+
+		const addedAdmins = data
+			.filter((item) => !admins.some((admin) => item?.uuid === admin?.uuid))
+			.map((item) => item?.uuid);
+		try {
+			setHasChanges(false);
+			await updateData(deletedAdmins, addedAdmins);
+		} catch (error) {
+			console.error("Update failed:", error);
+			setHasChanges(true);
+		}
+	}
 	function secondaryAction() {
 		if (!hasChanges) {
 			closePopup();
