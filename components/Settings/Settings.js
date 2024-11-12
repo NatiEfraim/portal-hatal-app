@@ -17,7 +17,6 @@ export default function Settings({
 	rahtal,
 	admins,
 	websites,
-
 	updateRahtal,
 }) {
 	const [selected, setSelected] = useState(1);

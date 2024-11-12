@@ -1,52 +1,58 @@
 import InlineInput from "@components/ui/InlineInput";
-import useDebounce from "@components/ui/useDebounce";
+import { getADFSUser } from "@utils/data";
+import { useDebounce } from "@utils/hooks";
 
-const DebouncedPersonalNumber = ({ data, setData }) => {
-	async function getADFSUser() {
-		try {
-			// const response = await axios.get(`/adfs/user?personalNumber=${personalNumber}`);
-			// setData(
-			// 	(prevData) =>
-			// 		({ ...prevData, full_name: response?.data?.full_name } ?? {
-			// 			personal_number: "",
-			// 			full_name: "",
-			// 		})
-			// );
-			console.log("sending to server...", data?.personal_number);
-		} catch (error) {
-			console.error("Error fetching ADFS user data:", error);
+import { useEffect, useState } from "react";
+import { toast } from "react-toastify";
+
+export default function PopupConent({
+	data,
+	setData,
+	initialData,
+	checkAlreadyExists,
+}) {
+	const [personalNumber, setPersonalNumber] = useState("");
+
+	const debounchedPersonalNumber = useDebounce(personalNumber, 300);
+	useEffect(() => {
+		console.log("debounchedPersonalNumber: ", debounchedPersonalNumber);
+
+		if (debounchedPersonalNumber.length >= 7) {
+			const alreadyExists = checkAlreadyExists(debounchedPersonalNumber);
+			console.log("alreadyExists: ", alreadyExists);
+
+			if (alreadyExists) {
+				toast.error("המשתמש הינו מנהל מערכת");
+				return;
+			}
+
+			const getUser = async () => {
+				const user = await getADFSUser(debounchedPersonalNumber);
+				setData(user?.data?.data ?? {});
+			};
+			getUser();
+		} else {
+			setData(initialData);
 		}
-	}
-
-	const debouncedOnChange = useDebounce(getADFSUser, 500);
-
+	}, [debounchedPersonalNumber, checkAlreadyExists, initialData, setData]);
 	function handleChange(e) {
-		const { name, value } = e.target;
+		const { value } = e.target;
 		const maxLength = value.startsWith("9") ? 8 : 7;
-
-		if (value.length <= maxLength) {
-			setData((prevData) => ({ ...prevData, [name]: value }));
-			debouncedOnChange();
+		const numericValue = value.replace(/[^0-9]/g, "");
+		if (numericValue.length <= maxLength) {
+			setPersonalNumber(numericValue);
 		}
 	}
-	return (
-		<InlineInput
-			label="מספר אישי"
-			nameId="personal_number"
-			value={data?.personal_number}
-			handleChange={handleChange}
-			containerStyles="bg-[#F0F6FE] focus-within:bg-white  focus-within:border-blue "
-			labelStyles="text-[#2884F4]  text-opacity-50"
-			inputStyles=""
-		/>
-	);
-};
-export default function PopupConent({ data, setData }) {
 	return (
 		<div className="flex gap-10 ">
-			<DebouncedPersonalNumber
-				data={data}
-				setData={setData}
+			<InlineInput
+				label="מספר אישי"
+				nameId="personal_number"
+				value={personalNumber}
+				handleChange={handleChange}
+				containerStyles="bg-[#F0F6FE] focus-within:bg-white  focus-within:border-blue "
+				labelStyles="text-[#2884F4]  text-opacity-50"
+				inputStyles=""
 			/>
 			<InlineInput
 				tabIndex={-1}

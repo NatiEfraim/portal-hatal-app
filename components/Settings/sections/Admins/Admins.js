@@ -9,8 +9,14 @@ import PopupConent from "./PopupConent";
 
 export default function Admins({ admins, closePopup, user }) {
 	const [data, setData] = useState(admins);
+	const [userData, setUserData] = useState({
+		uuid: "",
+		full_name: "",
+		personal_number: "",
+	});
 	const [hasChanges, setHasChanges] = useState(false);
 	const [popup, setPopup] = useState(false);
+
 	useEffect(() => {
 		const hasChanges = JSON.stringify(data) === JSON.stringify(admins);
 		setHasChanges(!hasChanges);
@@ -29,12 +35,18 @@ export default function Admins({ admins, closePopup, user }) {
 			setHasChanges(false);
 		}
 	}
+	function checkPersonalNumberExists(personalNumber) {
+		return data.some((admin) => admin?.personal_number === personalNumber);
+	}
 	return (
 		<>
 			{popup && (
 				<Popup
+					initialData={{ uuid: "", full_name: "", personal_number: "" }}
+					data={userData}
+					setData={setUserData}
+					checkAlreadyExists={checkPersonalNumberExists}
 					className="!w-2/3"
-					initialData={{ personal_number: "", full_name: "" }}
 					content={(props) => <PopupConent {...props} />}
 					closePopup={() => setPopup(false)}
 					// primaryAction={}

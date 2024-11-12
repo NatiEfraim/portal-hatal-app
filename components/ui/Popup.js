@@ -6,18 +6,17 @@ import FocusTrap from "./FocusTrap";
 import clsx from "clsx";
 
 export default function Popup({
+	initialData,
+	checkAlreadyExists,
+	data,
+	setData,
 	content,
 	closePopup,
 	title,
 	className,
-	initialData,
 }) {
-	const [data, setData] = useState(initialData);
 	return (
-		<FocusTrap
-			dependencies={[]}
-			className="w-full h-full absolute  inset-0 flex justify-center  items-center bg-[#00000040] backdrop-blur-sm   z-40  "
-		>
+		<FocusTrap className="w-full h-full absolute  inset-0 flex justify-center  items-center bg-[#00000040] backdrop-blur-sm   z-40  ">
 			<div
 				className={clsx(
 					"relative bg-white w-fit  h-fit rounded-2xl shadow-popup flex overflow-hidden p-8",
@@ -35,10 +34,11 @@ export default function Popup({
 					<div className="flex flex-col gap-10">
 						<h1 className="text-lg font-semibold">{title}</h1>
 
-						{content({ data, setData })}
+						{content({ data, setData, checkAlreadyExists, initialData })}
 					</div>
 					<div className="w-full flex items-center justify-start">
 						<SettingsActions
+							isDisabled={!data?.full_name && !data?.personal_number}
 							primaryText="הוסף"
 							secondaryText="ביטול"
 							secondaryAction={closePopup}
