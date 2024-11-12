@@ -34,6 +34,7 @@ export default function PopupConent({
 		} else {
 			setData(initialData);
 		}
+		// Only keeping debounchedPersonalNumber as dependency to avoid infinite re-rendering.
 	}, [debounchedPersonalNumber]);
 	function handleChange(e) {
 		const { value } = e.target;

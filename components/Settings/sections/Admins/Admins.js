@@ -23,6 +23,7 @@ export default function Admins({ admins, closePopup, user, updateData }) {
 		console.log("check for changes");
 		const hasChanges = JSON.stringify(data) === JSON.stringify(admins);
 		setHasChanges(!hasChanges);
+		// purposly ommiting admins to prevent unnecessary re-renders and checking for changes before data is updated.
 	}, [data]);
 
 	useEffect(() => {
