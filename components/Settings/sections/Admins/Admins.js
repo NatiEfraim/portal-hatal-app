@@ -37,6 +37,8 @@ export default function Admins({ admins, closePopup, user }) {
 					initialData={{ personal_number: "", full_name: "" }}
 					content={(props) => <PopupConent {...props} />}
 					closePopup={() => setPopup(false)}
+					// primaryAction={}
+					// secondaryAction={}
 					title="הוספת מנהל מערכת"
 				/>
 			)}

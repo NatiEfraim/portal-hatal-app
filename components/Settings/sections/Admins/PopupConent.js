@@ -2,7 +2,7 @@ import InlineInput from "@components/ui/InlineInput";
 import useDebounce from "@components/ui/useDebounce";
 
 const DebouncedPersonalNumber = ({ data, setData }) => {
-	async function getADFSUser(personalNumber) {
+	async function getADFSUser() {
 		try {
 			// const response = await axios.get(`/adfs/user?personalNumber=${personalNumber}`);
 			// setData(
@@ -12,20 +12,13 @@ const DebouncedPersonalNumber = ({ data, setData }) => {
 			// 			full_name: "",
 			// 		})
 			// );
-			console.log("sending to server...", personalNumber);
+			console.log("sending to server...", data?.personal_number);
 		} catch (error) {
 			console.error("Error fetching ADFS user data:", error);
 		}
 	}
-	const onChange = async () => {
-		if (
-			data?.personal_number?.length === 7 ||
-			data?.personal_number?.length === 8
-		) {
-			const response = await getADFSUser(data?.personal_number);
-		}
-	};
-	const debouncedOnChange = useDebounce(onChange, 500);
+
+	const debouncedOnChange = useDebounce(getADFSUser, 500);
 
 	function handleChange(e) {
 		const { name, value } = e.target;
