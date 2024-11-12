@@ -38,6 +38,7 @@ export default function HomePage() {
 		};
 		if (user) fetchData();
 	}, [user]);
+	// RAHTAL
 	async function getRahtal() {
 		try {
 			setLoading(true);
@@ -67,9 +68,8 @@ export default function HomePage() {
 			setLoading(false);
 		}
 	}
-	async function updateAdmins(changedData) {}
-	async function updateWebsites(changedData) {}
 
+	// ADMINS
 	async function getAdmins() {
 		try {
 			setLoading(true);
@@ -82,7 +82,9 @@ export default function HomePage() {
 			setLoading(false);
 		}
 	}
+	async function updateAdmins(changedData) {}
 
+	// WEBSITES
 	async function getWebsites() {
 		try {
 			setLoading(true);
@@ -95,11 +97,12 @@ export default function HomePage() {
 			setLoading(false);
 		}
 	}
+	async function updateWebsites(changedData) {}
 
 	return (
 		<>
 			{loading && <Loader />}
-			<div className="w-full h-full  flex flex-col justify-between overflow-y-scroll ">
+			<div className="w-full h-full  flex flex-col justify-between overflow-y-scroll outline">
 				<div className="w-full flex-auto">
 					<div className="flex flex-col w-full h-[1035px] background  z-0 ">
 						<header className="">
