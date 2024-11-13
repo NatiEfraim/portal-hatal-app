@@ -6,7 +6,7 @@ export default function Item({ data, handleDelete, isDisabled }) {
   return (
     <div className="w-full  flex justify-between items-center admins-item-clamp h-14 py-4 screen24:text-base  text-sm">
       <div className="flex gap-[10px] items-center ">
-        <div className="bg-blue rounded-full min-w-8 min-h-8 flex items-center justify-center text-white   ">
+        <div className="bg-blue rounded-full min-w-8 min-h-8 settingsMenuNormal:flex items-center justify-center text-white ml-2 hidden ">
           {initialCharacter}
         </div>
         <p className="text-dark border-l border-[#D4D4D45E] border-opacity-40 pl-[10px] whitespace-nowrap ">

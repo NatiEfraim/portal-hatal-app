@@ -10,6 +10,7 @@ export default function Hero({
 	rahtal,
 	getRahtal,
 	updateRahtal,
+	updateAdmins,
 	getAdmins,
 	getWebsites,
 }) {
@@ -22,6 +23,7 @@ export default function Hero({
 				rahtal={rahtal}
 				getRahtal={getRahtal}
 				updateRahtal={updateRahtal}
+				updateAdmins={updateAdmins}
 				getAdmins={getAdmins}
 				getWebsites={getWebsites}
 			/>

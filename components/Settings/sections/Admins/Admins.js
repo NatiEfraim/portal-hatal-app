@@ -7,20 +7,55 @@ import SettingsActions from "@components/ui/SettingsActions";
 import Popup from "@components/ui/Popup";
 import PopupConent from "./PopupConent";
 
-export default function Admins({ admins, closePopup, user }) {
+export default function Admins({ admins, closePopup, user, updateData }) {
 	const [data, setData] = useState(admins);
+	const [userData, setUserData] = useState({
+		uuid: "",
+		full_name: "",
+		personal_number: "",
+	});
 	const [hasChanges, setHasChanges] = useState(false);
 	const [popup, setPopup] = useState(false);
+	// console.log("data", data);
+	// console.log("admins", admins);
+
 	useEffect(() => {
+		console.log("check for changes");
 		const hasChanges = JSON.stringify(data) === JSON.stringify(admins);
 		setHasChanges(!hasChanges);
-	}, [data, admins]);
+		// purposly ommiting admins to prevent unnecessary re-renders and checking for changes before data is updated.
+	}, [data]);
+
+	useEffect(() => {
+		console.log("updateData");
+		setData(admins);
+	}, [admins]);
 
 	function handleAdminDelete(uuid) {
 		// TODO: delete admin from the API and update the state accordingly.
 		setData(data.filter((admin) => admin.uuid !== uuid));
 	}
-	function primaryAction() {}
+	function handleAdminAdd() {
+		setData((prevData) => [...prevData, userData]);
+	}
+	// TODO: refactor this to try and remove the delay and not have to use hasChanges
+	async function primaryAction() {
+		const deletedAdmins = admins
+			.filter((admin) => !data.some((item) => item.uuid === admin.uuid))
+			.map((admin) => admin.uuid);
+
+		const addedAdmins = data
+			.filter((item) => !admins.some((admin) => item?.uuid === admin?.uuid))
+			.map((item) => item?.uuid);
+		try {
+			setHasChanges(false);
+			console.log("save");
+			await updateData(deletedAdmins, addedAdmins);
+		} catch (error) {
+			console.error("Update failed:", error);
+			setHasChanges(true);
+		}
+	}
 	function secondaryAction() {
 		if (!hasChanges) {
 			closePopup();
@@ -29,14 +64,24 @@ export default function Admins({ admins, closePopup, user }) {
 			setHasChanges(false);
 		}
 	}
+	function checkPersonalNumberExists(personalNumber) {
+		return data.some((admin) => admin?.personal_number === personalNumber);
+	}
+
 	return (
 		<>
 			{popup && (
 				<Popup
+					initialData={{ uuid: "", full_name: "", personal_number: "" }}
+					data={userData}
+					setData={setUserData}
+					checkAlreadyExists={checkPersonalNumberExists}
+					handleAdd={handleAdminAdd}
 					className="!w-2/3"
-					initialData={{ personal_number: "", full_name: "" }}
 					content={(props) => <PopupConent {...props} />}
 					closePopup={() => setPopup(false)}
+					// primaryAction={}
+					// secondaryAction={}
 					title="הוספת מנהל מערכת"
 				/>
 			)}

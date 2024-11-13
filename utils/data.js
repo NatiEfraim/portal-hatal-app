@@ -1,3 +1,6 @@
+import axios from "@app/lib/axios";
+import { toast } from "react-toastify";
+
 export const admins = [
 	{
 		uuid: "f932c1a1-1ea5-4102-9838-b45802db9de0",
@@ -209,3 +212,12 @@ export const rahtal = {
 	full_name: 'סא"ל ניצנית נדב',
 	image_url: "/assets/images/rahtal.png",
 };
+
+export async function getADFSUser(personalNumber) {
+	try {
+		const response = await axios.get(`/users/${personalNumber}`);
+		return response;
+	} catch (error) {
+		toast.error(error?.response?.data);
+	}
+}

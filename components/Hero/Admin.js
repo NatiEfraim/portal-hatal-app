@@ -10,6 +10,7 @@ export default function Admin({
 	rahtal,
 	getRahtal,
 	updateRahtal,
+	updateAdmins,
 	getAdmins,
 	getWebsites,
 }) {
@@ -43,6 +44,7 @@ export default function Admin({
 					rahtal={rahtal}
 					getRahtal={getRahtal}
 					updateRahtal={updateRahtal}
+					updateAdmins={updateAdmins}
 					getAdmins={getAdmins}
 					getWebsites={getWebsites}
 				/>

@@ -16,6 +16,7 @@ export default function HomePage() {
   const [rahtal, setRahtal] = useState({});
   const [admins, setAdmins] = useState([]);
   const [websites, setWebsites] = useState([]);
+  console.log("loading", loading);
 
   useEffect(() => {
     const fetchData = async () => {
@@ -38,6 +39,7 @@ export default function HomePage() {
     };
     if (user) fetchData();
   }, [user]);
+  // RAHTAL
   async function getRahtal() {
     try {
       setLoading(true);
@@ -67,22 +69,48 @@ export default function HomePage() {
       setLoading(false);
     }
   }
-  async function updateAdmins(changedData) {}
-  async function updateWebsites(changedData) {}
 
+  // ADMINS
   async function getAdmins() {
     try {
-      setLoading(true);
       const response = await axios.get("/users/admins");
       setAdmins(response?.data?.data ?? []);
     } catch (error) {
       // TODO: use toastify
       console.error("Error fetching Admins data:", error);
+    }
+  }
+  // TODO: refactor this function
+  async function updateAdmins(deletedAdmins, addedAdmins) {
+    console.log("deleteAdmins: ", deletedAdmins);
+    console.log("addedAdmins: ", addedAdmins);
+    try {
+      setLoading(true);
+      if (deletedAdmins?.length !== 0 && addedAdmins?.length !== 0) {
+        const [deletedRes, addedRes] = await Promise.all([
+          axios.delete("/users/admins", { data: deletedAdmins }),
+          axios.post("/users/admins", addedAdmins),
+        ]);
+        console.log("Delete response:", deletedRes);
+        console.log("Add response:", addedRes);
+      } else if (deletedAdmins?.length !== 0) {
+        const deletedRes = await axios.delete("/users/admins", {
+          data: deletedAdmins,
+        });
+        console.log("Delete response:", deletedRes);
+      } else if (addedAdmins?.length !== 0) {
+        const addedRes = await axios.post("/users/admins", addedAdmins);
+        console.log("Add response:", addedRes);
+      }
+      await getAdmins();
+    } catch (error) {
+      throw error;
     } finally {
       setLoading(false);
     }
   }
 
+  // WEBSITES
   async function getWebsites() {
     try {
       setLoading(true);
@@ -95,11 +123,12 @@ export default function HomePage() {
       setLoading(false);
     }
   }
+  async function updateWebsites(changedData) {}
 
   return (
     <>
       {loading && <Loader />}
-      <div className="w-full h-full  flex flex-col justify-between overflow-y-scroll ">
+      <div className="w-full h-full  flex flex-col justify-between overflow-y-scroll outline">
         <div className="w-full flex-auto">
           <div className="flex flex-col w-full h-[1035px] background  z-0 ">
             <header className="">
@@ -113,9 +142,9 @@ export default function HomePage() {
             <section className="w-full flex-1">
               <Hero
                 user={user?.data}
+                rahtal={rahtal}
                 admins={admins}
                 websites={websites}
-                rahtal={rahtal}
                 updateRahtal={updateRahtal}
                 updateAdmins={updateAdmins}
                 updateWebsites={updateWebsites}
