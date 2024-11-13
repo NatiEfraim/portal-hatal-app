@@ -1,16 +1,10 @@
 import InlineInput from "@components/ui/InlineInput";
 import { getADFSUser, initialADFSUserData } from "@utils/data";
 import { useDebounce } from "@utils/hooks";
-
 import { useEffect, useState } from "react";
 import { toast } from "react-toastify";
 
-export default function PopupConent({
-	data,
-	setData,
-
-	checkAlreadyExists,
-}) {
+export default function PopupConent({ data, setData, checkAlreadyExists }) {
 	const [personalNumber, setPersonalNumber] = useState("");
 
 	const debounchedPersonalNumber = useDebounce(personalNumber, 300);
