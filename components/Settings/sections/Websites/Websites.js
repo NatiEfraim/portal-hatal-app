@@ -17,8 +17,8 @@ export default function Websites({ websites, closePopup }) {
 		websiteLink: "",
 		websiteImage: "",
 	});
-	const [hasChanges, setHasChanges] = useState(false);
 	const [popup, setPopup] = useState(false);
+	const hasChanges = JSON.stringify(data) !== JSON.stringify(websites);
 
 	// TODO: check if this is wanted behaivor
 	const normalizedQuery = query.replace(/\s+/g, " ").trim().toLowerCase();
@@ -31,6 +31,10 @@ export default function Websites({ websites, closePopup }) {
 						.includes(normalizedQuery.toLowerCase())
 		  )
 		: data;
+
+	function handleWebsiteDelete(uuid) {
+		setData(data.filter((website) => website?.uuid !== uuid));
+	}
 	return (
 		<>
 			{popup && (
@@ -81,7 +85,7 @@ export default function Websites({ websites, closePopup }) {
 									<Delete
 										uuid={website?.uuid}
 										tabIndex={-1}
-										// handleDelete
+										handleDelete={handleWebsiteDelete}
 										// isDisabled,
 										buttonClassName="!p-3 !rounded-full w-fit bg-lightRed "
 										iconClassName="w-6 h-6 text-red settingsMenuNormal:w-8 settingsMenuNormal:h-8"
@@ -96,7 +100,7 @@ export default function Websites({ websites, closePopup }) {
 				<SettingsActions
 					primaryText="שמור שינויים"
 					secondaryText={hasChanges ? "ביטול" : "סגור"}
-					// hasChanges={hasChanges}
+					isDisabled={!hasChanges}
 					// primaryAction={primaryAction}
 					// secondaryAction={secondaryAction}
 				/>
