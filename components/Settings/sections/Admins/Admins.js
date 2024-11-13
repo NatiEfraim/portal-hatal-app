@@ -10,9 +10,20 @@ import { initialADFSUserData } from "@utils/data";
 
 export default function Admins({ admins, closePopup, user, updateData }) {
 	const [data, setData] = useState(admins);
+	const [query, setQuery] = useState("");
 	const [userData, setUserData] = useState(initialADFSUserData);
 	const [popup, setPopup] = useState(false);
 	const hasChanges = JSON.stringify(data) !== JSON.stringify(admins);
+
+	// TODO: check if this is wanted behaivor
+	const normalizedQuery = query.replace(/\s+/g, " ").trim().toLowerCase();
+	const filteredData = normalizedQuery
+		? data.filter(
+				(admin) =>
+					admin.full_name?.toLowerCase().includes(normalizedQuery) ||
+					admin.personal_number?.toLowerCase().includes(normalizedQuery)
+		  )
+		: data;
 
 	function handleAdminDelete(uuid) {
 		setData(data.filter((admin) => admin.uuid !== uuid));
@@ -41,6 +52,10 @@ export default function Admins({ admins, closePopup, user, updateData }) {
 	function checkPersonalNumberExists(personalNumber) {
 		return data.some((admin) => admin?.personal_number === personalNumber);
 	}
+	function handleSearch(e) {
+		const { value } = e.target;
+		setQuery(value);
+	}
 
 	return (
 		<>
@@ -61,7 +76,11 @@ export default function Admins({ admins, closePopup, user, updateData }) {
 			<div className="flex-1 flex flex-col justify-between gap-5  last:pb-3">
 				<div className="flex flex-col gap-10">
 					<div className="flex gap-2">
-						<Search id={"admins-search"} />
+						<Search
+							id={"admins-search"}
+							query={query}
+							setQuery={setQuery}
+						/>
 						<Button
 							onClick={() => setPopup(true)}
 							className="text-white bg-blue gap-2 text-base font-medium"
@@ -77,7 +96,7 @@ export default function Admins({ admins, closePopup, user, updateData }) {
 							className="flex flex-col gap-2  overflow-y-auto h-[56vh] screen24:gap-3  screen24:h-[59vh]  screen27:h-[54vh]   scrollbar pr-2"
 							dir="ltr"
 						>
-							{data?.map((admin) => (
+							{filteredData?.map((admin) => (
 								<div
 									key={admin?.uuid}
 									dir="rtl"
