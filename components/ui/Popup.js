@@ -6,7 +6,6 @@ import FocusTrap from "./FocusTrap";
 import clsx from "clsx";
 
 export default function Popup({
-	initialData,
 	checkAlreadyExists,
 	data,
 	setData,
@@ -35,7 +34,7 @@ export default function Popup({
 					<div className="flex flex-col gap-10">
 						<h1 className="text-lg font-semibold">{title}</h1>
 
-						{content({ data, setData, checkAlreadyExists, initialData })}
+						{content({ data, setData, checkAlreadyExists })}
 					</div>
 					<div className="w-full flex items-center justify-start">
 						<SettingsActions

@@ -1,5 +1,5 @@
 import InlineInput from "@components/ui/InlineInput";
-import { getADFSUser } from "@utils/data";
+import { getADFSUser, initialADFSUserData } from "@utils/data";
 import { useDebounce } from "@utils/hooks";
 
 import { useEffect, useState } from "react";
@@ -8,7 +8,7 @@ import { toast } from "react-toastify";
 export default function PopupConent({
 	data,
 	setData,
-	initialData,
+
 	checkAlreadyExists,
 }) {
 	const [personalNumber, setPersonalNumber] = useState("");
@@ -28,11 +28,11 @@ export default function PopupConent({
 
 			const getUser = async () => {
 				const user = await getADFSUser(debounchedPersonalNumber);
-				setData(user?.data?.data ?? initialData);
+				setData(user?.data?.data ?? initialADFSUserData);
 			};
 			getUser();
 		} else {
-			setData(initialData);
+			setData(initialADFSUserData);
 		}
 		// Only keeping debounchedPersonalNumber as dependency to avoid infinite re-rendering.
 	}, [debounchedPersonalNumber]);
