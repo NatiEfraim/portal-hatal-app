@@ -19,7 +19,12 @@ export default function Websites({ websites, closePopup }) {
       {popup && (
         <Popup
           className="!w-2/3"
-          initialData={{ personal_number: "", full_name: "" }}
+          initialData={{
+            websiteName: "",
+            websiteDescription: "",
+            websiteLink: "",
+            imageSrc: "",
+          }}
           content={(props) => <PopupConent {...props} />}
           closePopup={() => setPopup(false)}
           title="הוספת קישור"
