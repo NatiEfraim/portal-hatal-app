@@ -56,7 +56,6 @@ export default function Settings({
 	];
 
 	const selectedSection = sections?.find((section) => section?.id === selected);
-	// TODO: create focus trap for settings and create popups
 	return (
 		<FocusTrap
 			className="absolute inset-0 flex justify-center items-center backdrop-blur-sm   z-40"
@@ -118,6 +117,7 @@ export default function Settings({
 
 						{selected && (
 							<selectedSection.page
+								key={JSON.stringify(selectedSection?.data)}
 								{...{ [selectedSection?.nameId]: selectedSection?.data }}
 								closePopup={closePopup}
 								user={user}
