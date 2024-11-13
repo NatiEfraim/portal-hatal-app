@@ -6,11 +6,10 @@ export default function PopupConent({ data, setData }) {
 
   return (
     <div className="flex px-10  gap-3 ">
-      <div className=" flex flex-col gap-2">
-        <WebsiteAddImage />
-      </div>
+      <WebsiteAddImage setData={setData} />
+
       <div className="flex flex-col gap-2">
-        <WebsiteInputs />
+        <WebsiteInputs setData={setData} />
       </div>
     </div>
   );

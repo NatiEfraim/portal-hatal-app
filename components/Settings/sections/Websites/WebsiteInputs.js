@@ -1,7 +1,7 @@
 import React from "react";
 import InlineInput from "@components/ui/InlineInput";
 
-export default function WebsiteInputs() {
+export default function WebsiteInputs({ setData }) {
   return (
     <>
       <InlineInput

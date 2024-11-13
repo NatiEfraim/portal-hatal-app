@@ -10,9 +10,14 @@ import PopupConent from "./PopupConent";
 
 export default function Websites({ websites, closePopup }) {
   const [data, setData] = useState(websites);
+  const [websiteData, setWebsiteData] = useState({
+    websiteName: "",
+    websiteDescription: "",
+    websiteLink: "",
+    websiteImage: "",
+  });
   const [hasChanges, setHasChanges] = useState(false);
   const [popup, setPopup] = useState(false);
-  console.log(popup);
 
   return (
     <>
@@ -25,6 +30,8 @@ export default function Websites({ websites, closePopup }) {
             websiteLink: "",
             imageSrc: "",
           }}
+          data={websiteData}
+          setData={setWebsiteData}
           content={(props) => <PopupConent {...props} />}
           closePopup={() => setPopup(false)}
           title="הוספת קישור"

@@ -2,9 +2,9 @@ import React from "react";
 import Delete from "@components/ui/Delete";
 import ImageWithFallback from "@components/ui/ImageWithFallback";
 import Upload from "@components/ui/Upload";
-export default function WebsiteAddImage() {
+export default function WebsiteAddImage({ setData }) {
   return (
-    <>
+    <div className=" flex flex-col gap-2">
       <ImageWithFallback
         alt="rahtal settings image"
         width={200}
@@ -31,6 +31,6 @@ export default function WebsiteAddImage() {
           }}
         />
       </div>
-    </>
+    </div>
   );
 }
