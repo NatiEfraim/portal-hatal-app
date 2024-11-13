@@ -6,39 +6,20 @@ import { useEffect, useState } from "react";
 import SettingsActions from "@components/ui/SettingsActions";
 import Popup from "@components/ui/Popup";
 import PopupConent from "./PopupConent";
+import { initialADFSUserData } from "@utils/data";
 
 export default function Admins({ admins, closePopup, user, updateData }) {
 	const [data, setData] = useState(admins);
-	const [userData, setUserData] = useState({
-		uuid: "",
-		full_name: "",
-		personal_number: "",
-	});
-	const [hasChanges, setHasChanges] = useState(false);
+	const [userData, setUserData] = useState(initialADFSUserData);
 	const [popup, setPopup] = useState(false);
-	// console.log("data", data);
-	// console.log("admins", admins);
-
-	useEffect(() => {
-		console.log("check for changes");
-		const hasChanges = JSON.stringify(data) === JSON.stringify(admins);
-		setHasChanges(!hasChanges);
-		// purposly ommiting admins to prevent unnecessary re-renders and checking for changes before data is updated.
-	}, [data]);
-
-	useEffect(() => {
-		console.log("updateData");
-		setData(admins);
-	}, [admins]);
+	const hasChanges = JSON.stringify(data) !== JSON.stringify(admins);
 
 	function handleAdminDelete(uuid) {
-		// TODO: delete admin from the API and update the state accordingly.
 		setData(data.filter((admin) => admin.uuid !== uuid));
 	}
 	function handleAdminAdd() {
 		setData((prevData) => [...prevData, userData]);
 	}
-	// TODO: refactor this to try and remove the delay and not have to use hasChanges
 	async function primaryAction() {
 		const deletedAdmins = admins
 			.filter((admin) => !data.some((item) => item.uuid === admin.uuid))
@@ -47,21 +28,14 @@ export default function Admins({ admins, closePopup, user, updateData }) {
 		const addedAdmins = data
 			.filter((item) => !admins.some((admin) => item?.uuid === admin?.uuid))
 			.map((item) => item?.uuid);
-		try {
-			setHasChanges(false);
-			console.log("save");
-			await updateData(deletedAdmins, addedAdmins);
-		} catch (error) {
-			console.error("Update failed:", error);
-			setHasChanges(true);
-		}
+
+		await updateData(deletedAdmins, addedAdmins);
 	}
 	function secondaryAction() {
 		if (!hasChanges) {
 			closePopup();
 		} else {
 			setData(admins);
-			setHasChanges(false);
 		}
 	}
 	function checkPersonalNumberExists(personalNumber) {
@@ -72,7 +46,6 @@ export default function Admins({ admins, closePopup, user, updateData }) {
 		<>
 			{popup && (
 				<Popup
-					initialData={{ uuid: "", full_name: "", personal_number: "" }}
 					data={userData}
 					setData={setUserData}
 					checkAlreadyExists={checkPersonalNumberExists}

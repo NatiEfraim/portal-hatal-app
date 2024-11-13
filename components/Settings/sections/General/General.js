@@ -7,18 +7,9 @@ import { toast } from "react-toastify";
 
 export default function General({ rahtal, updateData, closePopup }) {
 	const [data, setData] = useState(rahtal);
-	useEffect(() => {
-		setData(rahtal);
-	}, [rahtal]);
 
-	const [hasChanges, setHasChanges] = useState(false);
 	const fileInputRef = useRef(null);
-
-	useEffect(() => {
-		const hasChanges = JSON.stringify(data) === JSON.stringify(rahtal);
-
-		setHasChanges(!hasChanges);
-	}, [data, rahtal]);
+	const hasChanges = JSON.stringify(data) !== JSON.stringify(rahtal);
 
 	function handleInputChange(event) {
 		const { name, value } = event?.target;
@@ -38,14 +29,7 @@ export default function General({ rahtal, updateData, closePopup }) {
 		const changedData = getChangedData();
 
 		if (Object.keys(changedData).length > 0) {
-			setHasChanges(false);
-			try {
-				await updateData(changedData, data?.uuid);
-			} catch (error) {
-				console.error("Update failed:", error);
-				toast.error("העדכון נכשל");
-				setHasChanges(true);
-			}
+			await updateData(changedData, data?.uuid);
 		}
 	}
 
@@ -54,7 +38,6 @@ export default function General({ rahtal, updateData, closePopup }) {
 			closePopup();
 		} else {
 			setData(rahtal);
-			setHasChanges(false);
 		}
 	}
 
