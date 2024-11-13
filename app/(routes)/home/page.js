@@ -8,7 +8,7 @@ import Loader from "@components/ui/Loader";
 
 import { useEffect, useState } from "react";
 import { toast } from "react-toastify";
-
+const DEFAULT_ERROR_MESSAGE = "אירעה שגיאה. פנה למנהל המערכת";
 export default function HomePage() {
 	const { user } = useAuth({ middleware: "auth" });
 
@@ -16,7 +16,6 @@ export default function HomePage() {
 	const [rahtal, setRahtal] = useState({});
 	const [admins, setAdmins] = useState([]);
 	const [websites, setWebsites] = useState([]);
-	console.log("loading", loading);
 
 	useEffect(() => {
 		const fetchData = async () => {
@@ -31,8 +30,7 @@ export default function HomePage() {
 				setAdmins(adminsRes?.data?.data ?? []);
 				setWebsites(websitesRes?.data?.data ?? []);
 			} catch (error) {
-				// TODO: use toastify
-				toast.error(error?.message ?? "אירעה שגיאה. פנה למנהל המערכת");
+				toast.error(error?.message ?? DEFAULT_ERROR_MESSAGE);
 			} finally {
 				setLoading(false);
 			}
@@ -42,14 +40,10 @@ export default function HomePage() {
 	// RAHTAL
 	async function getRahtal() {
 		try {
-			setLoading(true);
 			const response = await axios.get("/rahtal");
 			setRahtal(response?.data?.data ?? {});
 		} catch (error) {
-			// TODO: use toastify
-			console.error("Error fetching Rahtal data:", error);
-		} finally {
-			setLoading(false);
+			toast.error(error?.message ?? DEFAULT_ERROR_MESSAGE);
 		}
 	}
 	async function updateRahtal(changedData, uuid) {
@@ -62,9 +56,11 @@ export default function HomePage() {
 			setLoading(true);
 			const response = await axios.post(`/rahtal/${uuid}`, formData);
 			await getRahtal();
-			return response;
+			console.log("respone", response);
+
+			toast.success(response?.data?.message ?? DEFAULT_ERROR_MESSAGE);
 		} catch (error) {
-			throw error;
+			toast.error(error?.message ?? DEFAULT_ERROR_MESSAGE);
 		} finally {
 			setLoading(false);
 		}
@@ -76,8 +72,7 @@ export default function HomePage() {
 			const response = await axios.get("/users/admins");
 			setAdmins(response?.data?.data ?? []);
 		} catch (error) {
-			// TODO: use toastify
-			console.error("Error fetching Admins data:", error);
+			toast.error(error?.message ?? DEFAULT_ERROR_MESSAGE);
 		}
 	}
 	// TODO: refactor this function
@@ -103,8 +98,9 @@ export default function HomePage() {
 				console.log("Add response:", addedRes);
 			}
 			await getAdmins();
+			// toast.success(deletedRes?.data?.message ?? DEFAULT_ERROR_MESSAGE);
 		} catch (error) {
-			throw error;
+			toast.error(error?.message ?? DEFAULT_ERROR_MESSAGE);
 		} finally {
 			setLoading(false);
 		}
@@ -113,14 +109,10 @@ export default function HomePage() {
 	// WEBSITES
 	async function getWebsites() {
 		try {
-			setLoading(true);
 			const response = await axios.get("/websites");
 			setWebsites(response?.data?.data ?? []);
 		} catch (error) {
-			// TODO: use toastify
-			console.error("Error fetching Websites data:", error);
-		} finally {
-			setLoading(false);
+			toast.error(error?.message ?? DEFAULT_ERROR_MESSAGE);
 		}
 	}
 	async function updateWebsites(changedData) {}
