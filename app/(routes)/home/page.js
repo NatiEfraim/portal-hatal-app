@@ -77,28 +77,28 @@ export default function HomePage() {
 	}
 	// TODO: refactor this function
 	async function updateAdmins(deletedAdmins, addedAdmins) {
-		console.log("deleteAdmins: ", deletedAdmins);
-		console.log("addedAdmins: ", addedAdmins);
+		console.log("Deleted Admins: ", deletedAdmins);
+		console.log("Added Admins: ", addedAdmins);
+
+		setLoading(true);
 		try {
-			setLoading(true);
-			if (deletedAdmins?.length !== 0 && addedAdmins?.length !== 0) {
-				const [deletedRes, addedRes] = await Promise.all([
-					axios.delete("/users/admins", { data: deletedAdmins }),
-					axios.post("/users/admins", addedAdmins),
-				]);
-				console.log("Delete response:", deletedRes);
-				console.log("Add response:", addedRes);
-			} else if (deletedAdmins?.length !== 0) {
-				const deletedRes = await axios.delete("/users/admins", {
+			if (deletedAdmins?.length) {
+				const deleteRes = await axios.delete("/users/admins", {
 					data: deletedAdmins,
 				});
-				console.log("Delete response:", deletedRes);
-			} else if (addedAdmins?.length !== 0) {
-				const addedRes = await axios.post("/users/admins", addedAdmins);
-				console.log("Add response:", addedRes);
+				toast.success(deleteRes?.data?.message || DEFAULT_ERROR_MESSAGE, {
+					toastId: "UpdatedAdmins",
+				});
 			}
+
+			if (addedAdmins?.length) {
+				const addRes = await axios.post("/users/admins", addedAdmins);
+				toast.success(addRes?.data?.message || DEFAULT_ERROR_MESSAGE, {
+					toastId: "UpdatedAdmins",
+				});
+			}
+
 			await getAdmins();
-			// toast.success(deletedRes?.data?.message ?? DEFAULT_ERROR_MESSAGE);
 		} catch (error) {
 			toast.error(error?.message ?? DEFAULT_ERROR_MESSAGE);
 		} finally {
