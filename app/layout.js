@@ -1,6 +1,5 @@
 import "@styles/globals.css";
 import { Bounce, ToastContainer } from "react-toastify";
-import "react-toastify/ReactToastify.css";
 import "react-toastify/dist/ReactToastify.css";
 export const metadata = {
 	title: "Portal Hatal",
