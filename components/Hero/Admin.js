@@ -14,14 +14,19 @@ export default function Admin({
 	getAdmins,
 	getWebsites,
 }) {
-	const [editMode, setEditMode] = useState(false);
+	const [adminMenu, setAdminMenu] = useState(false);
+	const pageElement = document.getElementById("page");
+	const closePopup = () => {
+		pageElement.classList.remove("!overflow-hidden");
+		setAdminMenu(false);
+	};
 
-	function closePopup() {
-		setEditMode(false);
-	}
-	function openPopup() {
-		setEditMode(true);
-	}
+	const openPopup = () => {
+		pageElement.classList.add("!overflow-hidden");
+
+		setAdminMenu(true);
+	};
+
 	const isAdmin = user?.role?.name === "admin";
 
 	return (
@@ -29,14 +34,14 @@ export default function Admin({
 			<div className="w-full min-h-[50px]  pl-6">
 				{isAdmin && (
 					<AdminButtons
-						editMode={editMode}
+						adminMenu={adminMenu}
 						openPopup={openPopup}
 					/>
 				)}
 			</div>
-			{editMode && (
+			{adminMenu && (
 				<Settings
-					editMode={editMode}
+					adminMenu={adminMenu}
 					closePopup={closePopup}
 					user={user}
 					admins={admins}

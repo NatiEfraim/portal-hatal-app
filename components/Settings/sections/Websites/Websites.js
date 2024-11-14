@@ -3,10 +3,10 @@ import Search from "@components/ui/Search";
 import { CirclePlus } from "lucide-react";
 import { useState } from "react";
 import SettingsActions from "@components/ui/SettingsActions";
-import Delete from "@components/ui/Delete";
-import Card from "@components/Settings/sections/Websites/Card";
+
 import Popup from "@components/ui/Popup";
 import PopupConent from "./PopupConent";
+import SortableWebsites from "./SortableWebsites";
 
 export default function Websites({ websites, closePopup }) {
 	const [data, setData] = useState(websites);
@@ -31,10 +31,20 @@ export default function Websites({ websites, closePopup }) {
 						.includes(normalizedQuery.toLowerCase())
 		  )
 		: data;
-
+	function secondaryAction() {
+		if (!hasChanges) {
+			closePopup();
+		} else {
+			setData(websites);
+		}
+	}
+	function handleChange() {}
+	function handleImageAdd() {}
+	function handleImageDelete(uuid) {}
 	function handleWebsiteDelete(uuid) {
 		setData(data.filter((website) => website?.uuid !== uuid));
 	}
+
 	return (
 		<>
 			{popup && (
@@ -70,29 +80,16 @@ export default function Websites({ websites, closePopup }) {
 						</Button>
 					</div>
 					<div className="relative ">
-						<div
-							className="relative flex flex-col gap-2  overflow-y-auto h-[56vh]  screen24:h-[60vh] screen27:h-[56vh]  scrollbar pr-2 "
-							dir="ltr"
-							tabIndex={-1}
-						>
-							{filteredData?.map((website) => (
-								<div
-									key={website?.uuid}
-									dir="rtl"
-									className="flex items-center gap-6 last:z-10 pl-2 "
-								>
-									<Card data={website} />
-									<Delete
-										uuid={website?.uuid}
-										tabIndex={-1}
-										handleDelete={handleWebsiteDelete}
-										// isDisabled,
-										buttonClassName="!p-3 !rounded-full w-fit bg-lightRed "
-										iconClassName="w-6 h-6 text-red settingsMenuNormal:w-8 settingsMenuNormal:h-8"
-									/>
-								</div>
-							))}
-						</div>
+						<SortableWebsites
+							isDisabled={query}
+							data={filteredData}
+							setData={setData}
+							handleChange={handleChange}
+							handleImageAdd={handleImageAdd}
+							handleImageDelete={handleImageDelete}
+							handleDelete={handleWebsiteDelete}
+						/>
+
 						<div className="absolute   h-10 bottom-0  w-full pointer-events-none bg-gradient-to-t from-white to-transparent" />
 					</div>
 				</div>
@@ -102,7 +99,7 @@ export default function Websites({ websites, closePopup }) {
 					secondaryText={hasChanges ? "ביטול" : "סגור"}
 					isDisabled={!hasChanges}
 					// primaryAction={primaryAction}
-					// secondaryAction={secondaryAction}
+					secondaryAction={secondaryAction}
 				/>
 			</div>
 		</>

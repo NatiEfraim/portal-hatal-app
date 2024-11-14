@@ -2,11 +2,25 @@ import ImageWithFallback from "@components/ui/ImageWithFallback";
 import Input from "@components/ui/Input";
 import ImageButtons from "../../ImageButtons";
 import { useRef } from "react";
+import { CSS } from "@dnd-kit/utilities";
+import { useSortable } from "@dnd-kit/sortable";
 
-export default function Card({ data }) {
+export default function Card({ data, handleChange, handleDelete, handleAdd }) {
 	const fileInputRef = useRef(null);
+	const { attributes, listeners, setNodeRef, transform, transition } =
+		useSortable({ id: data?.uuid });
+	const style = {
+		transform: CSS.Transform.toString(transform),
+		transition,
+	};
 	return (
-		<div className="bg-settingsBg  rounded-2xl px-6 py-7 flex-1">
+		<div
+			ref={setNodeRef}
+			style={style}
+			{...attributes}
+			{...listeners}
+			className="bg-settingsBg  rounded-2xl px-6 py-7 flex-1"
+		>
 			<div className="w-full h-full flex gap-6">
 				<div className="group relative shrink-0 hidden settingsMenuShort:block">
 					<ImageWithFallback
@@ -50,7 +64,7 @@ export default function Card({ data }) {
 						type="text"
 						id={`name-${data?.uuid}`}
 						name="name"
-						// handleChange={}
+						handleChange={handleChange}
 						value={data?.name}
 						tabIndex={-1}
 						placeholder="שם"
@@ -62,7 +76,7 @@ export default function Card({ data }) {
 						type="text"
 						id={`description-${data?.uuid}`}
 						name="description"
-						// handleChange={}
+						handleChange={handleChange}
 						value={data?.description}
 						tabIndex={-1}
 						placeholder="תיאור"
@@ -74,7 +88,7 @@ export default function Card({ data }) {
 						type="text"
 						id={`link-${data?.uuid}`}
 						name="link"
-						// handleChange={}
+						handleChange={handleChange}
 						tabIndex={-1}
 						dir="ltr"
 						value={data?.link}

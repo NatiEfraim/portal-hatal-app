@@ -120,7 +120,10 @@ export default function HomePage() {
 	return (
 		<>
 			{loading && <Loader />}
-			<div className="w-full h-full  flex flex-col justify-between overflow-y-scroll outline">
+			<div
+				id="page"
+				className="w-full h-full  flex flex-col justify-between overflow-y-auto outline   "
+			>
 				<div className="w-full flex-auto">
 					<div className="flex flex-col w-full h-[1035px] background  z-0 ">
 						<header className="">

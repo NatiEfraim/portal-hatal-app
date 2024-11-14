@@ -11,7 +11,7 @@ import Admins from "./sections/Admins/Admins";
 import Websites from "./sections/Websites/Websites";
 
 export default function Settings({
-	editMode,
+	adminMenu,
 	closePopup,
 	user,
 	rahtal,
@@ -59,7 +59,7 @@ export default function Settings({
 	return (
 		<FocusTrap
 			className="absolute inset-0 flex justify-center items-center backdrop-blur-sm   z-40"
-			dependencies={[selected, editMode]}
+			dependencies={[selected, adminMenu]}
 		>
 			<div className="bg-white min-w-[425px]  w-4/5 h-[90%] max-h-[1031px] rounded-2xl overflow-hidden shadow-popup flex  bg-clip-border  ">
 				{/* Menu */}
