@@ -6,7 +6,7 @@ import dynamic from "next/dynamic";
 export default function Loader({ errors }) {
 	const Lottie = dynamic(() => import("lottie-react"), { ssr: false });
 	return (
-		<div className="w-full h-full fixed inset-0 flex justify-center items-center z-50">
+		<div className="w-full h-full absolute inset-0 flex justify-center items-center z-50">
 			{/* Backdrop Blur */}
 			<div className="absolute inset-0 backdrop-blur-sm"></div>
 
