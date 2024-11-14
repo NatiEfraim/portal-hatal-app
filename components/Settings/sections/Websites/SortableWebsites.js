@@ -10,14 +10,16 @@ import {
 	verticalListSortingStrategy,
 } from "@dnd-kit/sortable";
 import {
+	restrictToFirstScrollableAncestor,
+	restrictToParentElement,
 	restrictToVerticalAxis,
 	restrictToWindowEdges,
 } from "@dnd-kit/modifiers";
 
 import { useMemo, useState } from "react";
 
-import Card from "./Card";
 import Delete from "@components/ui/Delete";
+import SortableCard from "./SortableCard";
 
 export default function SortableWebsites({
 	isDisabled,
@@ -59,77 +61,58 @@ export default function SortableWebsites({
 	);
 	return (
 		<div
-			className="relative flex flex-col gap-2  overflow-y-auto h-[56vh]  screen24:h-[60vh] screen27:h-[56vh]  scrollbar pr-2 overscroll-none "
+			className="relative flex flex-col gap-2  overflow-y-auto h-[56vh]  screen24:h-[60vh] screen27:h-[56vh]  scrollbar pr-2  "
 			dir="ltr"
 			tabIndex={-1}
 		>
-			{!isDisabled ? (
-				<DndContext
-					onDragStart={({ active }) => {
-						setActive(active?.id);
-					}}
-					onDragEnd={handleDragEnd}
-					collisionDetection={closestCenter}
-					modifiers={[restrictToVerticalAxis]}
+			<DndContext
+				onDragStart={({ active }) => {
+					setActive(active?.id);
+				}}
+				onDragEnd={handleDragEnd}
+				collisionDetection={closestCenter}
+				modifiers={[restrictToVerticalAxis]}
+			>
+				<SortableContext
+					items={data.map((item) => item?.uuid)}
+					strategy={verticalListSortingStrategy}
 				>
-					<SortableContext
-						items={data}
-						strategy={verticalListSortingStrategy}
-					>
-						{data?.map((website) => (
-							<div
-								key={website?.uuid}
-								dir="rtl"
-								className="flex  items-center gap-6 last:z-10 pl-2 "
-							>
-								<Card
-									data={website}
-									handleChange={handleChange}
-								/>
-								<Delete
-									uuid={website?.uuid}
-									tabIndex={-1}
-									handleDelete={handleDelete}
-									// isDisabled,
-									buttonClassName="!p-3 !rounded-full w-fit bg-lightRed "
-									iconClassName="w-6 h-6 text-red settingsMenuNormal:w-8 settingsMenuNormal:h-8"
-								/>
-							</div>
-						))}
-					</SortableContext>
-					<DragOverlay
-						modifiers={[restrictToWindowEdges]}
-						dropAnimation={{
-							sideEffects: defaultDropAnimationSideEffects({
-								styles: {
-									active: {
-										opacity: "0.4",
-									},
+					{data?.map((website) => (
+						<div
+							key={website?.uuid}
+							dir="rtl"
+							className="flex  items-center gap-6 last:z-10  "
+						>
+							<SortableCard
+								data={website}
+								handleChange={handleChange}
+								isDisabled={isDisabled}
+							/>
+							<Delete
+								uuid={website?.uuid}
+								tabIndex={-1}
+								handleDelete={handleDelete}
+								buttonClassName="!p-3 !rounded-full w-fit bg-lightRed "
+								iconClassName="w-6 h-6 text-red settingsMenuNormal:w-8 settingsMenuNormal:h-8"
+							/>
+						</div>
+					))}
+				</SortableContext>
+				<DragOverlay
+					modifiers={[restrictToFirstScrollableAncestor]}
+					dropAnimation={{
+						sideEffects: defaultDropAnimationSideEffects({
+							styles: {
+								active: {
+									opacity: "0.3",
 								},
-							}),
-						}}
-					>
-						{activeItem ? (
-							<div dir="rtl">
-								<Card data={activeItem} />
-							</div>
-						) : null}
-					</DragOverlay>
-				</DndContext>
-			) : (
-				data?.map((website) => (
-					<div
-						key={website?.uuid}
-						dir="rtl"
-						className="flex items-center gap-6 last:z-10 pl-2 "
-					>
-						<Card
-							data={website}
-							handleChange={handleChange}
-						/>
-					</div>
-				))
-			)}
+							},
+						}),
+					}}
+				>
+					{activeItem ? <SortableCard data={activeItem} /> : null}
+				</DragOverlay>
+			</DndContext>
 		</div>
 	);
 }

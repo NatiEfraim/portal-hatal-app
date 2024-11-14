@@ -52,10 +52,6 @@ export default function Admins({ admins, closePopup, user, updateData }) {
 	function checkPersonalNumberExists(personalNumber) {
 		return data.some((admin) => admin?.personal_number === personalNumber);
 	}
-	function handleSearch(e) {
-		const { value } = e.target;
-		setQuery(value);
-	}
 
 	return (
 		<>

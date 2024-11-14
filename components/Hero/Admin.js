@@ -1,5 +1,4 @@
-"use client";
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import AdminButtons from "./AdminButtons";
 import Settings from "@components/Settings/Settings";
 
@@ -15,15 +14,19 @@ export default function Admin({
 	getWebsites,
 }) {
 	const [adminMenu, setAdminMenu] = useState(false);
-	const pageElement = document.getElementById("page");
+	const [pageElement, setPageElement] = useState(null);
+
+	useEffect(() => {
+		setPageElement(document.getElementById("page"));
+	}, []);
+
 	const closePopup = () => {
-		pageElement.classList.remove("!overflow-hidden");
+		pageElement?.classList?.remove("!overflow-hidden");
 		setAdminMenu(false);
 	};
 
 	const openPopup = () => {
-		pageElement.classList.add("!overflow-hidden");
-
+		pageElement?.classList?.add("!overflow-hidden");
 		setAdminMenu(true);
 	};
 

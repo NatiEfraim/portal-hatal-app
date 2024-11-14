@@ -1,24 +1,41 @@
 import ImageWithFallback from "@components/ui/ImageWithFallback";
 import Input from "@components/ui/Input";
 import ImageButtons from "../../ImageButtons";
-import { useRef } from "react";
+import { useMemo, useRef } from "react";
 import { CSS } from "@dnd-kit/utilities";
 import { useSortable } from "@dnd-kit/sortable";
+import { GripVertical } from "lucide-react";
 
-export default function Card({ data, handleChange, handleDelete, handleAdd }) {
+export default function SortableCard({
+	isDisabled,
+	data,
+	handleChange,
+	handleDelete,
+	handleAdd,
+	id,
+}) {
 	const fileInputRef = useRef(null);
-	const { attributes, listeners, setNodeRef, transform, transition } =
-		useSortable({ id: data?.uuid });
+	const {
+		attributes,
+		isDragging,
+		listeners,
+		setNodeRef,
+		setActivatorNodeRef,
+		transform,
+		transition,
+	} = useSortable({ id: data?.uuid });
+
 	const style = {
-		transform: CSS.Transform.toString(transform),
+		opacity: isDragging ? 0.3 : undefined,
+		transform: CSS.Translate.toString(transform),
 		transition,
 	};
 	return (
 		<div
 			ref={setNodeRef}
 			style={style}
-			{...attributes}
-			{...listeners}
+			dir="rtl"
+			id={id}
 			className="bg-settingsBg  rounded-2xl px-6 py-7 flex-1"
 		>
 			<div className="w-full h-full flex gap-6">
@@ -98,6 +115,16 @@ export default function Card({ data, handleChange, handleDelete, handleAdd }) {
 						className="websites__inputs-clamp  max-h-12   !border-[#EDEDED] truncate"
 					/>
 				</div>
+				{!isDisabled && (
+					<button
+						ref={setActivatorNodeRef}
+						{...listeners}
+						{...attributes}
+						className="DragHandle"
+					>
+						<GripVertical className="w-6 h-6 shrink-0 text-blue" />
+					</button>
+				)}
 			</div>
 		</div>
 	);
