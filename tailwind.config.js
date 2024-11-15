@@ -1,5 +1,5 @@
 /** @type {import('tailwindcss').Config} */
-import fluid, { extract, screens } from "fluid-tailwind";
+import fluid, { extract, screens, fontSize } from "fluid-tailwind";
 module.exports = {
 	content: {
 		files: [
@@ -11,6 +11,7 @@ module.exports = {
 	},
 	theme: {
 		screens,
+		fontSize,
 		extend: {
 			screens: {
 				screenXS: { raw: "(min-width: 20rem)" }, // 320px
@@ -35,14 +36,14 @@ module.exports = {
 				lightRed: "#FFF0F0",
 			},
 			fontSize: {
-				sm: "18px",
-				base: "20px",
-				m: "24px",
-				ml: "28px",
-				slg: "32px",
-				lg: "40px",
-				xl: "48px",
-				"2xl": "64px",
+				sm: "1.125rem", // 18px
+				base: "1.25rem", // 20px
+				m: "1.5rem", // 24px
+				ml: "1.75rem", // 28px
+				slg: "2rem", // 32px
+				lg: "2.5rem", // 40px
+				xl: "3rem", // 48px
+				"2xl": "4rem", // 64px
 			},
 			fontFamily: {
 				main: "IBM Plex Sans Hebrew",
