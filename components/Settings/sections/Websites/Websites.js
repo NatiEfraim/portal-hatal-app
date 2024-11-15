@@ -7,16 +7,12 @@ import SettingsActions from "@components/ui/SettingsActions";
 import Popup from "@components/ui/Popup";
 import PopupConent from "./PopupConent";
 import SortableWebsites from "./SortableWebsites";
+import { initialWebsiteData } from "@utils/data";
 
 export default function Websites({ websites, closePopup }) {
 	const [data, setData] = useState(websites);
 	const [query, setQuery] = useState("");
-	const [websiteData, setWebsiteData] = useState({
-		websiteName: "",
-		websiteDescription: "",
-		websiteLink: "",
-		websiteImage: "",
-	});
+	const [websiteData, setWebsiteData] = useState(initialWebsiteData);
 	const [popup, setPopup] = useState(false);
 	const hasChanges = JSON.stringify(data) !== JSON.stringify(websites);
 
@@ -49,13 +45,7 @@ export default function Websites({ websites, closePopup }) {
 		<>
 			{popup && (
 				<Popup
-					className="!w-2/3"
-					initialData={{
-						websiteName: "",
-						websiteDescription: "",
-						websiteLink: "",
-						imageSrc: "",
-					}}
+					className="!w-4/5"
 					data={websiteData}
 					setData={setWebsiteData}
 					content={(props) => <PopupConent {...props} />}

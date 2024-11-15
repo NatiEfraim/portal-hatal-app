@@ -38,29 +38,28 @@ export default function SortableCard({
 			id={id}
 			className="bg-settingsBg  rounded-2xl px-6 py-7 flex-1"
 		>
-			<div className="w-full h-full flex gap-6">
-				<div className="group relative shrink-0 hidden settingsMenuShort:block">
+			<div className="w-full h-full flex ~gap-2/6">
+				<div className="group relative shrink-0 hidden settingsMenuShort:block select-none">
 					<ImageWithFallback
 						alt="card image"
 						width={200}
 						height={160}
 						draggable={false}
-						src={data?.image_url || ""}
+						src={data?.image || ""}
 						fallBack={
 							"/assets/images/placeholders/websites-placeholder-settings.png"
 						}
 						className="w-[200px] h-[160px] !shrink-0"
 					/>
-					<div className=" bg-black bg-opacity-40 rounded-lg absolute inset-0 group-hover:opacity-100 opacity-0 flex items-center justify-center transition-opacity duration-500 ease">
+					<div className=" bg-black bg-opacity-40 rounded-lg  absolute inset-0 group-hover:opacity-100 opacity-0 flex items-center justify-center transition-opacity duration-500 ease select-none ">
 						<ImageButtons
 							fileInputRef={fileInputRef}
 							textMode="none"
 							fileID={`file-${data?.uuid}`}
 							tabIndex={-1}
-
 							// handleAdd={}
 							// handleDelete={}
-							// isDisabled
+							isDisabled={!data?.image}
 						/>
 					</div>
 				</div>
@@ -70,11 +69,11 @@ export default function SortableCard({
 						<ImageButtons
 							fileInputRef={fileInputRef}
 							textMode="partial"
-							fileID={`file-${data?.uuid}`}
+							fileID={`image-${data?.uuid}`}
 							tabIndex={-1}
 							// handleAdd={}
 							// handleDelete={}
-							// isDisabled
+							isDisabled={!data?.image}
 						/>
 					</div>
 					<Input
@@ -87,7 +86,7 @@ export default function SortableCard({
 						placeholder="שם"
 						required={true}
 						disabled={false}
-						className="websites__inputs-title-clamp    max-h-12  !border-[#EDEDED] font-bold truncate "
+						className="text-ml   max-h-12  !border-[#EDEDED] font-bold truncate "
 					/>
 					<Input
 						type="text"
@@ -99,7 +98,7 @@ export default function SortableCard({
 						placeholder="תיאור"
 						required={true}
 						disabled={false}
-						className="websites__inputs-clamp max-h-12  !border-[#EDEDED] truncate"
+						className="text-m max-h-12  !border-[#EDEDED] truncate"
 					/>
 					<Input
 						type="text"
@@ -112,7 +111,7 @@ export default function SortableCard({
 						placeholder="קישור"
 						required={true}
 						disabled={false}
-						className="websites__inputs-clamp  max-h-12   !border-[#EDEDED] truncate"
+						className="text-m max-h-12   !border-[#EDEDED] truncate"
 					/>
 				</div>
 				{!isDisabled && (

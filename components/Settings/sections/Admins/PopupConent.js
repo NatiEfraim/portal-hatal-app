@@ -1,4 +1,4 @@
-import InlineInput from "@components/ui/InlineInput";
+import Input from "@components/ui/Input";
 import { getADFSUser, initialADFSUserData } from "@utils/data";
 import { useDebounce } from "@utils/hooks";
 import { useEffect, useState } from "react";
@@ -39,25 +39,26 @@ export default function PopupConent({ data, setData, checkAlreadyExists }) {
 		}
 	}
 	return (
-		<div className="flex gap-10 ">
-			<InlineInput
+		<div className="flex flex-col settingsMenuShort:flex-row gap-2 ">
+			<Input
 				label="מספר אישי"
-				nameId="personal_number"
+				id="personal_number"
+				name="personal_number"
+				placeholder="---"
+				className="placeholder:text-blue text-m "
 				value={personalNumber}
 				handleChange={handleChange}
-				containerStyles="bg-[#F0F6FE] focus-within:bg-white  focus-within:border-blue "
-				labelStyles="text-[#2884F4]  text-opacity-50"
-				inputStyles=""
 			/>
-			<InlineInput
-				tabIndex={-1}
+
+			<Input
 				label="שם מלא"
-				nameId="full_name"
-				containerStyles="bg-[#F0F6FE]"
-				value={data?.full_name}
+				id="full_name"
+				name="full_name"
+				tabIndex={data?.full_name ? 0 : -1}
 				readOnly={true}
-				labelStyles="text-[#2884F4]  text-opacity-50"
-				inputStyles=""
+				placeholder="---"
+				className="placeholder:text-blue text-m"
+				value={data?.full_name}
 			/>
 		</div>
 	);
