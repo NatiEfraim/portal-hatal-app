@@ -7,7 +7,7 @@ export default function Slide({
 	uuid,
 	name,
 	link,
-	image_url,
+	image,
 	description,
 	className,
 }) {
@@ -27,7 +27,7 @@ export default function Slide({
 						width={320}
 						height={146}
 						draggable={false}
-						src={image_url || ""}
+						src={image || ""}
 						fallBack={"/assets/images/placeholders/websites-placeholder.png"}
 						className="min-w-[320px] max-w-[320px] w-auto h-auto max-h-[146px]"
 					/>
