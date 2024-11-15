@@ -1,23 +1,28 @@
 /** @type {import('tailwindcss').Config} */
+import fluid, { extract, screens } from "fluid-tailwind";
 module.exports = {
-	content: [
-		"./pages/**/*.{js,ts,jsx,tsx,mdx}",
-		"./components/**/*.{js,ts,jsx,tsx,mdx}",
-		"./app/**/*.{js,ts,jsx,tsx,mdx}",
-	],
+	content: {
+		files: [
+			"./pages/**/*.{js,ts,jsx,tsx,mdx}",
+			"./components/**/*.{js,ts,jsx,tsx,mdx}",
+			"./app/**/*.{js,ts,jsx,tsx,mdx}",
+		],
+		extract,
+	},
 	theme: {
+		screens,
 		extend: {
 			screens: {
-				screenXS: { raw: "(min-width: 320px)" },
-				screenS: { raw: "(min-width: 615px)" },
-				settingsMenuSmall: { raw: "(min-width: 690px)" },
-				settingsMenuShort: { raw: "(min-width: 907px)" },
-				settingsMenuNormal: { raw: "(min-width: 1165px)" },
-				screenFold: { raw: "(min-width: 1315px)" },
-				screenN: { raw: "(min-width: 1900px)" },
-				screenL: { raw: "(min-width: 1921px)" },
-				screen24: { raw: "(min-height: 1030px)" },
-				screen27: { raw: "(min-height: 1200px)" },
+				screenXS: { raw: "(min-width: 20rem)" }, // 320px
+				screenS: { raw: "(min-width: 38.4375rem)" }, // 615px
+				settingsMenuSmall: { raw: "(min-width: 43.125rem)" }, // 690px
+				settingsMenuShort: { raw: "(min-width: 56.6875rem)" }, // 907px
+				settingsMenuNormal: { raw: "(min-width: 72.8125rem)" }, // 1165px
+				screenFold: { raw: "(min-width: 82.1875rem)" }, // 1315px
+				screenN: { raw: "(min-width: 118.75rem)" }, // 1900px
+				screenL: { raw: "(min-width: 120rem)" }, // 1921px
+				screen24: { raw: "(min-height: 64.375rem)" }, // 1030px
+				screen27: { raw: "(min-height: 75rem)" }, // 1200px
 			},
 			colors: {
 				dark: "#2C2A2A",
@@ -49,5 +54,5 @@ module.exports = {
 			},
 		},
 	},
-	plugins: [],
+	plugins: [fluid],
 };
