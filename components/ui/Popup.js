@@ -19,7 +19,7 @@ export default function Popup({
 		<FocusTrap className="w-full h-full absolute  inset-0 flex justify-center  items-center bg-[#00000040] backdrop-blur-sm   z-40  ">
 			<div
 				className={clsx(
-					"relative bg-white w-fit  h-fit rounded-2xl shadow-popup flex overflow-hidden p-8",
+					"relative bg-white w-fit  h-fit rounded-2xl shadow-popup flex overflow-hidden py-8 ~px-4/8",
 					className
 				)}
 			>
@@ -32,7 +32,7 @@ export default function Popup({
 				</Button>
 				<div className="w-full h-full flex flex-col justify-between gap-6">
 					<div className="flex flex-col gap-10">
-						<h1 className="text-lg font-semibold">{title}</h1>
+						<h1 className="text-lg font-semibold truncate">{title}</h1>
 
 						{content({ data, setData, checkAlreadyExists })}
 					</div>

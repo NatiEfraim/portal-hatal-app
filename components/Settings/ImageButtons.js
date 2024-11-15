@@ -12,7 +12,7 @@ export default function ImageButtons({
 	tabIndex,
 }) {
 	return (
-		<div className="flex gap-2">
+		<div className="flex gap-2 ">
 			<label
 				htmlFor={fileID}
 				tabIndex={tabIndex}

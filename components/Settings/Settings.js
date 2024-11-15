@@ -102,7 +102,7 @@ export default function Settings({
 					</div>
 				</div>
 				{/* content */}
-				<section className="relative   text-dark  flex-1 h-full settings__section-clamp pt-10  max-h-[1031px] scroll overflow-y-auto scroll-smooth   ">
+				<section className="relative   text-dark  flex-1 h-full settings__section-clamp pt-10  max-h-[1031px] overflow-y-auto scroll-smooth   ">
 					<Button
 						title="close button"
 						onClick={closePopup}

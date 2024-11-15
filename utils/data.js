@@ -7,6 +7,14 @@ export const initialADFSUserData = {
 	personal_number: "",
 };
 
+export const initialWebsiteData = {
+	uuid: "",
+	name: "",
+	link: "",
+	image: "",
+	description: "",
+};
+
 export async function getADFSUser(personalNumber) {
 	try {
 		const response = await axios.get(`/users/${personalNumber}`);

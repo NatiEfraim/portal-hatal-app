@@ -1,5 +1,6 @@
 import ImageButtons from "@components/Settings/ImageButtons";
 import ImageWithFallback from "@components/ui/ImageWithFallback";
+import Input from "@components/ui/Input";
 import SettingsActions from "@components/ui/SettingsActions";
 
 import { useEffect, useRef, useState } from "react";
@@ -78,14 +79,14 @@ export default function General({ rahtal, updateData, closePopup }) {
 						</span>
 					</div>
 					<div className="flex flex-col screenFold:flex-row screenFold:items-center gap-2">
-						<input
+						<Input
 							type="text"
 							id="full_name"
 							name="full_name"
-							onChange={handleInputChange}
+							handleChange={handleInputChange}
 							value={data?.full_name}
 							placeholder='דרגה ושם הרחט"ל'
-							className="border border-blue focus-visible:outline focus-visible:outline-lightBlue -outline-offset-1 text-right rounded-lg w-full outline-none  px-6 py-2 placeholder:font-normal placeholder:text-m leading-none text-m"
+							className=" w-full leading-none text-m"
 						/>
 					</div>
 				</div>
