@@ -40,26 +40,41 @@ export default function PopupConent({ data, setData, checkAlreadyExists }) {
 	}
 	return (
 		<div className="flex flex-col settingsMenuShort:flex-row gap-2 ">
-			<Input
-				label="מספר אישי"
-				id="personal_number"
-				name="personal_number"
-				placeholder="---"
-				className="placeholder:text-blue text-m "
-				value={personalNumber}
-				handleChange={handleChange}
-			/>
-
-			<Input
-				label="שם מלא"
-				id="full_name"
-				name="full_name"
-				tabIndex={data?.full_name ? 0 : -1}
-				readOnly={true}
-				placeholder="---"
-				className="placeholder:text-blue text-m"
-				value={data?.full_name}
-			/>
+			<div className="w-full">
+				<label
+					htmlFor="personal_number"
+					className="text-blue text-m whitespace-nowrap"
+				>
+					מספר אישי
+				</label>
+				<Input
+					label="מספר אישי"
+					id="personal_number"
+					name="personal_number"
+					placeholder="---"
+					className="placeholder:text-blue text-m "
+					value={personalNumber}
+					handleChange={handleChange}
+				/>
+			</div>
+			<div className="w-full">
+				<label
+					htmlFor="full_name"
+					className="text-blue text-m whitespace-nowrap"
+				>
+					מספר אישי
+				</label>
+				<Input
+					label="שם מלא"
+					id="full_name"
+					name="full_name"
+					tabIndex={data?.full_name ? 0 : -1}
+					readOnly={true}
+					placeholder="---"
+					className="placeholder:text-blue text-m"
+					value={data?.full_name}
+				/>
+			</div>
 		</div>
 	);
 }

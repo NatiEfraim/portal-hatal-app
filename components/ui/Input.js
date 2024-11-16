@@ -6,7 +6,6 @@ export default function Input({
 	type,
 	id,
 	name,
-	label,
 	handleChange,
 	placeholder,
 	value = "",
@@ -31,39 +30,30 @@ export default function Input({
 		}));
 	}
 	return (
-		<div className="w-full ">
-			{label && (
-				<label
-					htmlFor={id}
-					className="text-blue text-m whitespace-nowrap"
-				>
-					{label}
-				</label>
+		<input
+			type={type}
+			id={id}
+			name={name}
+			onChange={handleChange}
+			onBlur={() => {
+				if (!validate) return;
+				handleBlur();
+			}}
+			tabIndex={tabIndex}
+			dir={dir}
+			value={value}
+			placeholder={placeholder}
+			required={required}
+			readOnly={readOnly}
+			maxLength={max}
+			disabled={disabled}
+			className={clsx(
+				"border border-blue focus-visible:outline  read-only:!outline-none focus-visible:outline-lightBlue -outline-offset-1 text-right rounded-lg w-full outline-none  px-3 py-2 placeholder:font-normal placeholder:text-m leading-none !truncate",
+				className,
+				{ "outline-red": errors?.name },
+				{ "bg-gray bg-opacity-20": readOnly && !value }
 			)}
-			<input
-				type={type}
-				id={id}
-				name={name}
-				onChange={handleChange}
-				onBlur={() => {
-					if (!validate) return;
-					handleBlur();
-				}}
-				tabIndex={tabIndex}
-				dir={dir}
-				value={value}
-				placeholder={placeholder}
-				required={required}
-				readOnly={readOnly}
-				disabled={disabled}
-				className={clsx(
-					"border border-blue focus-visible:outline  read-only:!outline-none focus-visible:outline-lightBlue -outline-offset-1 text-right rounded-lg w-full outline-none  px-3 py-2 placeholder:font-normal placeholder:text-m leading-none truncate",
-					className,
-					{ "outline-red": errors?.name },
-					{ "bg-gray bg-opacity-20": readOnly && !value }
-				)}
-				autoComplete="off"
-			/>
-		</div>
+			autoComplete="off"
+		/>
 	);
 }

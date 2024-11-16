@@ -64,37 +64,59 @@ export default function PopupConent({ data, setData }) {
 			</div>
 
 			<div className="flex-1 flex flex-col gap-2">
-				<Input
-					label={"שם מערכת"}
-					id="name"
-					name="name"
-					placeholder="---"
-					required={true}
-					max={18}
-					className="placeholder:text-blue text-m"
-					handleChange={handleChange}
-					value={data?.name}
-				/>
-				<Input
-					label={"הסבר קצר"}
-					id="description"
-					name="description"
-					placeholder="---"
-					max={40}
-					className="placeholder:text-blue text-m"
-					handleChange={handleChange}
-					value={data?.description}
-				/>
-				<Input
-					label={"קישור למערכת"}
-					id="link"
-					name="link"
-					required={true}
-					placeholder="---"
-					className="placeholder:text-blue text-m"
-					handleChange={handleChange}
-					value={data?.link}
-				/>
+				<div>
+					<label
+						htmlFor="name"
+						className="text-blue text-m whitespace-nowrap"
+					>
+						שם מערכת
+					</label>
+					<Input
+						id="name"
+						name="name"
+						placeholder="---"
+						required={true}
+						max={18}
+						className="placeholder:text-blue text-m"
+						handleChange={handleChange}
+						value={data?.name}
+					/>
+				</div>
+				<div>
+					<label
+						htmlFor="description"
+						className="text-blue text-m whitespace-nowrap"
+					>
+						הסבר קצר
+					</label>
+					<Input
+						id="description"
+						name="description"
+						placeholder="---"
+						max={40}
+						required={true}
+						className="placeholder:text-blue text-m"
+						handleChange={handleChange}
+						value={data?.description}
+					/>
+				</div>
+				<div>
+					<label
+						htmlFor="link"
+						className="text-blue text-m whitespace-nowrap"
+					>
+						קישור למערכת
+					</label>
+					<Input
+						id="link"
+						name="link"
+						required={true}
+						placeholder="---"
+						className="placeholder:text-blue text-m"
+						handleChange={handleChange}
+						value={data?.link}
+					/>
+				</div>
 			</div>
 		</div>
 	);
