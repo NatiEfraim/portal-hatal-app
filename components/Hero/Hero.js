@@ -78,8 +78,8 @@ export default function Hero({
 						className="hero__image-clamp  shrink-0 shadow-hero rounded-lg "
 					/>
 
-					<div className="flex flex-col text-center items-center justify-center ">
-						<h3 className="text-ml font-semibold text-shadow min-h-[37px]">
+					<div className="w-full h-fit flex flex-col text-center items-center justify-center  ">
+						<h3 className="text-ml font-semibold text-shadow max-w-[24ch] break-words text-center  ">
 							{rahtal?.full_name}
 						</h3>
 						<span className="text-base text-shadow">ראש החט״ל</span>
