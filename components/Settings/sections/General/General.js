@@ -16,7 +16,7 @@ export default function General({ rahtal, updateData, closePopup }) {
 		const { name, value } = event?.target;
 		setData((prevData) => ({ ...prevData, [name]: value }));
 	}
-	// TODO: finish this
+
 	function getChangedData() {
 		const changedData = {};
 		["image", "full_name"].forEach((key) => {
@@ -117,7 +117,6 @@ export default function General({ rahtal, updateData, closePopup }) {
 				</div>
 			</div>
 			<SettingsActions
-				// TODO: check what the intended behaivor should be
 				isDisabled={!hasChanges}
 				primaryText="שמור שינויים"
 				secondaryText={hasChanges ? "ביטול" : "סגור"}

@@ -122,6 +122,7 @@ export default function Websites({ websites, closePopup, updateData }) {
 		setPopup(false);
 	};
 	const openAddPopup = () => setPopup(true);
+	//  TODO: refactor popup logic for websites as a whole
 	return (
 		<>
 			{popup && (

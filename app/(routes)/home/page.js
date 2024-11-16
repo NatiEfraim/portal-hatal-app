@@ -75,7 +75,7 @@ export default function HomePage() {
 			toast.error(error?.message ?? DEFAULT_ERROR_MESSAGE);
 		}
 	}
-	// TODO: refactor this function
+
 	async function updateAdmins(deletedAdmins, addedAdmins) {
 		console.log("Deleted Admins: ", deletedAdmins);
 		console.log("Added Admins: ", addedAdmins);
