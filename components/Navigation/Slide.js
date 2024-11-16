@@ -36,7 +36,7 @@ export default function Slide({
 				<div className="leading-tight w-full flex flex-col gap-2  ">
 					<h3 className="text-ml font-bold truncate text-right">{name}</h3>
 					<p
-						className="text-m  overflow-y-auto scrollbar scroll-smooth text-ellipsis h-[2lh] leading-none text-right pr-1"
+						className="text-m text-ellipsis h-[2lh] break-words leading-none text-right pr-1"
 						dir="ltr"
 					>
 						{description}

@@ -39,23 +39,27 @@ export default function SortableCard({
 			className="bg-settingsBg w-full h-full rounded-2xl px-6 py-7 flex-1"
 		>
 			<div className="w-full h-full flex ~gap-2/6">
-				<div className="group relative shrink-0 hidden settingsMenuShort:block select-none">
+				<div className="group relative shrink-0 hidden settingsMenuShort:block select-none rounded-lg overflow-hidden">
 					<ImageWithFallback
 						alt="card image"
 						width={200}
 						height={160}
 						draggable={false}
-						src={data?.image || ""}
+						src={
+							data?.image instanceof Blob
+								? URL.createObjectURL(data?.image)
+								: data?.image || ""
+						}
 						fallBack={
 							"/assets/images/placeholders/websites-placeholder-settings.png"
 						}
-						className="w-[200px] h-[160px] !shrink-0"
+						className="w-[200px] h-[160px] !shrink-0 "
 					/>
-					<div className=" bg-black bg-opacity-40 rounded-lg  absolute inset-0 group-hover:opacity-100 opacity-0 flex items-center justify-center transition-opacity duration-500 ease select-none ">
+					<div className=" bg-black bg-opacity-40  absolute inset-0 group-hover:opacity-100 opacity-0 flex items-center justify-center transition-opacity duration-500 ease select-none ">
 						<ImageButtons
 							fileInputRef={fileInputRef}
 							textMode="none"
-							fileID={`file-${data?.uuid}`}
+							fileId={`file-${data?.uuid}`}
 							tabIndex={-1}
 							// handleAdd={}
 							// handleDelete={}
@@ -69,7 +73,7 @@ export default function SortableCard({
 						<ImageButtons
 							fileInputRef={fileInputRef}
 							textMode="partial"
-							fileID={`image-${data?.uuid}`}
+							fileId={`image-${data?.uuid}`}
 							tabIndex={-1}
 							// handleAdd={}
 							// handleDelete={}
@@ -120,7 +124,7 @@ export default function SortableCard({
 							ref={setActivatorNodeRef}
 							{...listeners}
 							{...attributes}
-							className=""
+							title="Drag Handle"
 							tabIndex={-1}
 						>
 							<GripVertical className="w-6 h-6 shrink-0 text-blue" />

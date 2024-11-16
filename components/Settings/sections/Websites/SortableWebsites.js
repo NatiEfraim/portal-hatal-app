@@ -31,7 +31,6 @@ export default function SortableWebsites({
 	handleDelete,
 }) {
 	const [active, setActive] = useState(null);
-	console.log("data", data);
 
 	function handleDragEnd(event) {
 		const { active, over } = event;

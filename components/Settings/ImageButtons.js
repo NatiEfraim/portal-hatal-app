@@ -5,7 +5,7 @@ import { ArrowLeftRight, Trash2 } from "lucide-react";
 export default function ImageButtons({
 	fileInputRef,
 	textMode,
-	fileID,
+	fileId,
 	handleAdd,
 	handleDelete,
 	isDisabled,
@@ -14,7 +14,7 @@ export default function ImageButtons({
 	return (
 		<div className="flex gap-2 ">
 			<label
-				htmlFor={fileID}
+				htmlFor={fileId}
 				tabIndex={tabIndex}
 				className={clsx(
 					"relative group flex items-center justify-center text-center py-2 px-4 font-main rounded-lg disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer focus-visible:outline-lightBlue outline-offset-1 outline-none gap-2 text-white bg-blue text-base font-medium  ",
@@ -50,7 +50,7 @@ export default function ImageButtons({
 				<input
 					ref={fileInputRef}
 					type="file"
-					id={fileID}
+					id={fileId}
 					onChange={handleAdd}
 					accept="image/*"
 					className="hidden"

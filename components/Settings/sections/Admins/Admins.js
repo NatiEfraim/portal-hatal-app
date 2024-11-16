@@ -52,7 +52,13 @@ export default function Admins({ admins, closePopup, user, updateData }) {
 	function checkPersonalNumberExists(personalNumber) {
 		return data.some((admin) => admin?.personal_number === personalNumber);
 	}
+	const closeAddPopup = () => setPopup(false);
+	const openAddPopup = () => setPopup(true);
 
+	function addPopupPrimaryAction() {
+		handleAdminAdd();
+		closeAddPopup();
+	}
 	return (
 		<>
 			{popup && (
@@ -60,11 +66,11 @@ export default function Admins({ admins, closePopup, user, updateData }) {
 					data={userData}
 					setData={setUserData}
 					checkAlreadyExists={checkPersonalNumberExists}
-					handleAdd={handleAdminAdd}
+					primaryAction={addPopupPrimaryAction}
 					className="!w-3/4"
 					isDisabled={!userData?.full_name}
 					content={(props) => <PopupConent {...props} />}
-					closePopup={() => setPopup(false)}
+					closePopup={closeAddPopup}
 					// primaryAction={}
 					// secondaryAction={}
 					title="הוספת מנהל מערכת"
@@ -79,7 +85,7 @@ export default function Admins({ admins, closePopup, user, updateData }) {
 							setQuery={setQuery}
 						/>
 						<Button
-							onClick={() => setPopup(true)}
+							onClick={openAddPopup}
 							className="text-white bg-blue gap-2 text-base font-medium"
 						>
 							<UserPlus className="w-6 h-6 " />{" "}

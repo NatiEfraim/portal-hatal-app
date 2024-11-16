@@ -12,7 +12,7 @@ export default function Popup({
 	data,
 	setData,
 	content,
-	handleAdd,
+	primaryAction,
 	closePopup,
 	title,
 	className,
@@ -37,10 +37,7 @@ export default function Popup({
 							isDisabled={isDisabled}
 							primaryText="הוסף"
 							secondaryText="ביטול"
-							primaryAction={() => {
-								handleAdd();
-								closePopup();
-							}}
+							primaryAction={primaryAction}
 							secondaryAction={closePopup}
 						/>
 					</div>

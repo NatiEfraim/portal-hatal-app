@@ -3,11 +3,12 @@ import Search from "@components/ui/Search";
 import { CirclePlus } from "lucide-react";
 import { useState } from "react";
 import SettingsActions from "@components/ui/SettingsActions";
-
+import { v4 as uuidv4 } from "uuid";
 import Popup from "@components/ui/Popup";
 import PopupConent from "./PopupConent";
 import SortableWebsites from "./SortableWebsites";
 import { initialWebsiteData } from "@utils/data";
+import { toast } from "react-toastify";
 
 export default function Websites({ websites, closePopup }) {
 	const [data, setData] = useState(websites);
@@ -34,13 +35,61 @@ export default function Websites({ websites, closePopup }) {
 			setData(websites);
 		}
 	}
+	console.log("websites", data);
 	function handleChange() {}
 	function handleImageAdd() {}
 	function handleImageDelete(uuid) {}
 	function handleWebsiteDelete(uuid) {
 		setData(data.filter((website) => website?.uuid !== uuid));
 	}
+	function checkWebsiteUnique() {
+		if (
+			data?.some(
+				(website) =>
+					website?.name?.toLowerCase() === websiteData?.name?.toLowerCase()
+			)
+		) {
+			return {
+				isValid: false,
+				error: "אתר עם השם הזה כבר קיים",
+			};
+		}
 
+		if (
+			data?.some(
+				(website) =>
+					website?.link?.toLowerCase() === websiteData?.link?.toLowerCase()
+			)
+		) {
+			return {
+				isValid: false,
+				error: "אתר עם הקישור הזה כבר קיים",
+			};
+		}
+
+		return { isValid: true, error: null };
+	}
+	async function handleWebsiteCreation() {
+		const isUnique = checkWebsiteUnique();
+		console.log(isUnique);
+		if (!isUnique?.isValid) {
+			toast.error(isUnique?.error);
+			return;
+		}
+		const newWebsite = {
+			...websiteData,
+			uuid: uuidv4(),
+			position: data.length,
+		};
+		setData((prevData) => [...prevData, newWebsite]);
+		setWebsiteData(initialWebsiteData);
+		closeAddPopup();
+	}
+	const closeAddPopup = () => {
+		setWebsiteData(initialWebsiteData);
+		setPopup(false);
+	};
+	const openAddPopup = () => setPopup(true);
 	return (
 		<>
 			{popup && (
@@ -48,9 +97,15 @@ export default function Websites({ websites, closePopup }) {
 					className="!w-4/5"
 					data={websiteData}
 					setData={setWebsiteData}
-					isDisabled={!websiteData?.name || !websiteData?.link}
+					isDisabled={
+						!websiteData?.name ||
+						!websiteData?.link ||
+						!websiteData?.image ||
+						!websiteData?.description
+					}
+					primaryAction={handleWebsiteCreation}
 					content={(props) => <PopupConent {...props} />}
-					closePopup={() => setPopup(false)}
+					closePopup={closeAddPopup}
 					title="הוספת קישור"
 				/>
 			)}
@@ -64,7 +119,7 @@ export default function Websites({ websites, closePopup }) {
 						/>
 						<Button
 							className="text-white bg-blue gap-2 text-base font-medium"
-							onClick={() => setPopup(true)}
+							onClick={openAddPopup}
 						>
 							<CirclePlus className="w-6 h-6" />{" "}
 							<span className="hidden settingsMenuNormal:block">קישור חדש</span>

@@ -3,10 +3,34 @@ import Delete from "@components/ui/Delete";
 import ImageWithFallback from "@components/ui/ImageWithFallback";
 
 import Input from "@components/ui/Input";
+import { useRef, useState } from "react";
 
 export default function PopupConent({ data, setData }) {
-	console.log(data);
-
+	const fileInputRef = useRef(null);
+	const [image, setImage] = useState("");
+	function handleChange(event) {
+		const { name, value } = event.target;
+		setData((prevData) => ({ ...prevData, [name]: value }));
+	}
+	console.log("data", data);
+	function handleDelete() {
+		setData((prevData) => ({
+			...prevData,
+			image: "",
+		}));
+		setImage("");
+		if (fileInputRef.current) {
+			fileInputRef.current.value = "";
+		}
+	}
+	function handleAdd(event) {
+		const file = event.target.files[0];
+		if (file) {
+			setData((prevData) => ({ ...prevData, image: file }));
+			const newImageURL = URL.createObjectURL(file);
+			setImage(newImageURL);
+		}
+	}
 	return (
 		<div className="flex flex-col settingsMenuNormal:flex-row  ~gap-6/10 ">
 			<div className=" flex flex-col justify-center items-center gap-4">
@@ -15,7 +39,7 @@ export default function PopupConent({ data, setData }) {
 					width={200}
 					height={160}
 					draggable={false}
-					src={""}
+					src={image || ""}
 					fallBack={
 						"/assets/images/placeholders/websites-placeholder-settings.png"
 					}
@@ -24,18 +48,17 @@ export default function PopupConent({ data, setData }) {
 
 				<div className="flex gap-8">
 					<Upload
+						fileId="upload"
+						fileInputRef={fileInputRef}
 						buttonClassName="!p-3 !rounded-full w-fit bg-[#F0F6FE] "
 						iconClassName="w-8 h-8 text-blue"
-						handleUpload={() => {
-							console.log("dupload");
-						}}
+						handleAdd={handleAdd}
 					/>
 					<Delete
 						buttonClassName="!p-3 !rounded-full w-fit bg-lightRed "
 						iconClassName="w-8 h-8 text-red "
-						handleDelete={() => {
-							console.log("delete");
-						}}
+						handleDelete={handleDelete}
+						isDisabled={!data?.image}
 					/>
 				</div>
 			</div>
@@ -46,27 +69,31 @@ export default function PopupConent({ data, setData }) {
 					id="name"
 					name="name"
 					placeholder="---"
+					required={true}
+					max={18}
 					className="placeholder:text-blue text-m"
-					handleChange={() => console.log("change")}
-					value={""}
+					handleChange={handleChange}
+					value={data?.name}
 				/>
 				<Input
 					label={"הסבר קצר"}
 					id="description"
 					name="description"
 					placeholder="---"
+					max={40}
 					className="placeholder:text-blue text-m"
-					handleChange={() => console.log("change")}
-					value={""}
+					handleChange={handleChange}
+					value={data?.description}
 				/>
 				<Input
 					label={"קישור למערכת"}
 					id="link"
 					name="link"
+					required={true}
 					placeholder="---"
 					className="placeholder:text-blue text-m"
-					handleChange={() => console.log("change")}
-					value={""}
+					handleChange={handleChange}
+					value={data?.link}
 				/>
 			</div>
 		</div>

@@ -111,7 +111,7 @@ export default function General({ rahtal, updateData, closePopup }) {
 					<ImageButtons
 						fileInputRef={fileInputRef}
 						textMode="full"
-						fileID="image"
+						fileId="image"
 						handleAdd={handleAdd}
 						handleDelete={handleDelete}
 						isDisabled={!data?.image}

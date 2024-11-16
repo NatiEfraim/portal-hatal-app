@@ -1,27 +1,27 @@
-import { Trash2, UploadIcon } from "lucide-react";
+import { UploadIcon } from "lucide-react";
 import React from "react";
-import Button from "./Button";
 import clsx from "clsx";
 
 export default function Upload({
-	uuid,
-	handleUpload,
+	fileInputRef,
+	handleAdd,
 	isDisabled,
+	fileId,
 	buttonClassName,
 	iconClassName,
-	tabIndex,
+	tabIndex = 0,
 }) {
 	return (
-		<Button
+		<label
 			type="button"
 			tabIndex={tabIndex}
+			htmlFor={fileId}
 			className={clsx(
-				"group  hover:bg-blue transition-colors ease-in-out duration-300",
+				"group  hover:bg-blue transition-colors ease-in-out duration-300 cursor-pointer",
 				buttonClassName
 			)}
 			title="Upload Button"
 			disabled={isDisabled}
-			onClick={() => handleUpload()}
 		>
 			<UploadIcon
 				className={clsx(
@@ -29,6 +29,14 @@ export default function Upload({
 					iconClassName
 				)}
 			/>
-		</Button>
+			<input
+				ref={fileInputRef}
+				type="file"
+				id={fileId}
+				onChange={handleAdd}
+				accept="image/*"
+				className="hidden"
+			/>
+		</label>
 	);
 }
