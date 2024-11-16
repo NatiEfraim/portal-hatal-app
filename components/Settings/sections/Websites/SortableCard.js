@@ -1,7 +1,7 @@
 import ImageWithFallback from "@components/ui/ImageWithFallback";
 import Input from "@components/ui/Input";
 import ImageButtons from "../../ImageButtons";
-import { useMemo, useRef } from "react";
+import { useRef } from "react";
 import { CSS } from "@dnd-kit/utilities";
 import { useSortable } from "@dnd-kit/sortable";
 import { GripVertical } from "lucide-react";
@@ -10,6 +10,7 @@ export default function SortableCard({
 	isDisabled,
 	data,
 	handleChange,
+	display,
 	handleDelete,
 	handleAdd,
 	id,
@@ -45,11 +46,7 @@ export default function SortableCard({
 						width={200}
 						height={160}
 						draggable={false}
-						src={
-							data?.image instanceof Blob
-								? URL.createObjectURL(data?.image)
-								: data?.image || ""
-						}
+						src={data?.image || ""}
 						fallBack={
 							"/assets/images/placeholders/websites-placeholder-settings.png"
 						}
@@ -82,8 +79,9 @@ export default function SortableCard({
 					</div>
 					<Input
 						type="text"
-						id={`name-${data?.uuid}`}
+						id={display ? "displayName" : `name-${data?.uuid}`}
 						name="name"
+						readOnly={display}
 						handleChange={handleChange}
 						value={data?.name}
 						tabIndex={-1}
@@ -94,8 +92,9 @@ export default function SortableCard({
 					/>
 					<Input
 						type="text"
-						id={`description-${data?.uuid}`}
+						id={display ? "displayDescription" : `description-${data?.uuid}`}
 						name="description"
+						readOnly={display}
 						handleChange={handleChange}
 						value={data?.description}
 						tabIndex={-1}
@@ -106,11 +105,12 @@ export default function SortableCard({
 					/>
 					<Input
 						type="text"
-						id={`link-${data?.uuid}`}
+						id={display ? "displayLink" : `link-${data?.uuid}`}
 						name="link"
 						handleChange={handleChange}
 						tabIndex={-1}
 						dir="ltr"
+						readOnly={display}
 						value={data?.link}
 						placeholder="קישור"
 						required={true}

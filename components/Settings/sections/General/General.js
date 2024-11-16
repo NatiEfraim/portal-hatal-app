@@ -85,6 +85,7 @@ export default function General({ rahtal, updateData, closePopup }) {
 							name="full_name"
 							handleChange={handleInputChange}
 							value={data?.full_name}
+							max={30}
 							placeholder='דרגה ושם הרחט"ל'
 							className=" w-full leading-none text-m"
 						/>
@@ -99,11 +100,7 @@ export default function General({ rahtal, updateData, closePopup }) {
 							width={350}
 							height={350}
 							draggable={false}
-							src={
-								data?.image instanceof Blob
-									? URL.createObjectURL(data?.image)
-									: data?.image || ""
-							}
+							src={data?.image || ""}
 							fallBack={"/assets/images/placeholders/general-placeholder.png"}
 							className="w-[350px] h-[350px] !shrink-0 rounded-lg  "
 						/>
