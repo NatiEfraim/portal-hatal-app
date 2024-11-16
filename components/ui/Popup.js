@@ -4,9 +4,11 @@ import Button from "./Button";
 import SettingsActions from "./SettingsActions";
 import FocusTrap from "./FocusTrap";
 import clsx from "clsx";
+import Close from "./Close";
 
 export default function Popup({
 	checkAlreadyExists,
+	isDisabled,
 	data,
 	setData,
 	content,
@@ -23,13 +25,7 @@ export default function Popup({
 					className
 				)}
 			>
-				<Button
-					title="close button"
-					onClick={closePopup}
-					className="focus-visible:outline absolute left-2 top-3 !p-0 !rounded-full focus-visible:outline-lightBlue"
-				>
-					<X className="w-8 h-8 text-gray  outline-none " />
-				</Button>
+				<Close action={closePopup} />
 				<div className="w-full h-full flex flex-col justify-between gap-6">
 					<div className="flex flex-col gap-10">
 						<h1 className="text-lg font-semibold truncate">{title}</h1>
@@ -38,7 +34,7 @@ export default function Popup({
 					</div>
 					<div className="w-full flex items-center justify-start">
 						<SettingsActions
-							isDisabled={!data?.full_name && !data?.personal_number}
+							isDisabled={isDisabled}
 							primaryText="הוסף"
 							secondaryText="ביטול"
 							primaryAction={() => {

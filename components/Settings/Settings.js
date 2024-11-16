@@ -9,6 +9,7 @@ import FocusTrap from "@components/ui/FocusTrap";
 import General from "./sections/General/General";
 import Admins from "./sections/Admins/Admins";
 import Websites from "./sections/Websites/Websites";
+import Close from "@components/ui/Close";
 
 export default function Settings({
 	adminMenu,
@@ -103,14 +104,8 @@ export default function Settings({
 				</div>
 				{/* content */}
 				<section className="relative   text-dark  flex-1 h-full settings__section-clamp pt-10  max-h-[1031px] overflow-y-auto scroll-smooth   ">
-					<Button
-						title="close button"
-						onClick={closePopup}
-						className="focus-visible:outline absolute left-5 top-5 !p-0 !rounded-full focus-visible:outline-lightBlue  "
-					>
-						<X className="w-8 h-8 text-gray  outline-none " />
-					</Button>
-					<div className="w-full h-full flex flex-col gap-12 ">
+					<div className="w-full h-full flex flex-col gap-10 ">
+						<Close action={closePopup} />
 						<h2 className="text-lg text-dark font-semibold ">
 							{selectedSection?.title}
 						</h2>
