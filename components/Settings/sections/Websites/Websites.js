@@ -48,6 +48,7 @@ export default function Websites({ websites, closePopup }) {
 					className="!w-4/5"
 					data={websiteData}
 					setData={setWebsiteData}
+					isDisabled={!websiteData?.name || !websiteData?.link}
 					content={(props) => <PopupConent {...props} />}
 					closePopup={() => setPopup(false)}
 					title="הוספת קישור"

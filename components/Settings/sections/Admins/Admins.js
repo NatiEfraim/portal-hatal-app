@@ -62,6 +62,7 @@ export default function Admins({ admins, closePopup, user, updateData }) {
 					checkAlreadyExists={checkPersonalNumberExists}
 					handleAdd={handleAdminAdd}
 					className="!w-3/4"
+					isDisabled={!userData?.full_name}
 					content={(props) => <PopupConent {...props} />}
 					closePopup={() => setPopup(false)}
 					// primaryAction={}

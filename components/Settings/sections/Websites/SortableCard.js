@@ -36,7 +36,7 @@ export default function SortableCard({
 			style={style}
 			dir="rtl"
 			id={id}
-			className="bg-settingsBg  rounded-2xl px-6 py-7 flex-1"
+			className="bg-settingsBg w-full h-full rounded-2xl px-6 py-7 flex-1"
 		>
 			<div className="w-full h-full flex ~gap-2/6">
 				<div className="group relative shrink-0 hidden settingsMenuShort:block select-none">
@@ -115,14 +115,17 @@ export default function SortableCard({
 					/>
 				</div>
 				{!isDisabled && (
-					<button
-						ref={setActivatorNodeRef}
-						{...listeners}
-						{...attributes}
-						className="DragHandle"
-					>
-						<GripVertical className="w-6 h-6 shrink-0 text-blue" />
-					</button>
+					<div className="h-full flex items-center justify-center">
+						<button
+							ref={setActivatorNodeRef}
+							{...listeners}
+							{...attributes}
+							className=""
+							tabIndex={-1}
+						>
+							<GripVertical className="w-6 h-6 shrink-0 text-blue" />
+						</button>
+					</div>
 				)}
 			</div>
 		</div>

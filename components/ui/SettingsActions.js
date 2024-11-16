@@ -11,7 +11,7 @@ export default function SettingsActions({
 		<div className="w-full  flex gap-2 justify-end  ">
 			<Button
 				tabIndex={0}
-				className="text-lightGray border-[1.5px] border-[#F1F1F1] bg-white  text-m font-medium hover:brightness-95 transition duration-500 ease "
+				className="text-lightGray border-[1.5px] border-[#F1F1F1] bg-white   text-m font-medium  "
 				onClick={secondaryAction}
 			>
 				{secondaryText}
@@ -19,7 +19,7 @@ export default function SettingsActions({
 			<Button
 				tabIndex={isDisabled ? -1 : 0}
 				disabled={isDisabled}
-				className="text-white bg-blue text-m font-medium hover:brightness-90 transition duration-500 ease whitespace-nowrap"
+				className="text-white bg-blue text-m font-medium  whitespace-nowrap"
 				onClick={primaryAction}
 			>
 				{primaryText}
