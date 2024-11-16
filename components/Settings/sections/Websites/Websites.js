@@ -123,6 +123,7 @@ export default function Websites({ websites, closePopup, updateData }) {
 	};
 	const openAddPopup = () => setPopup(true);
 	//  TODO: refactor popup logic for websites as a whole
+	// TODO: Add editing functionality for websites and try to have each website have its own editing state
 	return (
 		<>
 			{popup && (
