@@ -71,7 +71,6 @@ export default function Admins({ admins, closePopup, user, updateData }) {
 					isDisabled={!userData?.full_name}
 					content={(props) => <PopupConent {...props} />}
 					closePopup={closeAddPopup}
-					// primaryAction={}
 					// secondaryAction={}
 					title="הוספת מנהל מערכת"
 				/>
@@ -96,7 +95,7 @@ export default function Admins({ admins, closePopup, user, updateData }) {
 					</div>
 					<div className="relative">
 						<div
-							className="flex flex-col gap-2  overflow-y-auto h-[56vh] screen24:gap-3  screen24:h-[59vh]  screen27:h-[54vh]   scrollbar pr-2"
+							className="flex flex-col gap-2 outline-none  overflow-y-auto h-[56vh] screen24:gap-3  screen24:h-[59vh]  screen27:h-[54vh]   scrollbar pr-2"
 							dir="ltr"
 						>
 							{filteredData?.map((admin) => (

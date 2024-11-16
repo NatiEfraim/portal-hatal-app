@@ -10,7 +10,7 @@ import SortableWebsites from "./SortableWebsites";
 import { initialWebsiteData } from "@utils/data";
 import { toast } from "react-toastify";
 
-export default function Websites({ websites, closePopup }) {
+export default function Websites({ websites, closePopup, updateData }) {
 	const [data, setData] = useState(websites);
 	const [query, setQuery] = useState("");
 	const [websiteData, setWebsiteData] = useState(initialWebsiteData);
@@ -43,16 +43,14 @@ export default function Websites({ websites, closePopup }) {
 		setData(data.filter((website) => website?.uuid !== uuid));
 	}
 	function checkWebsiteUnique() {
+		const errors = [];
 		if (
 			data?.some(
 				(website) =>
 					website?.name?.toLowerCase() === websiteData?.name?.toLowerCase()
 			)
 		) {
-			return {
-				isValid: false,
-				error: "אתר עם השם הזה כבר קיים",
-			};
+			errors.push("אתר עם השם הזה כבר קיים");
 		}
 
 		if (
@@ -61,19 +59,20 @@ export default function Websites({ websites, closePopup }) {
 					website?.link?.toLowerCase() === websiteData?.link?.toLowerCase()
 			)
 		) {
-			return {
-				isValid: false,
-				error: "אתר עם הקישור הזה כבר קיים",
-			};
+			errors.push("אתר עם הקישור הזה כבר קיים");
 		}
-
+		if (errors.length > 0) {
+			return { isValid: false, error: errors };
+		}
 		return { isValid: true, error: null };
 	}
 	async function handleWebsiteCreation() {
 		const isUnique = checkWebsiteUnique();
 		console.log(isUnique);
 		if (!isUnique?.isValid) {
-			toast.error(isUnique?.error);
+			isUnique?.error.forEach((error, index) =>
+				toast.error(error, { toastId: `error-${index}` })
+			);
 			return;
 		}
 		const newWebsite = {
@@ -84,6 +83,39 @@ export default function Websites({ websites, closePopup }) {
 		setData((prevData) => [...prevData, newWebsite]);
 		setWebsiteData(initialWebsiteData);
 		closeAddPopup();
+	}
+	async function primaryAction() {
+		const deletedWebsites = websites
+			.filter((website) => !data.some((item) => item.uuid === website.uuid))
+			.map((website) => website.uuid);
+
+		const addedWebsites = data
+			.filter(
+				(item) => !websites.some((website) => item?.uuid === website?.uuid)
+			)
+			.map((item) => item?.uuid);
+		const editedWebsites = data
+			.filter((item) => {
+				const initial = websites.find((website) => website.uuid === item.uuid);
+				if (!initial) return false;
+				return Object.keys(item).some(
+					(key) => JSON.stringify(initial[key]) !== JSON.stringify(item[key])
+				);
+			})
+			.map((item) => {
+				const initial = websites.find((website) => website.uuid === item.uuid);
+				const changes = Object.keys(item).reduce((acc, key) => {
+					if (JSON.stringify(initial[key]) !== JSON.stringify(item[key])) {
+						acc[key] = item[key];
+					}
+					return acc;
+				}, {});
+				return { uuid: item.uuid, ...changes };
+			});
+		console.log("deletedWebsites", deletedWebsites);
+		console.log("addedWebsites", addedWebsites);
+		console.log("editedWebsites", editedWebsites);
+		// await updateData(deletedWebsites, addedWebsites, editedWebsites);
 	}
 	const closeAddPopup = () => {
 		setWebsiteData(initialWebsiteData);
@@ -144,7 +176,7 @@ export default function Websites({ websites, closePopup }) {
 					primaryText="שמור שינויים"
 					secondaryText={hasChanges ? "ביטול" : "סגור"}
 					isDisabled={!hasChanges}
-					// primaryAction={primaryAction}
+					primaryAction={primaryAction}
 					secondaryAction={secondaryAction}
 				/>
 			</div>

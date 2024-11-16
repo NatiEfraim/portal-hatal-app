@@ -115,7 +115,11 @@ export default function HomePage() {
 			toast.error(error?.message ?? DEFAULT_ERROR_MESSAGE);
 		}
 	}
-	async function updateWebsites(changedData) {}
+	async function updateWebsites(
+		deletedWebsites,
+		addedWebsites,
+		editedWebsites
+	) {}
 
 	return (
 		<>

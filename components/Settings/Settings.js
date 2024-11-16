@@ -20,6 +20,7 @@ export default function Settings({
 	websites,
 	updateRahtal,
 	updateAdmins,
+	updateWebsites,
 }) {
 	const [selected, setSelected] = useState(1);
 
@@ -52,7 +53,7 @@ export default function Settings({
 			page: Websites,
 			nameId: "websites",
 			data: websites,
-			// updateData: updateWebsites,
+			updateData: updateWebsites,
 		},
 	];
 
