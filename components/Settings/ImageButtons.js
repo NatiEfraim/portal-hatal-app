@@ -52,7 +52,7 @@ export default function ImageButtons({
 					type="file"
 					id={fileId}
 					onChange={handleAdd}
-					accept="image/*"
+					accept="image/jpeg, image/png, image/jpg"
 					className="hidden"
 				/>
 			</label>
