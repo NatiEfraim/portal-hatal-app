@@ -82,23 +82,18 @@ export default function Websites({ websites, closePopup, updateData }) {
 		setWebsiteData(initialWebsiteData);
 		closeAddPopup();
 	}
+	console.log("data", data);
+	console.log("websites", websites);
+
 	async function primaryAction() {
 		const deletedWebsites = websites
 			.filter((website) => !data.some((item) => item.uuid === website.uuid))
 			.map((website) => website.uuid);
-		const addedWebsites = new FormData();
-		data
-			.filter(
-				(item) => !websites.some((website) => item?.uuid === website?.uuid)
-			)
-			.forEach((item, index) => {
-				Object.keys(item).forEach((key) =>
-					addedWebsites.append(`${index}[${key}]`, item[key])
-				);
-			});
-
-		const editedWebsites = new FormData();
-		data
+		const addedWebsites = data.filter(
+			(item) => !websites.some((website) => item?.uuid === website?.uuid)
+		);
+		// TODO: check that the backend has fixed the positions not updating
+		const editedWebsites = data
 			.filter((item) => {
 				const initial = websites.find((website) => website.uuid === item.uuid);
 				if (!initial) return false;
@@ -115,11 +110,6 @@ export default function Websites({ websites, closePopup, updateData }) {
 					return acc;
 				}, {});
 				return { uuid: item?.uuid, ...changes };
-			})
-			.forEach((item, index) => {
-				Object.keys(item).forEach((key) =>
-					editedWebsites.append(`${index}[${key}]`, item[key])
-				);
 			});
 
 		await updateData(deletedWebsites, addedWebsites, editedWebsites);

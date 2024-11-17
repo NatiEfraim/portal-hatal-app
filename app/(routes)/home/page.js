@@ -123,6 +123,19 @@ export default function HomePage() {
 		console.log("Deleted Websites: ", deletedWebsites);
 		console.log("Added Websites: ", addedWebsites);
 		console.log("Edited Websites: ", editedWebsites);
+		const editedFormData = editedWebsites.length ? new FormData() : [];
+		editedWebsites?.forEach((item, index) => {
+			Object.keys(item).forEach((key) =>
+				editedFormData.append(`${index}[${key}]`, item[key])
+			);
+		});
+
+		const addedFormData = addedWebsites.length ? new FormData() : [];
+		addedWebsites?.forEach((item, index) => {
+			Object.keys(item).forEach((key) =>
+				addedFormData.append(`${index}[${key}]`, item[key])
+			);
+		});
 		setLoading(true);
 		try {
 			if (deletedWebsites.length) {
@@ -133,15 +146,15 @@ export default function HomePage() {
 					toastId: "UpdatedWebsites",
 				});
 			}
-			if (editedWebsites instanceof FormData) {
-				const editRes = await axios.post("/websites/update", editedWebsites);
+			if (editedFormData instanceof FormData) {
+				const editRes = await axios.post("/websites/update", editedFormData);
 				toast.success(editRes?.data?.message || DEFAULT_ERROR_MESSAGE, {
 					toastId: "UpdatedWebsites",
 				});
 			}
 
-			if (addedWebsites instanceof FormData) {
-				const addRes = await axios.post("/websites", addedWebsites);
+			if (addedFormData instanceof FormData) {
+				const addRes = await axios.post("/websites", addedFormData);
 				toast.success(addRes?.data?.message || DEFAULT_ERROR_MESSAGE, {
 					toastId: "UpdatedWebsites",
 				});
