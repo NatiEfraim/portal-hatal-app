@@ -5,27 +5,23 @@ import ImageWithFallback from "@components/ui/ImageWithFallback";
 
 export default function Hero({
 	user,
+	rahtal,
 	admins,
 	websites,
-	rahtal,
-	getRahtal,
 	updateRahtal,
 	updateAdmins,
-	getAdmins,
-	getWebsites,
+	updateWebsites,
 }) {
 	return (
 		<div className="w-full h-full flex flex-col text-white pt-6 hero__gap-clamp  screenS:gap-14 ">
 			<Admin
 				user={user}
+				rahtal={rahtal}
 				admins={admins}
 				websites={websites}
-				rahtal={rahtal}
-				getRahtal={getRahtal}
 				updateRahtal={updateRahtal}
 				updateAdmins={updateAdmins}
-				getAdmins={getAdmins}
-				getWebsites={getWebsites}
+				updateWebsites={updateWebsites}
 			/>
 			<div className="hero__sides-clamp  flex justify-between  h-full screenFold:h-auto ">
 				<div className="flex flex-col screenFold:justify-between gap-10 screenFold:gap-5 screenFold:w-[63%]">

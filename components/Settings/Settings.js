@@ -12,8 +12,6 @@ import Websites from "./sections/Websites/Websites";
 import Close from "@components/ui/Close";
 
 export default function Settings({
-	adminMenu,
-	closePopup,
 	user,
 	rahtal,
 	admins,
@@ -21,6 +19,8 @@ export default function Settings({
 	updateRahtal,
 	updateAdmins,
 	updateWebsites,
+	adminMenu,
+	closePopup,
 }) {
 	const [selected, setSelected] = useState(1);
 

@@ -4,14 +4,12 @@ import Settings from "@components/Settings/Settings";
 
 export default function Admin({
 	user,
-	websites,
-	admins,
 	rahtal,
-	getRahtal,
+	admins,
+	websites,
 	updateRahtal,
 	updateAdmins,
-	getAdmins,
-	getWebsites,
+	updateWebsites,
 }) {
 	const [adminMenu, setAdminMenu] = useState(false);
 	const [pageElement, setPageElement] = useState(null);
@@ -44,17 +42,15 @@ export default function Admin({
 			</div>
 			{adminMenu && (
 				<Settings
-					adminMenu={adminMenu}
-					closePopup={closePopup}
 					user={user}
+					rahtal={rahtal}
 					admins={admins}
 					websites={websites}
-					rahtal={rahtal}
-					getRahtal={getRahtal}
 					updateRahtal={updateRahtal}
 					updateAdmins={updateAdmins}
-					getAdmins={getAdmins}
-					getWebsites={getWebsites}
+					updateWebsites={updateWebsites}
+					adminMenu={adminMenu}
+					closePopup={closePopup}
 				/>
 			)}
 		</>
