@@ -35,7 +35,6 @@ export default function Websites({ websites, closePopup, updateData }) {
 			setData(websites);
 		}
 	}
-	console.log("websites", data);
 	function handleChange() {}
 	function handleImageAdd() {}
 	function handleImageDelete(uuid) {}
@@ -68,7 +67,6 @@ export default function Websites({ websites, closePopup, updateData }) {
 	}
 	async function handleWebsiteCreation() {
 		const isUnique = checkWebsiteUnique();
-		console.log(isUnique);
 		if (!isUnique?.isValid) {
 			isUnique?.error.forEach((error, index) =>
 				toast.error(error, { toastId: `error-${index}` })
@@ -109,12 +107,10 @@ export default function Websites({ websites, closePopup, updateData }) {
 					}
 					return acc;
 				}, {});
-				return { uuid: item.uuid, ...changes };
+				return { uuid: item?.uuid, ...changes };
 			});
-		console.log("deletedWebsites", deletedWebsites);
-		console.log("addedWebsites", addedWebsites);
-		console.log("editedWebsites", editedWebsites);
-		// await updateData(deletedWebsites, addedWebsites, editedWebsites);
+
+		await updateData(deletedWebsites, addedWebsites, editedWebsites);
 	}
 	const closeAddPopup = () => {
 		setWebsiteData(initialWebsiteData);
