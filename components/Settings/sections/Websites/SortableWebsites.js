@@ -20,6 +20,7 @@ import { useMemo, useState } from "react";
 
 import Delete from "@components/ui/Delete";
 import SortableCard from "./SortableCard";
+import Edit from "@components/ui/Edit";
 
 export default function SortableWebsites({
 	isDisabled,
@@ -88,13 +89,21 @@ export default function SortableWebsites({
 								isDisabled={isDisabled}
 								display={false}
 							/>
-							<Delete
-								uuid={website?.uuid}
-								tabIndex={-1}
-								handleDelete={handleDelete}
-								buttonClassName="!p-3 !rounded-full w-fit bg-lightRed "
-								iconClassName="w-6 h-6 text-red settingsMenuNormal:w-8 settingsMenuNormal:h-8"
-							/>
+							<div className="flex flex-col items-center justify-center gap-8">
+								<Delete
+									uuid={website?.uuid}
+									tabIndex={-1}
+									handleDelete={handleDelete}
+									buttonClassName="!p-3 !rounded-full w-fit bg-lightRed "
+									iconClassName="w-6 h-6 text-red settingsMenuNormal:w-8 settingsMenuNormal:h-8"
+								/>
+								<Edit
+									uuid={website?.uuid}
+									tabIndex={-1}
+									buttonClassName="!p-3 !rounded-full w-fit bg-lightRed "
+									iconClassName="w-6 h-6 text-red settingsMenuNormal:w-8 settingsMenuNormal:h-8"
+								/>
+							</div>
 						</div>
 					))}
 				</SortableContext>
