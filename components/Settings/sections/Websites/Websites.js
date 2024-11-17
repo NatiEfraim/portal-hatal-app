@@ -86,7 +86,7 @@ export default function Websites({ websites, closePopup, updateData }) {
 		const deletedWebsites = websites
 			.filter((website) => !data.some((item) => item.uuid === website.uuid))
 			.map((website) => website.uuid);
-
+		// TODO: addedWebsites and editedWebsites dont work due to formData issues
 		const addedWebsites = data.filter(
 			(item) => !websites.some((website) => item?.uuid === website?.uuid)
 		);
