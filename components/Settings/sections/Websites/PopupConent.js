@@ -7,7 +7,7 @@ import { useRef, useState } from "react";
 
 export default function PopupConent({ data, setData }) {
 	const fileInputRef = useRef(null);
-	const [image, setImage] = useState("");
+
 	function handleChange(event) {
 		const { name, value } = event.target;
 		setData((prevData) => ({ ...prevData, [name]: value }));
@@ -18,7 +18,7 @@ export default function PopupConent({ data, setData }) {
 			...prevData,
 			image: "",
 		}));
-		setImage("");
+
 		if (fileInputRef.current) {
 			fileInputRef.current.value = "";
 		}
@@ -27,8 +27,6 @@ export default function PopupConent({ data, setData }) {
 		const file = event.target.files[0];
 		if (file) {
 			setData((prevData) => ({ ...prevData, image: file }));
-			const newImageURL = URL.createObjectURL(file);
-			setImage(newImageURL);
 		}
 	}
 	return (
@@ -39,7 +37,7 @@ export default function PopupConent({ data, setData }) {
 					width={200}
 					height={160}
 					draggable={false}
-					src={image || ""}
+					src={data?.image || ""}
 					fallBack={
 						"/assets/images/placeholders/websites-placeholder-settings.png"
 					}

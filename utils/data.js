@@ -9,10 +9,11 @@ export const initialADFSUserData = {
 
 export const initialWebsiteData = {
 	uuid: "",
+	position: "",
 	name: "",
+	description: "",
 	link: "",
 	image: "",
-	description: "",
 };
 
 export async function getADFSUser(personalNumber) {

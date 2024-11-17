@@ -89,11 +89,10 @@ export default function Websites({ websites, closePopup, updateData }) {
 			.filter((website) => !data.some((item) => item.uuid === website.uuid))
 			.map((website) => website.uuid);
 
-		const addedWebsites = data
-			.filter(
-				(item) => !websites.some((website) => item?.uuid === website?.uuid)
-			)
-			.map((item) => item?.uuid);
+		const addedWebsites = data.filter(
+			(item) => !websites.some((website) => item?.uuid === website?.uuid)
+		);
+
 		const editedWebsites = data
 			.filter((item) => {
 				const initial = websites.find((website) => website.uuid === item.uuid);
