@@ -119,7 +119,41 @@ export default function HomePage() {
 		deletedWebsites,
 		addedWebsites,
 		editedWebsites
-	) {}
+	) {
+		console.log("Deleted Websites: ", deletedWebsites);
+		console.log("Added Websites: ", addedWebsites);
+		console.log("Edited Websites: ", editedWebsites);
+		setLoading(true);
+		try {
+			if (deletedWebsites?.length) {
+				const deleteRes = await axios.delete("/websites", {
+					data: deletedWebsites,
+				});
+				toast.success(deleteRes?.data?.message || DEFAULT_ERROR_MESSAGE, {
+					toastId: "UpdatedWebsites",
+				});
+			}
+
+			if (addedWebsites?.length) {
+				const addRes = await axios.post("/websites", addedWebsites);
+				toast.success(addRes?.data?.message || DEFAULT_ERROR_MESSAGE, {
+					toastId: "UpdatedWebsites",
+				});
+			}
+			if (editedWebsites?.length) {
+				const editRes = await axios.post("/websites/update", editedWebsites);
+				toast.success(editRes?.data?.message || DEFAULT_ERROR_MESSAGE, {
+					toastId: "UpdatedWebsites",
+				});
+			}
+
+			await getWebsites();
+		} catch (error) {
+			toast.error(error?.message ?? DEFAULT_ERROR_MESSAGE);
+		} finally {
+			setLoading(false);
+		}
+	}
 
 	return (
 		<>
