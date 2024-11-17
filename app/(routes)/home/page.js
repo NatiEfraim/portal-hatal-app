@@ -30,7 +30,7 @@ export default function HomePage() {
 				setAdmins(adminsRes?.data?.data ?? []);
 				setWebsites(websitesRes?.data?.data ?? []);
 			} catch (error) {
-				toast.error(error?.message ?? DEFAULT_ERROR_MESSAGE);
+				toast.error(error?.response?.data?.message ?? DEFAULT_ERROR_MESSAGE);
 			} finally {
 				setLoading(false);
 			}
@@ -43,7 +43,7 @@ export default function HomePage() {
 			const response = await axios.get("/rahtal");
 			setRahtal(response?.data?.data ?? {});
 		} catch (error) {
-			toast.error(error?.message ?? DEFAULT_ERROR_MESSAGE);
+			toast.error(error?.response?.data?.message ?? DEFAULT_ERROR_MESSAGE);
 		}
 	}
 	async function updateRahtal(changedData, uuid) {
@@ -58,9 +58,9 @@ export default function HomePage() {
 			await getRahtal();
 			console.log("respone", response);
 
-			toast.success(response?.data?.message ?? DEFAULT_ERROR_MESSAGE);
+			toast.success(error?.response?.data?.message ?? DEFAULT_ERROR_MESSAGE);
 		} catch (error) {
-			toast.error(error?.message ?? DEFAULT_ERROR_MESSAGE);
+			toast.error(error?.response?.data?.message ?? DEFAULT_ERROR_MESSAGE);
 		} finally {
 			setLoading(false);
 		}
@@ -72,7 +72,7 @@ export default function HomePage() {
 			const response = await axios.get("/users/admins");
 			setAdmins(response?.data?.data ?? []);
 		} catch (error) {
-			toast.error(error?.message ?? DEFAULT_ERROR_MESSAGE);
+			toast.error(error?.response?.data?.message ?? DEFAULT_ERROR_MESSAGE);
 		}
 	}
 
@@ -100,7 +100,7 @@ export default function HomePage() {
 
 			await getAdmins();
 		} catch (error) {
-			toast.error(error?.message ?? DEFAULT_ERROR_MESSAGE);
+			toast.error(error?.response?.data?.message ?? DEFAULT_ERROR_MESSAGE);
 		} finally {
 			setLoading(false);
 		}
@@ -112,7 +112,7 @@ export default function HomePage() {
 			const response = await axios.get("/websites");
 			setWebsites(response?.data?.data ?? []);
 		} catch (error) {
-			toast.error(error?.message ?? DEFAULT_ERROR_MESSAGE);
+			toast.error(error?.response?.data?.message ?? DEFAULT_ERROR_MESSAGE);
 		}
 	}
 	async function updateWebsites(
@@ -125,7 +125,7 @@ export default function HomePage() {
 		console.log("Edited Websites: ", editedWebsites);
 		setLoading(true);
 		try {
-			if (deletedWebsites?.length) {
+			if (deletedWebsites.length) {
 				const deleteRes = await axios.delete("/websites", {
 					data: deletedWebsites,
 				});
@@ -133,23 +133,23 @@ export default function HomePage() {
 					toastId: "UpdatedWebsites",
 				});
 			}
-
-			if (addedWebsites?.length) {
-				const addRes = await axios.post("/websites", addedWebsites);
-				toast.success(addRes?.data?.message || DEFAULT_ERROR_MESSAGE, {
-					toastId: "UpdatedWebsites",
-				});
-			}
-			if (editedWebsites?.length) {
+			if (editedWebsites instanceof FormData) {
 				const editRes = await axios.post("/websites/update", editedWebsites);
 				toast.success(editRes?.data?.message || DEFAULT_ERROR_MESSAGE, {
 					toastId: "UpdatedWebsites",
 				});
 			}
 
+			if (addedWebsites instanceof FormData) {
+				const addRes = await axios.post("/websites", addedWebsites);
+				toast.success(addRes?.data?.message || DEFAULT_ERROR_MESSAGE, {
+					toastId: "UpdatedWebsites",
+				});
+			}
+
 			await getWebsites();
 		} catch (error) {
-			toast.error(error?.message ?? DEFAULT_ERROR_MESSAGE);
+			toast.error(error?.response?.data?.message ?? DEFAULT_ERROR_MESSAGE);
 		} finally {
 			setLoading(false);
 		}
