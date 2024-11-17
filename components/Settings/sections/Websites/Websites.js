@@ -86,12 +86,19 @@ export default function Websites({ websites, closePopup, updateData }) {
 		const deletedWebsites = websites
 			.filter((website) => !data.some((item) => item.uuid === website.uuid))
 			.map((website) => website.uuid);
-		// TODO: addedWebsites and editedWebsites dont work due to formData issues
-		const addedWebsites = data.filter(
-			(item) => !websites.some((website) => item?.uuid === website?.uuid)
-		);
+		const addedWebsites = new FormData();
+		data
+			.filter(
+				(item) => !websites.some((website) => item?.uuid === website?.uuid)
+			)
+			.forEach((item, index) => {
+				Object.keys(item).forEach((key) =>
+					addedWebsites.append(`${index}[${key}]`, item[key])
+				);
+			});
 
-		const editedWebsites = data
+		const editedWebsites = new FormData();
+		data
 			.filter((item) => {
 				const initial = websites.find((website) => website.uuid === item.uuid);
 				if (!initial) return false;
@@ -108,6 +115,11 @@ export default function Websites({ websites, closePopup, updateData }) {
 					return acc;
 				}, {});
 				return { uuid: item?.uuid, ...changes };
+			})
+			.forEach((item, index) => {
+				Object.keys(item).forEach((key) =>
+					editedWebsites.append(`${index}[${key}]`, item[key])
+				);
 			});
 
 		await updateData(deletedWebsites, addedWebsites, editedWebsites);
@@ -117,7 +129,6 @@ export default function Websites({ websites, closePopup, updateData }) {
 		setPopup(false);
 	};
 	const openAddPopup = () => setPopup(true);
-	//  TODO: refactor popup logic for websites as a whole
 	// TODO: Add editing functionality for websites and try to have each website have its own editing state
 	return (
 		<>
