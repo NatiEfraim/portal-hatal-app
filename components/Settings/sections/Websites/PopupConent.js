@@ -4,6 +4,7 @@ import ImageWithFallback from "@components/ui/ImageWithFallback";
 
 import Input from "@components/ui/Input";
 import { useRef, useState } from "react";
+import { toast } from "react-toastify";
 
 export default function PopupConent({ data, setData }) {
 	const fileInputRef = useRef(null);
@@ -25,7 +26,12 @@ export default function PopupConent({ data, setData }) {
 	}
 	function handleAdd(event) {
 		const file = event.target.files[0];
-		if (file) {
+		console.log(file);
+		const allowedTypes = ["image/jpeg", "image/png", "image/jpg"];
+		if (file && !allowedTypes.includes(file.type)) {
+			toast.error("התמונה חייבת להיות מסוג: jpeg, png, jpg.");
+			return;
+		} else {
 			setData((prevData) => ({ ...prevData, image: file }));
 		}
 	}
