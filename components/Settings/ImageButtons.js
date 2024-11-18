@@ -3,6 +3,7 @@ import clsx from "clsx";
 import { ArrowLeftRight, Trash2 } from "lucide-react";
 
 export default function ImageButtons({
+	uuid,
 	fileInputRef,
 	textMode,
 	fileId,
@@ -51,7 +52,7 @@ export default function ImageButtons({
 					ref={fileInputRef}
 					type="file"
 					id={fileId}
-					onChange={handleAdd}
+					onChange={(e) => handleAdd(e, uuid)}
 					accept="image/jpeg, image/png, image/jpg"
 					className="hidden"
 				/>

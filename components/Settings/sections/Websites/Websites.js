@@ -15,9 +15,9 @@ export default function Websites({ websites, closePopup, updateData }) {
 	const [query, setQuery] = useState("");
 	const [websiteData, setWebsiteData] = useState(initialWebsiteData);
 	const [popup, setPopup] = useState(false);
+	const [edit, setEdit] = useState([]);
 	const hasChanges = JSON.stringify(data) !== JSON.stringify(websites);
 
-	// TODO: check if this is wanted behaivor
 	const normalizedQuery = query.replace(/\s+/g, " ").trim().toLowerCase();
 	const filteredData = normalizedQuery.trim()
 		? data.filter(
@@ -35,9 +35,35 @@ export default function Websites({ websites, closePopup, updateData }) {
 			setData(websites);
 		}
 	}
-	function handleChange() {}
-	function handleImageAdd() {}
-	function handleImageDelete(uuid) {}
+	function handleChange(event, uuid) {
+		const { name, value } = event.target;
+		setData((prevData) =>
+			prevData.map((website) =>
+				website.uuid === uuid ? { ...website, [name]: value } : website
+			)
+		);
+	}
+	function handleImageAdd(event, uuid) {
+		const file = event.target.files[0];
+		const allowedTypes = ["image/jpeg", "image/png", "image/jpg"];
+		if (file && !allowedTypes.includes(file.type)) {
+			toast.error("התמונה חייבת להיות מסוג: jpeg, png, jpg.");
+			return;
+		} else {
+			setData((prevData) =>
+				prevData.map((website) =>
+					website?.uuid === uuid ? { ...website, image: file } : website
+				)
+			);
+		}
+	}
+	function handleImageDelete(uuid) {
+		setData((prevData) =>
+			prevData.map((website) =>
+				website.uuid === uuid ? { ...website, image: null } : website
+			)
+		);
+	}
 	function handleWebsiteDelete(uuid) {
 		setData(data.filter((website) => website?.uuid !== uuid));
 	}
@@ -82,17 +108,21 @@ export default function Websites({ websites, closePopup, updateData }) {
 		setWebsiteData(initialWebsiteData);
 		closeAddPopup();
 	}
-	console.log("data", data);
-	console.log("websites", websites);
 
 	async function primaryAction() {
+		if (edit.length > 0) {
+			toast.error("לא ניתן לשמור בזמן עריכה", {
+				toastId: "editingNotification",
+			});
+			return;
+		}
 		const deletedWebsites = websites
 			.filter((website) => !data.some((item) => item.uuid === website.uuid))
 			.map((website) => website.uuid);
 		const addedWebsites = data.filter(
 			(item) => !websites.some((website) => item?.uuid === website?.uuid)
 		);
-		// TODO: check that the backend has fixed the positions not updating
+
 		const editedWebsites = data
 			.filter((item) => {
 				const initial = websites.find((website) => website.uuid === item.uuid);
@@ -119,7 +149,7 @@ export default function Websites({ websites, closePopup, updateData }) {
 		setPopup(false);
 	};
 	const openAddPopup = () => setPopup(true);
-	// TODO: Add editing functionality for websites and try to have each website have its own editing state
+
 	return (
 		<>
 			{popup && (
@@ -158,6 +188,9 @@ export default function Websites({ websites, closePopup, updateData }) {
 					<div className="relative ">
 						<SortableWebsites
 							isDisabled={query}
+							checkWebsiteUnique={checkWebsiteUnique}
+							edit={edit}
+							setEdit={setEdit}
 							data={filteredData}
 							setData={setData}
 							handleChange={handleChange}

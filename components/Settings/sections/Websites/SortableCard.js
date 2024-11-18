@@ -8,12 +8,12 @@ import { GripVertical } from "lucide-react";
 
 export default function SortableCard({
 	isDisabled,
+	edit,
 	data,
 	handleChange,
 	display,
 	handleDelete,
 	handleAdd,
-	id,
 }) {
 	const fileInputRef = useRef(null);
 	const {
@@ -31,13 +31,13 @@ export default function SortableCard({
 		transform: CSS.Translate.toString(transform),
 		transition,
 	};
+
 	return (
 		<div
 			ref={setNodeRef}
 			style={style}
 			dir="rtl"
-			id={id}
-			className="bg-settingsBg w-full h-full rounded-2xl px-6 py-7 flex-1"
+			className="bg-settingsBg w-full h-full rounded-2xl ~pl-2/6 pr-6 py-7 flex-1"
 		>
 			<div className="w-full h-full flex ~gap-2/6">
 				<div className="group relative shrink-0 hidden settingsMenuShort:block select-none rounded-lg overflow-hidden">
@@ -52,70 +52,79 @@ export default function SortableCard({
 						}
 						className="w-[200px] h-[160px] !shrink-0 "
 					/>
-					<div className=" bg-black bg-opacity-40  absolute inset-0 group-hover:opacity-100 opacity-0 flex items-center justify-center transition-opacity duration-500 ease select-none ">
-						<ImageButtons
-							fileInputRef={fileInputRef}
-							textMode="none"
-							fileId={`file-${data?.uuid}`}
-							tabIndex={-1}
-							// handleAdd={}
-							// handleDelete={}
-							isDisabled={!data?.image}
-						/>
-					</div>
+					{edit && (
+						<div className=" bg-black bg-opacity-40  absolute inset-0 group-hover:opacity-100 opacity-0 flex items-center justify-center transition-opacity duration-500 ease select-none ">
+							<ImageButtons
+								fileInputRef={fileInputRef}
+								textMode="none"
+								fileId={`file-${data?.uuid}`}
+								uuid={data?.uuid}
+								tabIndex={-1}
+								handleAdd={handleAdd}
+								handleDelete={handleDelete}
+								isDisabled={!data?.image}
+							/>
+						</div>
+					)}
 				</div>
 				<div className="flex-1 flex flex-col gap-2">
-					<div className="settingsMenuShort:hidden flex items-center gap-2">
+					<div className="settingsMenuShort:hidden flex items-center h-[43px] gap-2">
 						<h2 className="font-medium text-m">תמונה:</h2>
-						<ImageButtons
-							fileInputRef={fileInputRef}
-							textMode="partial"
-							fileId={`image-${data?.uuid}`}
-							tabIndex={-1}
-							// handleAdd={}
-							// handleDelete={}
-							isDisabled={!data?.image}
-						/>
+						{edit && (
+							<ImageButtons
+								fileInputRef={fileInputRef}
+								textMode="partial"
+								fileId={`image-${data?.uuid}`}
+								uuid={data?.uuid}
+								tabIndex={-1}
+								handleAdd={handleAdd}
+								handleDelete={handleDelete}
+								isDisabled={!data?.image}
+							/>
+						)}
 					</div>
 					<Input
 						type="text"
 						id={display ? "displayName" : `name-${data?.uuid}`}
 						name="name"
-						readOnly={display}
+						uuid={data?.uuid}
+						readOnly={!edit}
 						handleChange={handleChange}
 						value={data?.name}
 						tabIndex={-1}
 						placeholder="שם"
 						required={true}
-						disabled={false}
-						className="text-ml   max-h-12  !border-[#EDEDED] font-bold truncate "
+						disabled={display}
+						className="text-ml   max-h-12  !border-blue font-bold truncate "
 					/>
 					<Input
 						type="text"
 						id={display ? "displayDescription" : `description-${data?.uuid}`}
 						name="description"
-						readOnly={display}
+						uuid={data?.uuid}
+						readOnly={!edit}
 						handleChange={handleChange}
 						value={data?.description}
 						tabIndex={-1}
 						placeholder="תיאור"
 						required={true}
-						disabled={false}
-						className="text-m max-h-12  !border-[#EDEDED] truncate"
+						disabled={display}
+						className="text-m max-h-12  !border-blue truncate"
 					/>
 					<Input
 						type="text"
 						id={display ? "displayLink" : `link-${data?.uuid}`}
 						name="link"
+						uuid={data?.uuid}
 						handleChange={handleChange}
 						tabIndex={-1}
 						dir="ltr"
-						readOnly={display}
+						readOnly={!edit}
 						value={data?.link}
 						placeholder="קישור"
 						required={true}
-						disabled={false}
-						className="text-m max-h-12   !border-[#EDEDED] truncate"
+						disabled={display}
+						className="text-m max-h-12   !border-blue truncate"
 					/>
 				</div>
 				{!isDisabled && (
