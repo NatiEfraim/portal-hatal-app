@@ -25,7 +25,7 @@ export default function Delete({
 		>
 			<Trash2
 				className={clsx(
-					"text-red group-hover:text-white transition-colors ease-in-out duration-300 ",
+					"text-red w-6 h-6 settingsMenuNormal:w-8 settingsMenuNormal:h-8 group-hover:text-white transition-colors ease-in-out duration-300 ",
 					iconClassName
 				)}
 			/>
