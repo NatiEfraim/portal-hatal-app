@@ -15,7 +15,6 @@ export default function Admins({ admins, closePopup, user, updateData }) {
 	const [popup, setPopup] = useState(false);
 	const hasChanges = JSON.stringify(data) !== JSON.stringify(admins);
 
-	// TODO: check if this is wanted behaivor
 	const normalizedQuery = query.replace(/\s+/g, " ").trim().toLowerCase();
 	const filteredData = normalizedQuery
 		? data.filter(

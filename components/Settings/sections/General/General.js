@@ -44,7 +44,7 @@ export default function General({ rahtal, updateData, closePopup }) {
 
 	function handleAdd(event) {
 		const file = event.target.files[0];
-		console.log(file);
+
 		const allowedTypes = ["image/jpeg", "image/png", "image/jpg"];
 		if (file && !allowedTypes.includes(file.type)) {
 			toast.error("התמונה חייבת להיות מסוג: jpeg, png, jpg.");
@@ -88,7 +88,7 @@ export default function General({ rahtal, updateData, closePopup }) {
 							value={data?.full_name}
 							max={30}
 							placeholder='דרגה ושם הרחט"ל'
-							className=" w-full leading-none text-m"
+							className="!border-blue w-full leading-none text-m"
 						/>
 					</div>
 				</div>

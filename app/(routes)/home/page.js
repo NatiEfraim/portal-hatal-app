@@ -56,7 +56,6 @@ export default function HomePage() {
 			setLoading(true);
 			const response = await axios.post(`/rahtal/${uuid}`, formData);
 			await getRahtal();
-			console.log("respone", response);
 
 			toast.success(error?.response?.data?.message ?? DEFAULT_ERROR_MESSAGE);
 		} catch (error) {
@@ -77,9 +76,6 @@ export default function HomePage() {
 	}
 
 	async function updateAdmins(deletedAdmins, addedAdmins) {
-		console.log("Deleted Admins: ", deletedAdmins);
-		console.log("Added Admins: ", addedAdmins);
-
 		setLoading(true);
 		try {
 			if (deletedAdmins?.length) {
@@ -120,9 +116,6 @@ export default function HomePage() {
 		addedWebsites,
 		editedWebsites
 	) {
-		console.log("Deleted Websites: ", deletedWebsites);
-		console.log("Added Websites: ", addedWebsites);
-		console.log("Edited Websites: ", editedWebsites);
 		const editedFormData = editedWebsites.length ? new FormData() : [];
 		editedWebsites?.forEach((item, index) => {
 			Object.keys(item).forEach((key) =>

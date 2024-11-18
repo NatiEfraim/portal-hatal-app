@@ -21,9 +21,13 @@ import { useMemo, useState } from "react";
 import Delete from "@components/ui/Delete";
 import SortableCard from "./SortableCard";
 import Edit from "@components/ui/Edit";
+import { toast } from "react-toastify";
 
 export default function SortableWebsites({
 	isDisabled,
+	checkWebsiteUnique,
+	edit,
+	setEdit,
 	data,
 	setData,
 	handleChange,
@@ -35,8 +39,8 @@ export default function SortableWebsites({
 
 	function handleDragEnd(event) {
 		const { active, over } = event;
-		// console.log({ active, over });
-		if (over && active.id !== over?.id) {
+
+		if (over && active?.id !== over?.id) {
 			setData((websites) => {
 				const oldIndex = websites.findIndex(
 					(website) => website.uuid === active.id
@@ -44,12 +48,11 @@ export default function SortableWebsites({
 				const newIndex = websites.findIndex(
 					(website) => website.uuid === over.id
 				);
-				console.log("oldIndex", oldIndex);
-				console.log("newIndex", newIndex);
+
 				const reorderedWebsites = arrayMove(websites, oldIndex, newIndex);
 				return reorderedWebsites.map((website, index) => ({
 					...website,
-					position: index, // Set new index as the positioning
+					position: index,
 				}));
 			});
 		}
@@ -59,6 +62,34 @@ export default function SortableWebsites({
 		() => data.find((website) => website?.uuid === active),
 		[active, data]
 	);
+
+	function toggleEdit(uuid) {
+		const website = data.find((item) => item?.uuid === uuid);
+
+		const isUnique = checkWebsiteUnique();
+		if (edit.includes(uuid)) {
+			const hasEmptyFields = Object.values(website).some((field) => !field);
+
+			if (hasEmptyFields) {
+				toast.error("שדות לא יכולים להיות רקים");
+				return;
+			}
+
+			if (!isUnique?.isValid) {
+				isUnique?.error.forEach((error, index) =>
+					toast.error(error, { toastId: `error-${index}` })
+				);
+				return;
+			}
+		}
+
+		setEdit((prevEdit) =>
+			prevEdit.includes(uuid)
+				? prevEdit.filter((id) => id !== uuid)
+				: [...prevEdit, uuid]
+		);
+	}
+
 	return (
 		<div
 			className="relative flex flex-col gap-2 outline-none  overflow-y-auto h-[56vh]  screen24:h-[60vh] screen27:h-[56vh]  scrollbar pr-2  "
@@ -77,35 +108,40 @@ export default function SortableWebsites({
 					items={data.map((item) => item?.uuid)}
 					strategy={verticalListSortingStrategy}
 				>
-					{data?.map((website) => (
-						<div
-							key={website?.uuid}
-							dir="rtl"
-							className="flex  items-center gap-6 last:z-10  "
-						>
-							<SortableCard
-								data={website}
-								handleChange={handleChange}
-								isDisabled={isDisabled}
-								display={false}
-							/>
-							<div className="flex flex-col items-center justify-center gap-8">
-								<Delete
-									uuid={website?.uuid}
-									tabIndex={-1}
-									handleDelete={handleDelete}
-									buttonClassName="!p-3 !rounded-full w-fit bg-lightRed "
-									iconClassName="w-6 h-6 text-red settingsMenuNormal:w-8 settingsMenuNormal:h-8"
+					{data?.map((website) => {
+						const editMode = edit?.includes(website?.uuid);
+						return (
+							<div
+								key={website?.uuid}
+								dir="rtl"
+								className="flex  items-center ~gap-2/6 last:z-10  "
+							>
+								<SortableCard
+									data={website}
+									edit={editMode}
+									handleAdd={handleImageAdd}
+									handleDelete={handleImageDelete}
+									handleChange={handleChange}
+									isDisabled={isDisabled}
+									display={false}
 								/>
-								<Edit
-									uuid={website?.uuid}
-									tabIndex={-1}
-									buttonClassName="!p-3 !rounded-full w-fit bg-lightRed "
-									iconClassName="w-6 h-6 text-red settingsMenuNormal:w-8 settingsMenuNormal:h-8"
-								/>
+								<div className="flex flex-col items-center justify-center gap-8">
+									<Delete
+										uuid={website?.uuid}
+										tabIndex={-1}
+										handleDelete={handleDelete}
+										buttonClassName="!p-3 !rounded-full w-fit bg-lightRed "
+									/>
+									<Edit
+										edit={editMode}
+										toggleEdit={toggleEdit}
+										uuid={website?.uuid}
+										tabIndex={-1}
+									/>
+								</div>
 							</div>
-						</div>
-					))}
+						);
+					})}
 				</SortableContext>
 				<DragOverlay
 					modifiers={[restrictToFirstScrollableAncestor]}

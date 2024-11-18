@@ -13,7 +13,7 @@ export default function PopupConent({ data, setData }) {
 		const { name, value } = event.target;
 		setData((prevData) => ({ ...prevData, [name]: value }));
 	}
-	console.log("data", data);
+
 	function handleDelete() {
 		setData((prevData) => ({
 			...prevData,
@@ -26,7 +26,7 @@ export default function PopupConent({ data, setData }) {
 	}
 	function handleAdd(event) {
 		const file = event.target.files[0];
-		console.log(file);
+
 		const allowedTypes = ["image/jpeg", "image/png", "image/jpg"];
 		if (file && !allowedTypes.includes(file.type)) {
 			toast.error("התמונה חייבת להיות מסוג: jpeg, png, jpg.");
