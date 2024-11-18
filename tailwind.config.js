@@ -34,6 +34,8 @@ module.exports = {
 				lightGray: "#787878",
 				red: "#DE1E1E",
 				lightRed: "#FFF0F0",
+				green: "#18BA33",
+				lightGreen: "#18BA331A",
 			},
 			fontSize: {
 				sm: "1.125rem", // 18px
