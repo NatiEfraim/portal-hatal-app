@@ -64,11 +64,13 @@ export default function SortableWebsites({
 	);
 
 	function toggleEdit(uuid) {
-		const website = data.find((item) => item?.uuid === uuid);
-
+		const website = data?.find((item) => item?.uuid === uuid);
+		console.log("website", website);
 		const isUnique = checkWebsiteUnique();
-		if (edit.includes(uuid)) {
-			const hasEmptyFields = Object.values(website).some((field) => !field);
+		if (edit?.includes(uuid)) {
+			const hasEmptyFields = Object.entries(website).some(
+				([key, value]) => key !== "position" && !value
+			);
 
 			if (hasEmptyFields) {
 				toast.error("שדות לא יכולים להיות רקים", { toastId: "hasEmptyFields" });

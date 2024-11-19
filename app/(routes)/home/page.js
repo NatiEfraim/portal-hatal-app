@@ -16,6 +16,7 @@ export default function HomePage() {
 	const [rahtal, setRahtal] = useState({});
 	const [admins, setAdmins] = useState([]);
 	const [websites, setWebsites] = useState([]);
+	console.log("websites", websites);
 
 	useEffect(() => {
 		const fetchData = async () => {
@@ -43,6 +44,7 @@ export default function HomePage() {
 			const response = await axios.get("/rahtal");
 			setRahtal(response?.data?.data ?? {});
 		} catch (error) {
+			console.log("error", error);
 			toast.error(error?.response?.data?.message ?? DEFAULT_ERROR_MESSAGE);
 		}
 	}
@@ -57,8 +59,9 @@ export default function HomePage() {
 			const response = await axios.post(`/rahtal/${uuid}`, formData);
 			await getRahtal();
 
-			toast.success(error?.response?.data?.message ?? DEFAULT_ERROR_MESSAGE);
+			toast.success(response?.data?.message ?? DEFAULT_ERROR_MESSAGE);
 		} catch (error) {
+			console.log("error", error);
 			toast.error(error?.response?.data?.message ?? DEFAULT_ERROR_MESSAGE);
 		} finally {
 			setLoading(false);
