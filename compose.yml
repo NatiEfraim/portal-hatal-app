@@ -1,0 +1,11 @@
+services:
+  portal:
+    container_name: portal
+    restart: unless-stopped
+    image: portal
+    build:
+      context: .
+      dockerfile: dockerfile_balmas
+    ports:
+      - "3000:3000"
+      - "8080:8080"
