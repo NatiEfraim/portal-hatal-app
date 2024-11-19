@@ -71,7 +71,7 @@ export default function SortableWebsites({
 			const hasEmptyFields = Object.values(website).some((field) => !field);
 
 			if (hasEmptyFields) {
-				toast.error("שדות לא יכולים להיות רקים");
+				toast.error("שדות לא יכולים להיות רקים", { toastId: "hasEmptyFields" });
 				return;
 			}
 

@@ -33,6 +33,7 @@ export default function Websites({ websites, closePopup, updateData }) {
 			closePopup();
 		} else {
 			setData(websites);
+			setEdit([]);
 		}
 	}
 	function handleChange(event, uuid) {

@@ -139,16 +139,15 @@ export default function HomePage() {
 					toastId: "UpdatedWebsites",
 				});
 			}
-			if (editedFormData instanceof FormData) {
-				const editRes = await axios.post("/websites/update", editedFormData);
-				toast.success(editRes?.data?.message || DEFAULT_ERROR_MESSAGE, {
-					toastId: "UpdatedWebsites",
-				});
-			}
-
 			if (addedFormData instanceof FormData) {
 				const addRes = await axios.post("/websites", addedFormData);
 				toast.success(addRes?.data?.message || DEFAULT_ERROR_MESSAGE, {
+					toastId: "UpdatedWebsites",
+				});
+			}
+			if (editedFormData instanceof FormData) {
+				const editRes = await axios.post("/websites/update", editedFormData);
+				toast.success(editRes?.data?.message || DEFAULT_ERROR_MESSAGE, {
 					toastId: "UpdatedWebsites",
 				});
 			}
