@@ -19,13 +19,20 @@ export default function Websites({ websites, closePopup, updateData }) {
 	const hasChanges = JSON.stringify(data) !== JSON.stringify(websites);
 
 	const normalizedQuery = query.replace(/\s+/g, " ").trim().toLowerCase();
-	const filteredData = normalizedQuery.trim()
-		? data.filter(
+	const preprocessedData = data.map((website) => ({
+		...website,
+		normalizedName: website.name?.replace(/\s+/g, " ").trim().toLowerCase(),
+		normalizedDescription: website.description
+			?.replace(/\s+/g, " ")
+			.trim()
+			.toLowerCase(),
+	}));
+
+	const filteredData = normalizedQuery
+		? preprocessedData.filter(
 				(website) =>
-					website.name?.toLowerCase().includes(normalizedQuery.toLowerCase()) ||
-					website.description
-						?.toLowerCase()
-						.includes(normalizedQuery.toLowerCase())
+					website.normalizedName.includes(normalizedQuery) ||
+					website.normalizedDescription.includes(normalizedQuery)
 		  )
 		: data;
 	function secondaryAction() {
@@ -188,7 +195,7 @@ export default function Websites({ websites, closePopup, updateData }) {
 					</div>
 					<div className="relative ">
 						<SortableWebsites
-							isDisabled={query}
+							isDisabled={query.trim()}
 							checkWebsiteUnique={checkWebsiteUnique}
 							edit={edit}
 							setEdit={setEdit}
