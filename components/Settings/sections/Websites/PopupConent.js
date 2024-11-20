@@ -17,7 +17,7 @@ export default function PopupConent({ data, setData }) {
 	function handleDelete() {
 		setData((prevData) => ({
 			...prevData,
-			image: null,
+			image: "",
 		}));
 
 		if (fileInputRef.current) {

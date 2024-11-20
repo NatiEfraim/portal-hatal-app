@@ -68,7 +68,7 @@ export default function Websites({ websites, closePopup, updateData }) {
 	function handleImageDelete(uuid) {
 		setData((prevData) =>
 			prevData.map((website) =>
-				website.uuid === uuid ? { ...website, image: null } : website
+				website.uuid === uuid ? { ...website, image: "" } : website
 			)
 		);
 	}

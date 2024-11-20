@@ -13,7 +13,7 @@ export const initialWebsiteData = {
 	name: "",
 	description: "",
 	link: "",
-	image: null,
+	image: "",
 };
 
 export async function getADFSUser(personalNumber) {
