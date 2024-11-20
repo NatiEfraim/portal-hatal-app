@@ -102,7 +102,7 @@ export default function General({ rahtal, updateData, closePopup }) {
 							height={350}
 							draggable={false}
 							src={data?.image || ""}
-							fallBack={"/assets/images/placeholders/general-placeholder.png"}
+							fallBack={"/assets/images/placeholders/general-placeholder.svg"}
 							className="w-[350px] h-[350px] !shrink-0 rounded-lg  "
 						/>
 					</div>

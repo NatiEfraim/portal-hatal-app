@@ -70,7 +70,7 @@ export default function Hero({
 						height={477}
 						draggable={false}
 						src={rahtal?.image || ""}
-						fallBack={"/assets/images/placeholders/hero-placeholder.png"}
+						fallBack={"/assets/images/placeholders/hero-placeholder.svg"}
 						className="hero__image-clamp  shrink-0 shadow-hero rounded-lg "
 					/>
 

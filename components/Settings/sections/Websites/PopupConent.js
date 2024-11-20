@@ -45,7 +45,7 @@ export default function PopupConent({ data, setData }) {
 					draggable={false}
 					src={data?.image || ""}
 					fallBack={
-						"/assets/images/placeholders/websites-placeholder-settings.png"
+						"/assets/images/placeholders/websites-placeholder-settings.svg"
 					}
 					className="w-[200px] h-[160px] !shrink-0 rounded-lg  "
 				/>

@@ -48,7 +48,7 @@ export default function SortableCard({
 						draggable={false}
 						src={data?.image || ""}
 						fallBack={
-							"/assets/images/placeholders/websites-placeholder-settings.png"
+							"/assets/images/placeholders/websites-placeholder-settings.svg"
 						}
 						className="w-[200px] h-[160px] !shrink-0 "
 					/>
