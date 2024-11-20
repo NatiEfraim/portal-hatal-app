@@ -4,7 +4,8 @@ const nextConfig = {
 		remotePatterns: [
 			{
 				protocol: "http",
-				hostname: "host.docker.internal",
+				hostname: "localhost",
+				// hostname: "host.docker.internal",
 				port: "8000",
 				pathname: "/storage/images/**",
 			},

@@ -1,7 +1,8 @@
 # Use a specific version of the Node.js image based on Alpine Linux
 FROM node:21.5-alpine
 
-ENV NEXT_PUBLIC_API_URL=http://host.docker.internal:8000/api
+ENV NEXT_PUBLIC_API_URL=http://localhost:8000/api
+# ENV NEXT_PUBLIC_API_URL=http://host.docker.internal:8000/api
 
 
 # Set the working directory inside the container
