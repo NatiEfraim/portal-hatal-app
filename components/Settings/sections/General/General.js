@@ -57,7 +57,7 @@ export default function General({ rahtal, updateData, closePopup }) {
 	function handleDelete() {
 		setData((prevData) => ({
 			...prevData,
-			image: "",
+			image: null,
 		}));
 		if (fileInputRef.current) {
 			fileInputRef.current.value = "";
