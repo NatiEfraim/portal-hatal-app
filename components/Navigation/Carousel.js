@@ -23,7 +23,6 @@ export default function Carousel({ websites }) {
 	const [query, setQuery] = useState("");
 
 	const swiperRef = useRef(null);
-	const initialSlideIndex = Math.floor(websites.length / 2);
 
 	useEffect(() => {
 		if (!query) return;
@@ -85,7 +84,6 @@ export default function Carousel({ websites }) {
 					spaceBetween={84}
 					speed={300}
 					keyboard
-					initialSlide={initialSlideIndex}
 					navigation={{
 						nextEl: ".swiper-button-next",
 						prevEl: ".swiper-button-prev",

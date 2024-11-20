@@ -18,7 +18,6 @@ export default function Websites({ websites, closePopup, updateData }) {
 	const [edit, setEdit] = useState([]);
 	const hasChanges = JSON.stringify(data) !== JSON.stringify(websites);
 
-	// TODO: confirm if search should be normalized OR saving and editing.
 	const normalizedQuery = query.replace(/\s+/g, " ").trim().toLowerCase();
 	const preprocessedData = data.map((website) => ({
 		...website,
