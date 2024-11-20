@@ -2,7 +2,7 @@ import Button from "@components/ui/Button";
 import Item from "@components/Settings/sections/Admins/Item";
 import Search from "@components/ui/Search";
 import { UserPlus } from "lucide-react";
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import SettingsActions from "@components/ui/SettingsActions";
 import Popup from "@components/ui/Popup";
 import PopupConent from "./PopupConent";
@@ -48,9 +48,13 @@ export default function Admins({ admins, closePopup, user, updateData }) {
 			setData(admins);
 		}
 	}
-	function checkPersonalNumberExists(personalNumber) {
-		return data.some((admin) => admin?.personal_number === personalNumber);
-	}
+	// memozied this function since its passed as a prop to the popup which caused infinite rerenders
+	const checkPersonalNumberExists = useCallback(
+		(personalNumber) => {
+			return data.some((admin) => admin?.personal_number === personalNumber);
+		},
+		[data]
+	);
 	const closeAddPopup = () => setPopup(false);
 	const openAddPopup = () => setPopup(true);
 

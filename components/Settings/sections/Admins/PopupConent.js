@@ -11,7 +11,7 @@ export default function PopupConent({ data, setData, checkAlreadyExists }) {
 	useEffect(() => {
 		if (debounchedPersonalNumber.length >= 7) {
 			const alreadyExists = checkAlreadyExists(debounchedPersonalNumber);
-
+			console.log("ran");
 			if (alreadyExists) {
 				toast.error("המשתמש הינו מנהל מערכת");
 				return;
@@ -25,8 +25,7 @@ export default function PopupConent({ data, setData, checkAlreadyExists }) {
 		} else {
 			setData(initialADFSUserData);
 		}
-		// Only keeping debounchedPersonalNumber as dependency to avoid infinite re-rendering.
-	}, [debounchedPersonalNumber]);
+	}, [debounchedPersonalNumber, setData, checkAlreadyExists]);
 	function handleChange(e) {
 		const { value } = e.target;
 		const maxLength = value.startsWith("9") ? 8 : 7;
