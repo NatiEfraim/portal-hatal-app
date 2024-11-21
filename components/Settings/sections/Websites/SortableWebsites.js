@@ -66,7 +66,6 @@ export default function SortableWebsites({
 
 	function toggleEdit(uuid) {
 		const website = data?.find((item) => item?.uuid === uuid);
-		console.log("website", website);
 		const isUnique = checkWebsiteUnique();
 		if (edit?.includes(uuid)) {
 			const hasEmptyFields = Object.entries(website).some(

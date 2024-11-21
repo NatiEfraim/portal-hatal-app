@@ -11,7 +11,6 @@ export default function PopupConent({ data, setData, checkAlreadyExists }) {
 	useEffect(() => {
 		if (debounchedPersonalNumber.length >= 7) {
 			const alreadyExists = checkAlreadyExists(debounchedPersonalNumber);
-			console.log("ran");
 			if (alreadyExists) {
 				toast.error("המשתמש הינו מנהל מערכת");
 				return;
