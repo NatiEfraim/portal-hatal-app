@@ -18,21 +18,18 @@ export default function Websites({ websites, closePopup, updateData }) {
 	const [edit, setEdit] = useState([]);
 	const hasChanges = JSON.stringify(data) !== JSON.stringify(websites);
 
-	const normalizedQuery = query.replace(/\s+/g, " ").trim().toLowerCase();
+	const normalizedQuery = query.trim().toLowerCase();
 	const preprocessedData = data.map((website) => ({
 		...website,
-		normalizedName: website.name?.replace(/\s+/g, " ").trim().toLowerCase(),
-		normalizedDescription: website.description
-			?.replace(/\s+/g, " ")
-			.trim()
-			.toLowerCase(),
+		normalizedName: website.name.trim().toLowerCase(),
+		normalizedDescription: website.description.trim()?.toLowerCase(),
 	}));
 
 	const filteredData = normalizedQuery
 		? preprocessedData.filter(
 				(website) =>
-					website.normalizedName.includes(normalizedQuery) ||
-					website.normalizedDescription.includes(normalizedQuery)
+					website.normalizedName.startsWith(normalizedQuery) ||
+					website.normalizedDescription.startsWith(normalizedQuery)
 		  )
 		: data;
 	function secondaryAction() {

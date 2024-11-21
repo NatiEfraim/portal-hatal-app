@@ -29,7 +29,7 @@ export default function Slide({
 						draggable={false}
 						src={image || ""}
 						fallBack={"/assets/images/placeholders/websites-placeholder.svg"}
-						className="min-w-[320px] max-w-[320px] w-auto h-auto max-h-[146px]"
+						className="w-[320px]  h-[146px]"
 					/>
 				</div>
 				<hr className="text-[#EBEBEB] border-[#EBEBEB]" />

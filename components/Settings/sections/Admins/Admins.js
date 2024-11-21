@@ -15,12 +15,15 @@ export default function Admins({ admins, closePopup, user, updateData }) {
 	const [popup, setPopup] = useState(false);
 	const hasChanges = JSON.stringify(data) !== JSON.stringify(admins);
 
-	const normalizedQuery = query.replace(/\s+/g, " ").trim().toLowerCase();
+	const normalizedQuery = query.trim().toLowerCase();
 	const filteredData = normalizedQuery
 		? data.filter(
 				(admin) =>
-					admin.full_name?.toLowerCase().includes(normalizedQuery) ||
-					admin.personal_number?.toLowerCase().includes(normalizedQuery)
+					admin.full_name?.trim()?.toLowerCase().startsWith(normalizedQuery) ||
+					admin.personal_number
+						?.trim()
+						?.toLowerCase()
+						.startsWith(normalizedQuery)
 		  )
 		: data;
 
