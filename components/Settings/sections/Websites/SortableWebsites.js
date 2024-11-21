@@ -22,6 +22,7 @@ import Delete from "@components/ui/Delete";
 import SortableCard from "./SortableCard";
 import Edit from "@components/ui/Edit";
 import { toast } from "react-toastify";
+import WebsitesNotFound from "@components/ui/WebsitesNotFound";
 
 export default function SortableWebsites({
 	isDisabled,
@@ -110,40 +111,44 @@ export default function SortableWebsites({
 					items={data.map((item) => item?.uuid)}
 					strategy={verticalListSortingStrategy}
 				>
-					{data?.map((website) => {
-						const editMode = edit?.includes(website?.uuid);
-						return (
-							<div
-								key={website?.uuid}
-								dir="rtl"
-								className="flex  items-center ~gap-2/6 last:z-10  "
-							>
-								<SortableCard
-									data={website}
-									edit={editMode}
-									handleAdd={handleImageAdd}
-									handleDelete={handleImageDelete}
-									handleChange={handleChange}
-									isDisabled={isDisabled}
-									display={false}
-								/>
-								<div className="flex flex-col items-center justify-center gap-8">
-									<Delete
-										uuid={website?.uuid}
-										tabIndex={-1}
-										handleDelete={handleDelete}
-										buttonClassName="!p-3 !rounded-full w-fit bg-lightRed "
-									/>
-									<Edit
+					{data?.length ? (
+						data?.map((website) => {
+							const editMode = edit?.includes(website?.uuid);
+							return (
+								<div
+									key={website?.uuid}
+									dir="rtl"
+									className="flex  items-center ~gap-2/6 last:z-10  "
+								>
+									<SortableCard
+										data={website}
 										edit={editMode}
-										toggleEdit={toggleEdit}
-										uuid={website?.uuid}
-										tabIndex={-1}
+										handleAdd={handleImageAdd}
+										handleDelete={handleImageDelete}
+										handleChange={handleChange}
+										isDisabled={isDisabled}
+										display={false}
 									/>
+									<div className="flex flex-col items-center justify-center gap-8">
+										<Delete
+											uuid={website?.uuid}
+											tabIndex={-1}
+											handleDelete={handleDelete}
+											buttonClassName="!p-3 !rounded-full w-fit bg-lightRed "
+										/>
+										<Edit
+											edit={editMode}
+											toggleEdit={toggleEdit}
+											uuid={website?.uuid}
+											tabIndex={-1}
+										/>
+									</div>
 								</div>
-							</div>
-						);
-					})}
+							);
+						})
+					) : (
+						<WebsitesNotFound />
+					)}
 				</SortableContext>
 				<DragOverlay
 					modifiers={[restrictToFirstScrollableAncestor]}
