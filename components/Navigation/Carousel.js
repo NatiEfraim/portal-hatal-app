@@ -23,21 +23,27 @@ export default function Carousel({ websites }) {
 	const [query, setQuery] = useState("");
 
 	const swiperRef = useRef(null);
-
+	const isDynamic = websites?.length > 10 ? true : false;
+	const isLooping = websites?.length >= 7 ? true : false;
 	useEffect(() => {
 		if (!query) return;
 		function searchWebsite(query) {
-			const matchingSlide = websites.findIndex(
+			const normalizedQuery = query?.trim()?.toLowerCase();
+			const matchingSlide = websites?.findIndex(
 				(website) =>
-					website?.name?.toLowerCase()?.includes(query?.toLowerCase()) ||
-					website?.description?.toLowerCase()?.includes(query?.toLowerCase())
+					website?.name?.trim()?.toLowerCase()?.startsWith(normalizedQuery) ||
+					website?.description
+						?.trim()
+						?.toLowerCase()
+						?.startsWith(normalizedQuery)
 			);
 
 			if (matchingSlide !== -1) {
-				swiperRef.current.slideToLoop(matchingSlide, 1000, true);
+				websites?.length >= 7
+					? swiperRef.current.slideToLoop(matchingSlide, 300, true)
+					: swiperRef.current.slideTo(matchingSlide, 300, true);
 				return;
-			}
-			if (!toast.isActive("searchNotFound")) {
+			} else {
 				toast.error("לא נמצא אתר", {
 					toastId: "searchNotFound",
 				});
@@ -60,7 +66,7 @@ export default function Carousel({ websites }) {
 			)}
 		</SwiperSlide>
 	));
-	const isDynamic = websites?.length > 10 ? true : false;
+
 	return (
 		<div className="relative w-full h-full flex flex-col gap-14">
 			<div className="w-full screenFold:w-1/2 nav__sides-clamp">
@@ -76,7 +82,7 @@ export default function Carousel({ websites }) {
 					modules={[Navigation, Pagination, EffectCoverflow, Keyboard]}
 					grabCursor
 					centeredSlides
-					loop={true}
+					loop={isLooping}
 					onInit={(swiper) => {
 						swiperRef.current = swiper;
 					}}
