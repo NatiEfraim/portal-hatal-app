@@ -1,8 +1,9 @@
+Dockerfile
+.dockerignore
 node_modules
 npm-debug.log
-.env
-*.md
-*.log
-/tests
-/.git
-.dockerignore
+README.md
+.next
+!.next/static
+!.next/standalone
+.git

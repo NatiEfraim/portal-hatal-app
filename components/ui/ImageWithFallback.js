@@ -21,6 +21,7 @@ export default function ImageWithFallback({ src, alt, fallBack, ...props }) {
 	return (
 		<Image
 			// loader={customLoader}
+			// unoptimized
 			alt={alt}
 			onError={() => {
 				setImage(fallBack);
