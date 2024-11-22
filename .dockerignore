@@ -1,2 +1,8 @@
-.next
 node_modules
+npm-debug.log
+.env
+*.md
+*.log
+/tests
+/.git
+.dockerignore
