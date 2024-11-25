@@ -1,6 +1,9 @@
 import React, { useState, useEffect } from "react";
 import AdminButtons from "./AdminButtons";
 import Settings from "@components/Settings/Settings";
+import { DEFAULT_ERROR_MESSAGE } from "@utils/data";
+import { toast } from "react-toastify";
+import axios from "@app/lib/axios";
 
 export default function Admin({
 	user,
@@ -22,7 +25,7 @@ export default function Admin({
 		}
 	}
 
-	async function updateAdmins(deletedAdmins, addedAdmins, setLoading) {
+	async function updateAdmins(deletedAdmins, addedAdmins) {
 		setLoading(true);
 		try {
 			if (deletedAdmins?.length) {
@@ -63,7 +66,7 @@ export default function Admin({
 		setAdminMenu(true);
 	};
 
-	const isAdmin = user?.role?.name === "admin";
+	const isAdmin = user;
 
 	return (
 		<>

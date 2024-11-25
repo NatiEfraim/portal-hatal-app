@@ -7,7 +7,7 @@ import SettingsActions from "@components/ui/SettingsActions";
 import Popup from "@components/ui/Popup";
 import PopupConent from "./PopupConent";
 import { initialADFSUserData } from "@utils/data";
-
+import "@styles/loader.css";
 export default function Admins({ admins, closePopup, user, updateData }) {
 	const [data, setData] = useState(admins);
 	const [query, setQuery] = useState("");
@@ -77,12 +77,11 @@ export default function Admins({ admins, closePopup, user, updateData }) {
 					isDisabled={!userData?.full_name}
 					content={(props) => <PopupConent {...props} />}
 					closePopup={closeAddPopup}
-					// secondaryAction={}
 					title="הוספת מנהל מערכת"
 				/>
 			)}
 			<div className="flex-1 flex flex-col justify-between gap-5  last:pb-3">
-				<div className="flex flex-col gap-10">
+				<div className="h-full flex flex-col gap-10">
 					<div className="flex gap-2">
 						<Search
 							id={"admins-search"}
@@ -99,9 +98,10 @@ export default function Admins({ admins, closePopup, user, updateData }) {
 							</span>
 						</Button>
 					</div>
-					<div className="relative">
+
+					{filteredData.length ? (
 						<div
-							className="flex flex-col gap-2 outline-none  overflow-y-auto h-[56vh] screen24:gap-3  screen24:h-[59vh]  screen27:h-[54vh]   scrollbar pr-2"
+							className="flex flex-col gap-2 outline-none overflow-y-auto h-[56vh] screen24:gap-3 screen24:h-[59vh] screen27:h-[54vh] scrollbar pr-2"
 							dir="ltr"
 						>
 							{filteredData?.map((admin) => (
@@ -118,8 +118,11 @@ export default function Admins({ admins, closePopup, user, updateData }) {
 								</div>
 							))}
 						</div>
-						<div className="absolute   h-10 bottom-0  w-full pointer-events-none bg-gradient-to-t from-white to-transparent" />
-					</div>
+					) : (
+						<div className="h-full flex items-center justify-center">
+							<div className="loader " />
+						</div>
+					)}
 				</div>
 				<SettingsActions
 					isDisabled={!hasChanges}
