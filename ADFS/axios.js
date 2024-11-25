@@ -1,6 +1,7 @@
 import Axios from "axios";
+const baseURL = process.env.NEXT_PUBLIC_API_URL;
 const axios = Axios.create({
-	baseURL: "http://localhost:8000/api",
+	baseURL,
 	headers: {
 		"X-Requested-With": "XMLHttpRequest",
 		credentials: true,
@@ -17,10 +18,9 @@ axios.interceptors.response.use(
 		if (error?.code === "ERR_NETWORK" && window.location.pathname !== "/") {
 			window.location.replace("/");
 		}
-		if (error?.response?.status === 401 && window.location.pathname !== "/") {
+		if (error.response.status == 401 && window.location.pathname !== "/") {
 			window.location.replace("/");
 		}
-
 		return Promise.reject(error);
 	}
 );

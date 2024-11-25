@@ -5,15 +5,49 @@ import Settings from "@components/Settings/Settings";
 export default function Admin({
 	user,
 	rahtal,
-	admins,
 	websites,
 	updateRahtal,
-	updateAdmins,
 	updateWebsites,
+	setLoading,
 }) {
+	const [admins, setAdmins] = useState([]);
 	const [adminMenu, setAdminMenu] = useState(false);
 	const [pageElement, setPageElement] = useState(null);
+	async function getAdmins() {
+		try {
+			const response = await axios.get("/users/admins");
+			setAdmins(response?.data?.data ?? []);
+		} catch (error) {
+			toast.error(error?.response?.data?.message ?? DEFAULT_ERROR_MESSAGE);
+		}
+	}
 
+	async function updateAdmins(deletedAdmins, addedAdmins, setLoading) {
+		setLoading(true);
+		try {
+			if (deletedAdmins?.length) {
+				const deleteRes = await axios.delete("/users/admins", {
+					data: deletedAdmins,
+				});
+				toast.success(deleteRes?.data?.message || DEFAULT_ERROR_MESSAGE, {
+					toastId: "UpdatedAdmins",
+				});
+			}
+
+			if (addedAdmins?.length) {
+				const addRes = await axios.post("/users/admins", addedAdmins);
+				toast.success(addRes?.data?.message || DEFAULT_ERROR_MESSAGE, {
+					toastId: "UpdatedAdmins",
+				});
+			}
+
+			await getAdmins();
+		} catch (error) {
+			toast.error(error?.response?.data?.message ?? DEFAULT_ERROR_MESSAGE);
+		} finally {
+			setLoading(false);
+		}
+	}
 	useEffect(() => {
 		setPageElement(document.getElementById("page"));
 	}, []);
@@ -25,6 +59,7 @@ export default function Admin({
 
 	const openPopup = () => {
 		pageElement?.classList?.add("!overflow-hidden");
+		getAdmins();
 		setAdminMenu(true);
 	};
 

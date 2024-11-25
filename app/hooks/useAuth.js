@@ -1,13 +1,10 @@
 "use client";
 import useSWR from "swr";
-
 import { useEffect, useState } from "react";
-import { useRouter } from "next/navigation";
 import axios from "../lib/axios";
 
 export default function useAuth({ middleware } = {}) {
 	const [isLoading, setIsLoading] = useState(true);
-	const router = useRouter();
 
 	const {
 		data: user,
@@ -16,13 +13,14 @@ export default function useAuth({ middleware } = {}) {
 	} = useSWR("/user", () => axios.get("/user").then((res) => res.data));
 
 	useEffect(() => {
+		console.log("user", user);
 		if (user || error) {
 			setIsLoading(false);
 		}
-		if (middleware === "auth" && !user && error) {
+		if (middleware === "guest" && !user && !error) {
 			return;
 		}
-	}, [user, error, middleware, router]);
+	}, [user, error, middleware]);
 
 	const login = async (setErrors, credentials) => {
 		try {

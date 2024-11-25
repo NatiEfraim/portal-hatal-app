@@ -9,25 +9,29 @@ import Loader from "@components/ui/Loader";
 import { useEffect, useState } from "react";
 import { toast } from "react-toastify";
 const DEFAULT_ERROR_MESSAGE = "אירעה שגיאה. פנה למנהל המערכת";
-export default function HomePage() {
-	const { user } = useAuth({ middleware: "auth" });
+export default function Home() {
+	const { user, login } = useAuth({ middleware: "guest" });
+	const [errors, setErrors] = useState(null);
+	useEffect(() => {
+		if (user) {
+			return;
+		} else {
+			login(setErrors, { personal_number: "1234567" });
+		}
+	}, [user, login]);
 
 	const [loading, setLoading] = useState(true);
 	const [rahtal, setRahtal] = useState({});
-	const [admins, setAdmins] = useState([]);
 	const [websites, setWebsites] = useState([]);
 
 	useEffect(() => {
 		const fetchData = async () => {
 			try {
-				const [rahtalRes, adminsRes, websitesRes] = await Promise.all([
+				const [rahtalRes, websitesRes] = await Promise.all([
 					axios.get("/rahtal"),
-					axios.get("/users/admins"),
 					axios.get("/websites"),
 				]);
-
 				setRahtal(rahtalRes?.data?.data ?? {});
-				setAdmins(adminsRes?.data?.data ?? []);
 				setWebsites(websitesRes?.data?.data ?? []);
 			} catch (error) {
 				toast.error(error?.response?.data?.message ?? DEFAULT_ERROR_MESSAGE);
@@ -58,43 +62,6 @@ export default function HomePage() {
 			await getRahtal();
 
 			toast.success(response?.data?.message ?? DEFAULT_ERROR_MESSAGE);
-		} catch (error) {
-			toast.error(error?.response?.data?.message ?? DEFAULT_ERROR_MESSAGE);
-		} finally {
-			setLoading(false);
-		}
-	}
-
-	// ADMINS
-	async function getAdmins() {
-		try {
-			const response = await axios.get("/users/admins");
-			setAdmins(response?.data?.data ?? []);
-		} catch (error) {
-			toast.error(error?.response?.data?.message ?? DEFAULT_ERROR_MESSAGE);
-		}
-	}
-
-	async function updateAdmins(deletedAdmins, addedAdmins) {
-		setLoading(true);
-		try {
-			if (deletedAdmins?.length) {
-				const deleteRes = await axios.delete("/users/admins", {
-					data: deletedAdmins,
-				});
-				toast.success(deleteRes?.data?.message || DEFAULT_ERROR_MESSAGE, {
-					toastId: "UpdatedAdmins",
-				});
-			}
-
-			if (addedAdmins?.length) {
-				const addRes = await axios.post("/users/admins", addedAdmins);
-				toast.success(addRes?.data?.message || DEFAULT_ERROR_MESSAGE, {
-					toastId: "UpdatedAdmins",
-				});
-			}
-
-			await getAdmins();
 		} catch (error) {
 			toast.error(error?.response?.data?.message ?? DEFAULT_ERROR_MESSAGE);
 		} finally {
@@ -162,7 +129,7 @@ export default function HomePage() {
 
 	return (
 		<>
-			{loading && <Loader />}
+			{loading && <Loader errors={errors} />}
 			<div
 				id="page"
 				className="w-full h-full  flex flex-col justify-between overflow-y-auto"
@@ -181,11 +148,10 @@ export default function HomePage() {
 							<Hero
 								user={user?.data}
 								rahtal={rahtal}
-								admins={admins}
 								websites={websites}
 								updateRahtal={updateRahtal}
-								updateAdmins={updateAdmins}
 								updateWebsites={updateWebsites}
+								setLoading={setLoading}
 							/>
 						</section>
 					</div>
