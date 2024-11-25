@@ -42,7 +42,7 @@ export default function Input({
 			}}
 			tabIndex={tabIndex}
 			dir={dir}
-			value={value}
+			value={value ?? ""}
 			placeholder={placeholder}
 			required={required}
 			readOnly={readOnly}

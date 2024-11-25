@@ -1,6 +1,6 @@
 import axios from "@app/lib/axios";
 import { toast } from "react-toastify";
-
+export const DEFAULT_ERROR_MESSAGE = "אירעה שגיאה. פנה למנהל המערכת";
 export const initialADFSUserData = {
 	uuid: "",
 	full_name: "",
