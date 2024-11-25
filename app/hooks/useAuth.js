@@ -1,30 +1,25 @@
 "use client";
 import useSWR from "swr";
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import axios from "../lib/axios";
 
-export default function useAuth({ middleware } = {}) {
-	const [isLoading, setIsLoading] = useState(true);
+export default function useAuth() {
+	const [isAuthenticated, setIsAuthenticated] = useState(false);
 
 	const {
 		data: user,
 		error,
 		mutate,
-	} = useSWR("/user", () => axios.get("/user").then((res) => res.data));
-
-	useEffect(() => {
-		console.log("user", user);
-		if (user || error) {
-			setIsLoading(false);
-		}
-		if (middleware === "guest" && !user && !error) {
-			return;
-		}
-	}, [user, error, middleware]);
+	} = useSWR(isAuthenticated ? "/user" : null, () =>
+		axios.get("/user").then((res) => res.data.data)
+	);
+	const isLoading = isAuthenticated && !user && !error;
 
 	const login = async (setErrors, credentials) => {
 		try {
-			await axios.post("/login", credentials);
+			const loginResponse = await axios.post("/login", credentials);
+			const isAuthenticated = loginResponse?.data?.user ? true : false;
+			setIsAuthenticated(isAuthenticated);
 			mutate();
 		} catch (error) {
 			if (error?.code === "ERR_NETWORK") {
@@ -34,6 +29,7 @@ export default function useAuth({ middleware } = {}) {
 			}
 		}
 	};
+
 	return {
 		user,
 		login,
