@@ -11,7 +11,7 @@ import { toast } from "react-toastify";
 import { DEFAULT_ERROR_MESSAGE } from "@utils/data";
 
 export default function Home() {
-	const { user, login, isLoading } = useAuth();
+	const { user, login, isLoading, isAuthenticated } = useAuth();
 	const [token, setToken] = useState("");
 	const [errors, setErrors] = useState(null);
 	useEffect(() => {
@@ -44,8 +44,8 @@ export default function Home() {
 				setLoading(false);
 			}
 		};
-		if (!isLoading) fetchData();
-	}, [isLoading]);
+		if (!isLoading && isAuthenticated) fetchData();
+	}, [isLoading, isAuthenticated]);
 	// RAHTAL
 	async function getRahtal() {
 		try {

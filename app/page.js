@@ -10,7 +10,7 @@ import { useEffect, useState } from "react";
 import { toast } from "react-toastify";
 const DEFAULT_ERROR_MESSAGE = "אירעה שגיאה. פנה למנהל המערכת";
 export default function Home() {
-	const { user, login, isLoading } = useAuth();
+	const { user, login, isLoading, isAuthenticated } = useAuth();
 	const [errors, setErrors] = useState(null);
 	useEffect(() => {
 		if (!user) {
@@ -37,8 +37,8 @@ export default function Home() {
 				setLoading(false);
 			}
 		};
-		if (!isLoading) fetchData();
-	}, [isLoading]);
+		if (!isLoading && isAuthenticated) fetchData();
+	}, [isLoading, isAuthenticated]);
 	// RAHTAL
 	async function getRahtal() {
 		try {

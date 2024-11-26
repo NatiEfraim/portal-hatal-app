@@ -34,5 +34,6 @@ export default function useAuth() {
 		user,
 		login,
 		isLoading,
+		isAuthenticated,
 	};
 }
