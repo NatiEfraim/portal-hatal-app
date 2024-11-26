@@ -17,7 +17,7 @@ export default function useAuth() {
 
 	const login = async (setErrors, credentials) => {
 		try {
-			const loginResponse = await axios.post("/login", credentials);
+			const loginResponse = await axios.post("/login", { token: credentials });
 			const isAuthenticated = loginResponse?.data?.user ? true : false;
 			setIsAuthenticated(isAuthenticated);
 			mutate();
