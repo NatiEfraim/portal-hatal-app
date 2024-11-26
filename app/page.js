@@ -11,11 +11,10 @@ import { toast } from "react-toastify";
 const DEFAULT_ERROR_MESSAGE = "אירעה שגיאה. פנה למנהל המערכת";
 export default function Home() {
 	const { user, login, isLoading } = useAuth();
-	console.log("user", user);
 
 	const [errors, setErrors] = useState(null);
 	useEffect(() => {
-		login(setErrors, { personal_number: "1234567" });
+		login(setErrors, { personal_number: "9165828" });
 	}, []);
 
 	const [loading, setLoading] = useState(true);

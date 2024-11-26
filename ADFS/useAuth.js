@@ -1,6 +1,6 @@
 "use client";
 import useSWR from "swr";
-import { useState } from "react";
+import { useCallback, useState } from "react";
 import axios from "../lib/axios";
 
 export default function useAuth() {
@@ -14,22 +14,27 @@ export default function useAuth() {
 		axios.get("/user").then((res) => res.data.data)
 	);
 
-	const login = async (setErrors, credentials) => {
-		try {
-			const loginResponse = await axios.post("/login", { token: credentials });
-			const authenticated = loginResponse?.personal_number ? true : false;
-			setIsAuthenticated(authenticated);
-			mutate();
-		} catch (error) {
-			if (error?.code === "ERR_NETWORK") {
-				setErrors("שגיאת רשת: לא ניתן להתחבר לשרת.");
-			} else {
-				setErrors(error.response.data);
+	const login = useCallback(
+		async (setErrors, credentials) => {
+			try {
+				const loginResponse = await axios.post("/login", {
+					token: credentials,
+				});
+				const authenticated = loginResponse?.personal_number ? true : false;
+				setIsAuthenticated(authenticated);
+				mutate();
+			} catch (error) {
+				if (error?.code === "ERR_NETWORK") {
+					setErrors("שגיאת רשת: לא ניתן להתחבר לשרת.");
+				} else {
+					setErrors(error.response.data);
+				}
+			} finally {
+				setIsLoading(false);
 			}
-		} finally {
-			setIsLoading(false);
-		}
-	};
+		},
+		[mutate]
+	);
 
 	return {
 		user,
