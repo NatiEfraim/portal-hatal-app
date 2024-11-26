@@ -20,10 +20,10 @@ export default function Home() {
 		});
 	}, []);
 	useEffect(() => {
-		if (!user && token && token.length) {
+		if (token && token.length) {
 			login(setErrors, token);
 		}
-	}, [user, token, login]);
+	}, [token, login]);
 
 	const [loading, setLoading] = useState(true);
 	const [rahtal, setRahtal] = useState({});
