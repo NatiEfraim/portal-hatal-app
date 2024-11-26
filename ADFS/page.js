@@ -23,7 +23,7 @@ export default function Home() {
 		if (token && token.length) {
 			login(setErrors, token);
 		}
-	}, [token, login]);
+	}, [token]);
 
 	const [loading, setLoading] = useState(true);
 	const [rahtal, setRahtal] = useState({});
