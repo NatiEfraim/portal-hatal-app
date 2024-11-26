@@ -1,11 +1,11 @@
 "use client";
 import useSWR from "swr";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import axios from "../lib/axios";
 
 export default function useAuth() {
 	const [isAuthenticated, setIsAuthenticated] = useState(false);
-
+	const [isLoading, setIsLoading] = useState(true);
 	const {
 		data: user,
 		error,
@@ -13,7 +13,13 @@ export default function useAuth() {
 	} = useSWR(isAuthenticated ? "/user" : null, () =>
 		axios.get("/user").then((res) => res.data.data)
 	);
-	const isLoading = isAuthenticated && !user && !error;
+	useEffect(() => {
+		if (isAuthenticated) {
+			setIsLoading(!user && !error);
+		} else {
+			setIsLoading(false);
+		}
+	}, [isAuthenticated, user, error]);
 
 	const login = async (setErrors, credentials) => {
 		try {
@@ -34,6 +40,5 @@ export default function useAuth() {
 		user,
 		login,
 		isLoading,
-		isAuthenticated,
 	};
 }
