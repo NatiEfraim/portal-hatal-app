@@ -27,7 +27,7 @@ export default function Slide({
 						width={320}
 						height={146}
 						draggable={false}
-						src={image || ""}
+						src={image}
 						fallBack={"/assets/images/placeholders/websites-placeholder.svg"}
 						className="w-[320px]  h-[146px]"
 					/>

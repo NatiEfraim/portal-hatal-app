@@ -31,7 +31,6 @@ export default function SortableCard({
 		transform: CSS.Translate.toString(transform),
 		transition,
 	};
-
 	return (
 		<div
 			ref={setNodeRef}
@@ -46,7 +45,7 @@ export default function SortableCard({
 						width={200}
 						height={160}
 						draggable={false}
-						src={data?.image || ""}
+						src={data?.image}
 						fallBack={
 							"/assets/images/placeholders/websites-placeholder-settings.svg"
 						}
