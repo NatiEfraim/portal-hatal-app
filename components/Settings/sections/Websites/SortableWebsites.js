@@ -146,7 +146,7 @@ export default function SortableWebsites({
 							);
 						})
 					) : (
-						<WebsitesNotFound />
+						<WebsitesNotFound width="w-1/2" />
 					)}
 				</SortableContext>
 				<DragOverlay

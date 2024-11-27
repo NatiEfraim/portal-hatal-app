@@ -14,7 +14,7 @@ export default function Home() {
 
 	const [errors, setErrors] = useState(null);
 	useEffect(() => {
-		login(setErrors, { personal_number: "1234567" });
+		login(setErrors, { personal_number: "9165828" });
 	}, []);
 
 	const [loading, setLoading] = useState(true);
