@@ -20,9 +20,7 @@ export default function useAuth() {
 				const loginResponse = await axios.post("/login", {
 					token: credentials,
 				});
-				const authenticated = loginResponse?.data?.personal_number
-					? true
-					: false;
+				const authenticated = loginResponse?.data?.role?.name === "admin";
 				setIsAuthenticated(authenticated);
 				mutate();
 				setIsLoading(false);
