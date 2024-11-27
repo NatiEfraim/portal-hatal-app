@@ -3,6 +3,7 @@ import { getADFSUser, initialADFSUserData } from "@utils/data";
 import { useDebounce } from "@utils/hooks";
 import { useEffect, useState } from "react";
 import { toast } from "react-toastify";
+import { v4 as uuidv4 } from "uuid";
 
 export default function PopupConent({ data, setData, checkAlreadyExists }) {
 	const [personalNumber, setPersonalNumber] = useState("");
@@ -18,7 +19,12 @@ export default function PopupConent({ data, setData, checkAlreadyExists }) {
 
 			const getUser = async () => {
 				const user = await getADFSUser(debounchedPersonalNumber);
-				setData(user?.data?.data ?? initialADFSUserData);
+				console.log("userADFS", user);
+				// TODO: verify what backend returns for user
+				const newUser = user?.data?.data
+					? { ...user?.data?.data, uuid: uuidv4() }
+					: initialADFSUserData;
+				setData(newUser);
 			};
 			getUser();
 		} else {
