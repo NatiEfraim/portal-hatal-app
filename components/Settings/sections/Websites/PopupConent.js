@@ -38,6 +38,7 @@ export default function PopupConent({ data, setData }) {
 	return (
 		<div className="flex flex-col settingsMenuNormal:flex-row  ~gap-6/10 ">
 			<div className=" flex flex-col justify-center items-center gap-4">
+				{/* TODO: allow for smaller images to not be stretched */}
 				<ImageWithFallback
 					alt="rahtal settings image"
 					width={200}

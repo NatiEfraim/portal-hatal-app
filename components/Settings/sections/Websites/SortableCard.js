@@ -40,6 +40,7 @@ export default function SortableCard({
 		>
 			<div className="w-full h-full flex ~gap-2/6">
 				<div className="group relative shrink-0 hidden settingsMenuShort:block select-none rounded-lg overflow-hidden">
+					{/* TODO: allow for smaller images to not be stretched */}
 					<ImageWithFallback
 						alt="card image"
 						width={200}
