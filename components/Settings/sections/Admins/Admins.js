@@ -14,7 +14,7 @@ export default function Admins({ admins, closePopup, user, updateData }) {
 	const [userData, setUserData] = useState(initialADFSUserData);
 	const [popup, setPopup] = useState(false);
 	const hasChanges = JSON.stringify(data) !== JSON.stringify(admins);
-
+	console.log("userData", userData);
 	const normalizedQuery = query.trim().toLowerCase();
 	const filteredData = normalizedQuery
 		? data.filter(
@@ -38,9 +38,10 @@ export default function Admins({ admins, closePopup, user, updateData }) {
 			.filter((admin) => !data.some((item) => item.uuid === admin.uuid))
 			.map((admin) => admin.uuid);
 
-		const addedAdmins = data
-			.filter((item) => !admins.some((admin) => item?.uuid === admin?.uuid))
-			.map((item) => item?.uuid);
+		const addedAdmins = data.filter(
+			(item) => !admins.some((admin) => item?.uuid === admin?.uuid)
+		);
+		console.log("addedAdmins", addedAdmins);
 
 		await updateData(deletedAdmins, addedAdmins);
 	}
@@ -58,11 +59,15 @@ export default function Admins({ admins, closePopup, user, updateData }) {
 		},
 		[data]
 	);
-	const closeAddPopup = () => setPopup(false);
+	const closeAddPopup = () => {
+		setUserData(initialADFSUserData);
+		setPopup(false);
+	};
 	const openAddPopup = () => setPopup(true);
 
 	function addPopupPrimaryAction() {
 		handleAdminAdd();
+		setUserData(initialADFSUserData);
 		closeAddPopup();
 	}
 	return (
