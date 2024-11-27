@@ -26,13 +26,14 @@ export default function Admins({ admins, closePopup, user, updateData }) {
 						.startsWith(normalizedQuery)
 		  )
 		: data;
-
+	console.log("data", data);
 	function handleAdminDelete(uuid) {
 		setData(data.filter((admin) => admin.uuid !== uuid));
 	}
 	function handleAdminAdd() {
 		setData((prevData) => [...prevData, userData]);
 	}
+
 	async function primaryAction() {
 		const deletedAdmins = admins
 			.filter((admin) => !data.some((item) => item.uuid === admin.uuid))

@@ -24,6 +24,7 @@ export default function PopupConent({ data, setData, checkAlreadyExists }) {
 				const newUser = user?.data?.data
 					? { ...user?.data?.data, uuid: uuidv4() }
 					: initialADFSUserData;
+				console.log("newUser", newUser);
 				setData(newUser);
 			};
 			getUser();
