@@ -22,14 +22,13 @@ export default function useAuth() {
 				const authenticated = loginResponse?.data?.user ? true : false;
 				setIsAuthenticated(authenticated);
 				mutate();
+				setIsLoading(false);
 			} catch (error) {
 				if (error?.code === "ERR_NETWORK") {
 					setErrors("שגיאת רשת: לא ניתן להתחבר לשרת.");
 				} else {
 					setErrors(error.response.data);
 				}
-			} finally {
-				setIsLoading(false);
 			}
 		},
 		[mutate]
