@@ -25,7 +25,7 @@ export default function notFound() {
 				<div>
 					<Link
 						className=" flex w-full items-center justify-center text-center   whitespace-nowrap bg-blue text-white py-2 px-4 text-m font-medium rounded-lg"
-						href="/home"
+						href="/"
 					>
 						חזור לדף הבית
 					</Link>
