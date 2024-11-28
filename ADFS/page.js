@@ -137,10 +137,10 @@ export default function Home() {
 			{loading && <Loader errors={errors} />}
 			<div
 				id="page"
-				className="w-full h-full  flex flex-col justify-between overflow-y-auto"
+				className="w-full h-full  flex flex-col justify-between overflow-y-auto scroll-smooth"
 			>
 				<div className="w-full flex-auto">
-					<div className="flex flex-col w-full h-[1035px] background  z-0 ">
+					<div className="flex flex-col w-full h-screen background  z-0 ">
 						<header className="">
 							<Header
 								title="/assets/images/header-title-white.svg"
@@ -162,7 +162,7 @@ export default function Home() {
 					</div>
 
 					<section
-						className="w-full h-fit"
+						className="w-full section-height"
 						id="navigation"
 					>
 						<Navigation websites={websites} />
