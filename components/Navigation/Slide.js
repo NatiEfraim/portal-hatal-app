@@ -12,12 +12,12 @@ export default function Slide({
 	className,
 }) {
 	return (
-		<div className="flex  justify-center  shrink-0 shadow-card rounded-2xl bg-white  w-[368px] h-[322px] border border-[#EBEBEB] focus-within:border-lightBlue outline-none">
+		<div className="flex  justify-center  shrink-0 shadow-card rounded-2xl bg-white  w-[400px] h-[349px] border border-[#EBEBEB] focus-within:border-lightBlue outline-none">
 			<Link
 				href={link}
 				target="_blank"
 				className={clsx(
-					"p-6 flex flex-col gap-4 outline-none w-full h-fit",
+					"p-6 flex flex-col items-center gap-3 outline-none w-full h-fit",
 					className
 				)}
 			>
@@ -32,9 +32,9 @@ export default function Slide({
 						className="w-auto h-auto max-w-[320px]  max-h-[146px] select-none "
 					/>
 				</div>
-				<hr className="text-[#EBEBEB] border-[#EBEBEB]" />
-				<div className="leading-tight w-full flex flex-col gap-2  ">
-					<h3 className="text-ml font-bold truncate text-right">{name}</h3>
+				<hr className="text-[#EBEBEB] border-[#EBEBEB] border w-full" />
+				<div className="leading-tight w-full flex flex-col gap-3  ">
+					<h3 className="text-ml font-bold  text-right break-words">{name}</h3>
 					<p
 						className="text-m text-ellipsis h-[2lh] break-words leading-none text-right pr-1"
 						dir="ltr"

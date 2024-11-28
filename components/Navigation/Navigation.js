@@ -1,9 +1,12 @@
 import WebsitesNotFound from "@components/ui/WebsitesNotFound";
 import Carousel from "./Carousel";
+import { useState } from "react";
+import Search from "@components/ui/Search";
 
 export default function Navigation({ websites }) {
+	const [query, setQuery] = useState("");
 	return (
-		<div className=" flex flex-col w-full min-h-[777px]  pb-9 pt-24">
+		<div className=" flex flex-col w-full h-full min-h-[800px] gap-10  ">
 			<div className="nav__sides-clamp">
 				<h1 className="ml__xl-clamp font-bold">אתרים וקישורים שימושיים</h1>
 				<p className="base__m-clamp">
@@ -11,12 +14,25 @@ export default function Navigation({ websites }) {
 					לדפדף בין האפשרויות.
 				</p>
 			</div>
-			<div className=" w-full flex-1 flex justify-center mt-6  ">
-				{websites.length > 0 ? (
-					<Carousel websites={websites} />
-				) : (
-					<WebsitesNotFound />
-				)}
+			<div className="w-full flex-1 flex flex-col">
+				<div className="w-full screenFold:w-1/2 nav__sides-clamp">
+					<Search
+						id={"carousel-search"}
+						query={query}
+						setQuery={setQuery}
+					/>
+				</div>
+				<div className=" w-full flex-1 flex flex-col  justify-center ">
+					{websites.length > 0 ? (
+						<Carousel
+							websites={websites}
+							query={query}
+							setQuery={setQuery}
+						/>
+					) : (
+						<WebsitesNotFound />
+					)}
+				</div>
 			</div>
 		</div>
 	);

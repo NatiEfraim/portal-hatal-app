@@ -132,7 +132,7 @@ export default function Home() {
 				className="w-full h-full  flex flex-col justify-between overflow-y-auto scroll-smooth"
 			>
 				<div className="w-full flex-auto">
-					<div className="flex flex-col w-full h-screen background  z-0 ">
+					<div className="flex flex-col w-full h-screen min-h-fit background  z-0 ">
 						<header className="">
 							<Header
 								title="/assets/images/header-title-white.svg"
@@ -141,7 +141,7 @@ export default function Home() {
 							/>
 						</header>
 
-						<section className="w-full ">
+						<section className="w-full pb-10">
 							<Hero
 								user={user}
 								rahtal={rahtal}
@@ -154,7 +154,7 @@ export default function Home() {
 					</div>
 
 					<section
-						className="w-full section-height"
+						className="w-full h-fit pt-24 "
 						id="navigation"
 					>
 						<Navigation websites={websites} />
@@ -162,7 +162,7 @@ export default function Home() {
 				</div>
 				<footer
 					id="footer"
-					className="w-full py-7  bg-dark text-white text-base flex justify-center items-center  z-10"
+					className="w-full py-2  bg-dark text-white text-base flex justify-center items-center  z-10"
 				>
 					פותח ע״י מסגרת אמ״ת
 				</footer>

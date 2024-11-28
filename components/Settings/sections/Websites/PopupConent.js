@@ -82,7 +82,7 @@ export default function PopupConent({ data, setData }) {
 						name="name"
 						placeholder="---"
 						required={true}
-						max={18}
+						max={30}
 						className="placeholder:text-blue text-m"
 						handleChange={handleChange}
 						value={data?.name}
@@ -99,7 +99,7 @@ export default function PopupConent({ data, setData }) {
 						id="description"
 						name="description"
 						placeholder="---"
-						max={40}
+						max={45}
 						required={true}
 						className="placeholder:text-blue text-m"
 						handleChange={handleChange}

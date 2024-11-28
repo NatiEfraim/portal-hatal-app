@@ -93,6 +93,7 @@ export default function SortableCard({
 						handleChange={handleChange}
 						value={data?.name}
 						tabIndex={-1}
+						max={30}
 						placeholder="שם"
 						required={true}
 						disabled={display}
@@ -107,6 +108,7 @@ export default function SortableCard({
 						handleChange={handleChange}
 						value={data?.description}
 						tabIndex={-1}
+						max={45}
 						placeholder="תיאור"
 						required={true}
 						disabled={display}

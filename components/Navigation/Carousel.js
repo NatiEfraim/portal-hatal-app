@@ -19,9 +19,7 @@ import { ChevronsLeft, ChevronsRight } from "lucide-react";
 import { toast } from "react-toastify";
 import Slide from "./Slide";
 
-export default function Carousel({ websites }) {
-	const [query, setQuery] = useState("");
-
+export default function Carousel({ websites, query, setQuery }) {
 	const swiperRef = useRef(null);
 	const isDynamic = websites?.length > 10 ? true : false;
 	const isLooping = websites?.length >= 7 ? true : false;
@@ -69,14 +67,7 @@ export default function Carousel({ websites }) {
 
 	return (
 		<div className="relative w-full h-full flex flex-col gap-14">
-			<div className="w-full screenFold:w-1/2 nav__sides-clamp">
-				<Search
-					id={"carousel-search"}
-					query={query}
-					setQuery={setQuery}
-				/>
-			</div>
-			<div className=" w-full flex-auto">
+			<div className=" w-full flex-auto ">
 				<Swiper
 					ref={swiperRef}
 					modules={[Navigation, Pagination, EffectCoverflow, Keyboard]}
