@@ -82,6 +82,9 @@ body {
 .lucide {
 	flex-shrink: 0;
 }
+.section-height {
+	height: calc(100vh - 83px);
+}
 
 @layer utilities {
 	.scrollbar::-webkit-scrollbar {
