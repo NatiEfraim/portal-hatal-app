@@ -38,18 +38,19 @@ export default function PopupConent({ data, setData }) {
 	return (
 		<div className="flex flex-col settingsMenuNormal:flex-row  ~gap-6/10 ">
 			<div className=" flex flex-col justify-center items-center gap-4">
-				{/* TODO: allow for smaller images to not be stretched */}
-				<ImageWithFallback
-					alt="rahtal settings image"
-					width={200}
-					height={160}
-					draggable={false}
-					src={data?.image}
-					fallBack={
-						"/assets/images/placeholders/websites-placeholder-settings.svg"
-					}
-					className="w-[200px] h-[160px] !shrink-0 rounded-lg  "
-				/>
+				<div className="w-[200px] h-[160px] flex items-center justify-center ">
+					<ImageWithFallback
+						alt="rahtal settings image"
+						width={200}
+						height={160}
+						draggable={false}
+						src={data?.image}
+						fallBack={
+							"/assets/images/placeholders/websites-placeholder-settings.svg"
+						}
+						className="w-auto h-auto max-w-[200px] max-h-[160px] shrink-0 "
+					/>
+				</div>
 
 				<div className="flex gap-8">
 					<Upload

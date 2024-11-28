@@ -129,7 +129,7 @@ export default function Home() {
 			{loading && <Loader errors={errors} />}
 			<div
 				id="page"
-				className="w-full h-full  flex flex-col justify-between overflow-y-auto"
+				className="w-full h-full  flex flex-col justify-between overflow-y-auto scroll-smooth"
 			>
 				<div className="w-full flex-auto">
 					<div className="flex flex-col w-full h-screen background  z-0 ">

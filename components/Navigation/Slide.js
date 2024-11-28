@@ -21,7 +21,7 @@ export default function Slide({
 					className
 				)}
 			>
-				<div className="shrink-0">
+				<div className="w-[320px] h-[146px] flex items-center justify-center  ">
 					<ImageWithFallback
 						alt="card image"
 						width={320}
@@ -29,7 +29,7 @@ export default function Slide({
 						draggable={false}
 						src={image}
 						fallBack={"/assets/images/placeholders/websites-placeholder.svg"}
-						className="w-[320px]  h-[146px]"
+						className="w-auto h-auto max-w-[320px]  max-h-[146px]  "
 					/>
 				</div>
 				<hr className="text-[#EBEBEB] border-[#EBEBEB]" />

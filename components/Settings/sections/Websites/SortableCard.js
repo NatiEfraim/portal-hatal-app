@@ -40,18 +40,19 @@ export default function SortableCard({
 		>
 			<div className="w-full h-full flex ~gap-2/6">
 				<div className="group relative shrink-0 hidden settingsMenuShort:block select-none rounded-lg overflow-hidden">
-					{/* TODO: allow for smaller images to not be stretched */}
-					<ImageWithFallback
-						alt="card image"
-						width={200}
-						height={160}
-						draggable={false}
-						src={data?.image}
-						fallBack={
-							"/assets/images/placeholders/websites-placeholder-settings.svg"
-						}
-						className="w-[200px] h-[160px] !shrink-0 "
-					/>
+					<div className="w-[200px] h-[160px] flex items-center justify-center">
+						<ImageWithFallback
+							alt="card image"
+							width={200}
+							height={160}
+							draggable={false}
+							src={data?.image}
+							fallBack={
+								"/assets/images/placeholders/websites-placeholder-settings.svg"
+							}
+							className="w-auto h-auto !shrink-0 max-w-[200px] max-h-[160px]  "
+						/>
+					</div>
 					{edit && (
 						<div className=" bg-black bg-opacity-40  absolute inset-0 group-hover:opacity-100 opacity-0 flex items-center justify-center transition-opacity duration-500 ease select-none ">
 							<ImageButtons
