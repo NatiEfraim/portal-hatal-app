@@ -11,9 +11,7 @@ import {
 } from "@dnd-kit/sortable";
 import {
 	restrictToFirstScrollableAncestor,
-	restrictToParentElement,
 	restrictToVerticalAxis,
-	restrictToWindowEdges,
 } from "@dnd-kit/modifiers";
 
 import { useMemo, useState } from "react";
@@ -22,7 +20,7 @@ import Delete from "@components/ui/Delete";
 import SortableCard from "./SortableCard";
 import Edit from "@components/ui/Edit";
 import { toast } from "react-toastify";
-import WebsitesNotFound from "@components/ui/WebsitesNotFound";
+import SectionNotFound from "@components/ui/SectionNotFound";
 
 export default function SortableWebsites({
 	isDisabled,
@@ -167,7 +165,11 @@ export default function SortableWebsites({
 							);
 						})
 					) : (
-						<WebsitesNotFound width="w-1/2" />
+						<SectionNotFound
+							width="w-1/2"
+							text={"לא נמצאו אתרים"}
+							image={"/assets/images/websitesNotFound.svg"}
+						/>
 					)}
 				</SortableContext>
 				<DragOverlay

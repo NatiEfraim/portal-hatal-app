@@ -1,7 +1,7 @@
-import WebsitesNotFound from "@components/ui/WebsitesNotFound";
 import Carousel from "./Carousel";
 import { useState } from "react";
 import Search from "@components/ui/Search";
+import SectionNotFound from "@components/ui/SectionNotFound";
 
 export default function Navigation({ websites }) {
 	const [query, setQuery] = useState("");
@@ -30,7 +30,10 @@ export default function Navigation({ websites }) {
 							setQuery={setQuery}
 						/>
 					) : (
-						<WebsitesNotFound />
+						<SectionNotFound
+							text={"לא נמצאו אתרים"}
+							image={"/assets/images/websitesNotFound.svg"}
+						/>
 					)}
 				</div>
 			</div>

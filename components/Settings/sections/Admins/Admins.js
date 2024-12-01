@@ -8,6 +8,7 @@ import Popup from "@components/ui/Popup";
 import PopupConent from "./PopupConent";
 import { initialADFSUserData } from "@utils/data";
 import "@styles/loader.css";
+import SectionNotFound from "@components/ui/SectionNotFound";
 export default function Admins({ admins, closePopup, user, updateData }) {
 	const [data, setData] = useState(admins);
 	const [query, setQuery] = useState("");
@@ -123,7 +124,14 @@ export default function Admins({ admins, closePopup, user, updateData }) {
 						</div>
 					) : (
 						<div className="h-full flex items-center justify-center">
-							<div className="loader " />
+							{query ? (
+								<SectionNotFound
+									text={"לא נמצאו מנהלי מערכת"}
+									image={"/assets/images/adminsNotFound.svg"}
+								/>
+							) : (
+								<div className="loader" />
+							)}
 						</div>
 					)}
 				</div>
