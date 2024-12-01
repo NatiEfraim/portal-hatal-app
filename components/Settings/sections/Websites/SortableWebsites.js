@@ -31,7 +31,6 @@ export default function SortableWebsites({
 	setEdit,
 	data,
 	setData,
-	handleChange,
 	handleImageAdd,
 	handleImageDelete,
 	handleDelete,
@@ -63,7 +62,17 @@ export default function SortableWebsites({
 		() => data.find((website) => website?.uuid === active),
 		[active, data]
 	);
-
+	function handleChange(event, uuid) {
+		const { name, value } = event.target;
+		const normalizedValue = value.replace(/\s+/g, " ");
+		setData((prevData) =>
+			prevData.map((website) =>
+				website.uuid === uuid
+					? { ...website, [name]: normalizedValue }
+					: website
+			)
+		);
+	}
 	function toggleEdit(uuid) {
 		const website = data?.find((item) => item?.uuid === uuid);
 		const isUnique = checkWebsiteUnique();
@@ -83,6 +92,18 @@ export default function SortableWebsites({
 				);
 				return;
 			}
+			setData((prevData) =>
+				prevData.map((website) =>
+					website.uuid === uuid
+						? {
+								...website,
+								name: website.name?.trim(),
+								link: website.link?.trim(),
+								description: website.description?.trim(),
+						  }
+						: website
+				)
+			);
 		}
 
 		setEdit((prevEdit) =>
