@@ -18,8 +18,6 @@ export default function Websites({ websites, closePopup, updateData }) {
 	const [edit, setEdit] = useState([]);
 	const hasChanges = JSON.stringify(data) !== JSON.stringify(websites);
 
-	console.log("data", data);
-
 	const normalizedQuery = query.trim().toLowerCase();
 	const preprocessedData = data.map((website) => ({
 		...website,
@@ -106,6 +104,9 @@ export default function Websites({ websites, closePopup, updateData }) {
 		}
 		const newWebsite = {
 			...websiteData,
+			name: websiteData.name.trim(),
+			description: websiteData.description.trim(),
+			link: websiteData.link.trim(),
 			uuid: uuidv4(),
 			position: data.length,
 		};
@@ -210,7 +211,7 @@ export default function Websites({ websites, closePopup, updateData }) {
 				<SettingsActions
 					primaryText="שמור שינויים"
 					secondaryText={hasChanges ? "ביטול" : "סגור"}
-					isDisabled={!hasChanges}
+					isDisabled={!hasChanges || edit.length}
 					primaryAction={primaryAction}
 					secondaryAction={secondaryAction}
 				/>
