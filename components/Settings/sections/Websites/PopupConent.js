@@ -11,7 +11,8 @@ export default function PopupConent({ data, setData }) {
 
 	function handleChange(event) {
 		const { name, value } = event.target;
-		setData((prevData) => ({ ...prevData, [name]: value }));
+		const normalizedValue = value.replace(/\s+/g, " ");
+		setData((prevData) => ({ ...prevData, [name]: normalizedValue }));
 	}
 
 	function handleDelete() {
