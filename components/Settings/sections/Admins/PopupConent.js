@@ -19,7 +19,6 @@ export default function PopupConent({ data, setData, checkAlreadyExists }) {
 
 			const getUser = async () => {
 				const user = await getADFSUser(debounchedPersonalNumber);
-				// TODO: verify what backend returns for user
 				const newUser = user?.data?.data
 					? { ...user?.data?.data, uuid: uuidv4() }
 					: initialADFSUserData;
