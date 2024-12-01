@@ -10,16 +10,27 @@ export default function General({ rahtal, updateData, closePopup }) {
 	const [data, setData] = useState(rahtal);
 
 	const fileInputRef = useRef(null);
-	const hasChanges = JSON.stringify(data) !== JSON.stringify(rahtal);
+	const hasChanges = (() => {
+		const normalizedData = {
+			...data,
+			full_name: data.full_name?.trim(),
+		};
+		const normalizedRahtal = {
+			...rahtal,
+			full_name: rahtal.full_name?.trim(),
+		};
+		return JSON.stringify(normalizedData) !== JSON.stringify(normalizedRahtal);
+	})();
 
 	function handleInputChange(event) {
 		const { name, value } = event?.target;
-		setData((prevData) => ({ ...prevData, [name]: value }));
+		const normalizedValue = value.replace(/\s+/g, " ");
+		setData((prevData) => ({ ...prevData, [name]: normalizedValue }));
 	}
 
 	function getChangedData() {
 		const changedData = {};
-		["image", "full_name"].forEach((key) => {
+		["image", "full_name"]?.forEach((key) => {
 			if (data[key] !== rahtal[key]) {
 				changedData[key] = data[key];
 			}
