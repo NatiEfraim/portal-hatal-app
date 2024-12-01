@@ -14,7 +14,6 @@ export default function Admins({ admins, closePopup, user, updateData }) {
 	const [userData, setUserData] = useState(initialADFSUserData);
 	const [popup, setPopup] = useState(false);
 	const hasChanges = JSON.stringify(data) !== JSON.stringify(admins);
-	console.log("userData", userData);
 	const normalizedQuery = query.trim().toLowerCase();
 	const filteredData = normalizedQuery
 		? data.filter(
@@ -26,7 +25,6 @@ export default function Admins({ admins, closePopup, user, updateData }) {
 						.startsWith(normalizedQuery)
 		  )
 		: data;
-	console.log("data", data);
 	function handleAdminDelete(uuid) {
 		setData(data.filter((admin) => admin.uuid !== uuid));
 	}
@@ -42,7 +40,6 @@ export default function Admins({ admins, closePopup, user, updateData }) {
 		const addedAdmins = data.filter(
 			(item) => !admins.some((admin) => item?.uuid === admin?.uuid)
 		);
-		console.log("addedAdmins", addedAdmins);
 
 		await updateData(deletedAdmins, addedAdmins);
 	}
