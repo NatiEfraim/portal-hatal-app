@@ -18,6 +18,8 @@ export default function Websites({ websites, closePopup, updateData }) {
 	const [edit, setEdit] = useState([]);
 	const hasChanges = JSON.stringify(data) !== JSON.stringify(websites);
 
+	console.log("data", data);
+
 	const normalizedQuery = query.trim().toLowerCase();
 	const preprocessedData = data.map((website) => ({
 		...website,
@@ -40,14 +42,7 @@ export default function Websites({ websites, closePopup, updateData }) {
 			setEdit([]);
 		}
 	}
-	function handleChange(event, uuid) {
-		const { name, value } = event.target;
-		setData((prevData) =>
-			prevData.map((website) =>
-				website.uuid === uuid ? { ...website, [name]: value } : website
-			)
-		);
-	}
+
 	function handleImageAdd(event, uuid) {
 		const file = event.target.files[0];
 		const allowedTypes = ["image/jpeg", "image/png", "image/jpg"];
@@ -70,7 +65,12 @@ export default function Websites({ websites, closePopup, updateData }) {
 		);
 	}
 	function handleWebsiteDelete(uuid) {
-		setData(data.filter((website) => website?.uuid !== uuid));
+		const updatedData = data.filter((website) => website?.uuid !== uuid);
+
+		const updatedEdit = edit.filter((editedUuid) => editedUuid !== uuid);
+
+		setData(updatedData);
+		setEdit(updatedEdit);
 	}
 	function checkWebsiteUnique() {
 		const errors = [];
@@ -198,7 +198,6 @@ export default function Websites({ websites, closePopup, updateData }) {
 							setEdit={setEdit}
 							data={filteredData}
 							setData={setData}
-							handleChange={handleChange}
 							handleImageAdd={handleImageAdd}
 							handleImageDelete={handleImageDelete}
 							handleDelete={handleWebsiteDelete}
