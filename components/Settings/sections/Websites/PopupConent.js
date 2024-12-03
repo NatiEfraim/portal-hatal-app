@@ -29,10 +29,12 @@ export default function PopupConent({ data, setData }) {
 		const file = event.target.files[0];
 
 		const allowedTypes = ["image/jpeg", "image/png", "image/jpg"];
-		if (file && !allowedTypes.includes(file.type)) {
-			toast.error("התמונה חייבת להיות מסוג: jpeg, png, jpg.");
-			return;
-		} else {
+		if (file) {
+			if (!allowedTypes.includes(file.type)) {
+				toast.error("התמונה חייבת להיות מסוג: jpeg, png, jpg.");
+				return;
+			}
+
 			setData((prevData) => ({ ...prevData, image: file }));
 		}
 	}
@@ -72,10 +74,7 @@ export default function PopupConent({ data, setData }) {
 
 			<div className="flex-1 flex flex-col gap-2">
 				<div>
-					<label
-						htmlFor="name"
-						className="text-blue text-m whitespace-nowrap"
-					>
+					<label htmlFor="name" className="text-blue text-m whitespace-nowrap">
 						שם מערכת
 					</label>
 					<Input
@@ -108,10 +107,7 @@ export default function PopupConent({ data, setData }) {
 					/>
 				</div>
 				<div>
-					<label
-						htmlFor="link"
-						className="text-blue text-m whitespace-nowrap"
-					>
+					<label htmlFor="link" className="text-blue text-m whitespace-nowrap">
 						קישור למערכת
 					</label>
 					<Input

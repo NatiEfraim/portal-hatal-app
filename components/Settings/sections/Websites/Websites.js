@@ -44,10 +44,12 @@ export default function Websites({ websites, closePopup, updateData }) {
 	function handleImageAdd(event, uuid) {
 		const file = event.target.files[0];
 		const allowedTypes = ["image/jpeg", "image/png", "image/jpg"];
-		if (file && !allowedTypes.includes(file.type)) {
-			toast.error("התמונה חייבת להיות מסוג: jpeg, png, jpg.");
-			return;
-		} else {
+		if (file) {
+			if (!allowedTypes.includes(file.type)) {
+				toast.error("התמונה חייבת להיות מסוג: jpeg, png, jpg.");
+				return;
+			}
+
 			setData((prevData) =>
 				prevData.map((website) =>
 					website?.uuid === uuid ? { ...website, image: file } : website
@@ -178,11 +180,7 @@ export default function Websites({ websites, closePopup, updateData }) {
 			<div className=" flex-1 flex flex-col gap-5 justify-between last:pb-3">
 				<div className=" flex flex-col gap-10 ">
 					<div className="flex gap-2 ">
-						<Search
-							id={"websites-search"}
-							query={query}
-							setQuery={setQuery}
-						/>
+						<Search id={"websites-search"} query={query} setQuery={setQuery} />
 						<Button
 							className="text-white bg-blue gap-2 text-base font-medium"
 							onClick={openAddPopup}

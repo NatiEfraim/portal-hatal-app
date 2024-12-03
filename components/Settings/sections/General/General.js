@@ -55,12 +55,14 @@ export default function General({ rahtal, updateData, closePopup }) {
 
 	function handleAdd(event) {
 		const file = event.target.files[0];
-
+		console.log("File", file);
 		const allowedTypes = ["image/jpeg", "image/png", "image/jpg"];
-		if (file && !allowedTypes.includes(file.type)) {
-			toast.error("התמונה חייבת להיות מסוג: jpeg, png, jpg.");
-			return;
-		} else {
+		if (file) {
+			if (!allowedTypes.includes(file.type)) {
+				toast.error("התמונה חייבת להיות מסוג: jpeg, png, jpg.");
+				return;
+			}
+
 			setData((prevData) => ({ ...prevData, image: file }));
 		}
 	}
