@@ -55,7 +55,6 @@ export default function General({ rahtal, updateData, closePopup }) {
 
 	function handleAdd(event) {
 		const file = event.target.files[0];
-		console.log("File", file);
 		const allowedTypes = ["image/jpeg", "image/png", "image/jpg"];
 		if (file) {
 			if (!allowedTypes.includes(file.type)) {

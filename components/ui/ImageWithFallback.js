@@ -15,7 +15,6 @@ export default function ImageWithFallback({ src, alt, fallBack, ...props }) {
 			const objectURL = URL.createObjectURL(src);
 			setImage(objectURL);
 
-			// Clean up the object URL to prevent memory leaks
 			return () => {
 				URL.revokeObjectURL(objectURL);
 			};
