@@ -17,7 +17,7 @@ export default function Slide({
 				href={link}
 				target="_blank"
 				className={clsx(
-					"p-6 flex flex-col items-center gap-3 outline-none w-full h-fit",
+					"p-6 h-full flex flex-col items-center gap-[10px] outline-none w-full ",
 					className
 				)}
 			>
@@ -33,12 +33,11 @@ export default function Slide({
 					/>
 				</div>
 				<hr className="text-[#EBEBEB] border-[#EBEBEB] border w-full" />
-				<div className="leading-tight w-full flex flex-col gap-3  ">
-					<h3 className="text-ml font-bold  text-right break-words">{name}</h3>
-					<p
-						className="text-m text-ellipsis h-[2lh] break-words leading-none text-right pr-1"
-						dir="ltr"
-					>
+				<div className="leading-tight w-full flex flex-col gap-[10px]  ">
+					<h3 className="text-ml font-bold  text-right break-all max-h-[2lh]">
+						{name}
+					</h3>
+					<p className="text-m text-ellipsis h-[2lh] break-all  text-right pr-1">
 						{description}
 					</p>
 				</div>
