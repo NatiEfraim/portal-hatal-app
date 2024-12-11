@@ -77,7 +77,8 @@ export default function Websites({ websites, closePopup, updateData }) {
 		if (
 			data?.some(
 				(website) =>
-					website?.name?.toLowerCase() === websiteData?.name?.toLowerCase()
+					website?.name?.toLowerCase().trim() ===
+					websiteData?.name?.toLowerCase().trim()
 			)
 		) {
 			errors.push("אתר עם השם הזה כבר קיים");
@@ -86,7 +87,8 @@ export default function Websites({ websites, closePopup, updateData }) {
 		if (
 			data?.some(
 				(website) =>
-					website?.link?.toLowerCase() === websiteData?.link?.toLowerCase()
+					website?.link?.toLowerCase().trim() ===
+					websiteData?.link?.toLowerCase().trim()
 			)
 		) {
 			errors.push("אתר עם הקישור הזה כבר קיים");
