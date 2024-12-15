@@ -1,0 +1,141 @@
+import ImageButtons from "@components/Settings/ImageButtons";
+import ImageWithFallback from "@components/ui/ImageWithFallback";
+import Input from "@components/ui/Input";
+import SettingsActions from "@components/ui/SettingsActions";
+
+import { useEffect, useRef, useState } from "react";
+import { toast } from "react-toastify";
+
+export default function Rahtal({ rahtal, updateData, closePopup }) {
+	const [data, setData] = useState(rahtal);
+
+	const fileInputRef = useRef(null);
+	const hasChanges = (() => {
+		const normalizedData = {
+			...data,
+			full_name: data.full_name?.trim(),
+		};
+		const normalizedRahtal = {
+			...rahtal,
+			full_name: rahtal.full_name?.trim(),
+		};
+		return JSON.stringify(normalizedData) !== JSON.stringify(normalizedRahtal);
+	})();
+
+	function handleInputChange(event) {
+		const { name, value } = event?.target;
+		const normalizedValue = value.replace(/\s+/g, " ");
+		setData((prevData) => ({ ...prevData, [name]: normalizedValue }));
+	}
+
+	function getChangedData() {
+		const changedData = {};
+		["image", "full_name"]?.forEach((key) => {
+			if (data[key] !== rahtal[key]) {
+				changedData[key] = data[key];
+			}
+		});
+		return changedData;
+	}
+	async function primaryAction() {
+		const changedData = getChangedData();
+
+		if (Object.keys(changedData).length > 0) {
+			await updateData(changedData, data?.uuid);
+		}
+	}
+
+	function secondaryAction() {
+		if (!hasChanges) {
+			closePopup();
+		} else {
+			setData(rahtal);
+		}
+	}
+
+	function handleAdd(event) {
+		const file = event.target.files[0];
+		const allowedTypes = ["image/jpeg", "image/png", "image/jpg"];
+		if (file) {
+			if (!allowedTypes.includes(file.type)) {
+				toast.error("התמונה חייבת להיות מסוג: jpeg, png, jpg.");
+				return;
+			}
+
+			setData((prevData) => ({ ...prevData, image: file }));
+		}
+	}
+
+	function handleDelete() {
+		setData((prevData) => ({
+			...prevData,
+			image: "",
+		}));
+		if (fileInputRef.current) {
+			fileInputRef.current.value = "";
+		}
+	}
+	return (
+		<div className="flex-1 flex flex-col justify-between gap-5  last:pb-3">
+			<div className="flex flex-col gap-12">
+				<div className="w-full settingsMenuNormal:w-4/5  flex flex-col gap-2">
+					<div className="flex flex-col leading-tight">
+						<label
+							htmlFor="full_name"
+							className="text-lightGray w-fit text-base"
+						>
+							שם ראש החט״ל
+						</label>
+
+						<span className="text-lightBlue w-fit">
+							יש לציין את הדרגה בתחילת השם
+						</span>
+					</div>
+					<div className="flex flex-col screenFold:flex-row screenFold:items-center gap-2">
+						<Input
+							type="text"
+							id="full_name"
+							name="full_name"
+							handleChange={handleInputChange}
+							value={data?.full_name}
+							max={30}
+							placeholder='דרגה ושם הרחט"ל'
+							className="!border-blue w-full leading-none text-m"
+						/>
+					</div>
+				</div>
+				<div className="flex flex-col gap-4 ">
+					<div className="flex flex-col gap-4 shrink-0">
+						<p className="text-lightGray text-base w-fit">תמונת הרחט"ל</p>
+
+						<ImageWithFallback
+							alt="rahtal settings image"
+							width={350}
+							height={350}
+							draggable={false}
+							src={data?.image}
+							fallBack={"/assets/images/placeholders/general-placeholder.svg"}
+							className="w-[350px] h-[350px] !shrink-0 rounded-lg  "
+						/>
+					</div>
+					<ImageButtons
+						fileInputRef={fileInputRef}
+						textMode="full"
+						fileId="image"
+						handleAdd={handleAdd}
+						handleDelete={handleDelete}
+						isDisabled={!data?.image}
+						tabIndex={0}
+					/>
+				</div>
+			</div>
+			<SettingsActions
+				isDisabled={!hasChanges}
+				primaryText="שמור שינויים"
+				secondaryText={hasChanges ? "ביטול" : "סגור"}
+				primaryAction={primaryAction}
+				secondaryAction={secondaryAction}
+			/>
+		</div>
+	);
+}
