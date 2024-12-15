@@ -16,19 +16,14 @@ export default function Navigation({ websites }) {
 			</div>
 			<div className="w-full flex-1 flex flex-col">
 				<div className="w-full screenFold:w-1/2 nav__sides-clamp">
-					<Search
-						id={"carousel-search"}
-						query={query}
-						setQuery={setQuery}
-					/>
+					<Search id={"carousel-search"} query={query} setQuery={setQuery} />
 				</div>
-				<div className=" w-full flex-1 flex flex-col  justify-center ">
+				<div
+					className=" w-full flex-1 flex flex-col  justify-center "
+					id="navigation"
+				>
 					{websites.length > 0 ? (
-						<Carousel
-							websites={websites}
-							query={query}
-							setQuery={setQuery}
-						/>
+						<Carousel websites={websites} query={query} setQuery={setQuery} />
 					) : (
 						<SectionNotFound
 							text={"לא נמצאו אתרים"}
