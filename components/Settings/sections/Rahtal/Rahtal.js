@@ -77,7 +77,7 @@ export default function Rahtal({ rahtal, updateData, closePopup }) {
 	}
 	return (
 		<div className="flex-1 flex flex-col justify-between gap-5  last:pb-3">
-			<div className="flex flex-col gap-12">
+			<div className="flex flex-col gap-8">
 				<div className="w-full settingsMenuNormal:w-4/5  flex flex-col gap-2">
 					<div className="flex flex-col leading-tight">
 						<label
@@ -87,7 +87,7 @@ export default function Rahtal({ rahtal, updateData, closePopup }) {
 							שם ראש החט״ל
 						</label>
 
-						<span className="text-lightBlue w-fit">
+						<span className="text-blue w-fit">
 							יש לציין את הדרגה בתחילת השם
 						</span>
 					</div>
@@ -106,7 +106,12 @@ export default function Rahtal({ rahtal, updateData, closePopup }) {
 				</div>
 				<div className="flex flex-col gap-4 ">
 					<div className="flex flex-col gap-4 shrink-0">
-						<p className="text-lightGray text-base w-fit">תמונת הרחט"ל</p>
+						<div>
+							<p className="text-lightGray text-base w-fit">תמונת הרחט"ל</p>
+							<span className="text-blue" dir="ltr">
+								400x477 מידות המסגרת הן{" "}
+							</span>
+						</div>
 
 						<ImageWithFallback
 							alt="rahtal settings image"
@@ -115,7 +120,7 @@ export default function Rahtal({ rahtal, updateData, closePopup }) {
 							draggable={false}
 							src={data?.image}
 							fallBack={"/assets/images/placeholders/general-placeholder.svg"}
-							className="w-[350px] h-[350px] !shrink-0 rounded-lg  "
+							className="max-w-[350px] max-h-[350px] screen27:max-h-[477px]  !shrink-0 rounded-lg object-contain  "
 						/>
 					</div>
 					<ImageButtons

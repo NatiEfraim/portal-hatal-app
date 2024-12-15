@@ -13,7 +13,6 @@ import "swiper/css/pagination";
 import "swiper/css/effect-coverflow";
 import "@styles/links.css";
 import { useEffect, useRef, useState } from "react";
-import Search from "@components/ui/Search";
 import clsx from "clsx";
 import { ChevronsLeft, ChevronsRight } from "lucide-react";
 import { toast } from "react-toastify";

@@ -69,11 +69,11 @@ export default function Hero({
 						draggable={false}
 						src={rahtal?.image}
 						fallBack={"/assets/images/placeholders/hero-placeholder.svg"}
-						className="hero__image-clamp  shrink-0 shadow-hero rounded-lg "
+						className="hero__image-clamp  shrink-0 shadow-hero rounded-lg w-fit object-contain"
 					/>
 
 					<div className="w-full h-fit flex flex-col text-center items-center justify-center  ">
-						<h3 className="text-ml font-semibold text-shadow max-w-[24ch] break-words text-center  ">
+						<h3 className="text-ml font-semibold text-shadow max-w-[24ch] break-words text-center min-h-[1lh] ">
 							{rahtal?.full_name}
 						</h3>
 						<span className="text-base text-shadow">ראש החט״ל</span>

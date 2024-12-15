@@ -1,3 +1,10 @@
+import Editor from "./Editor";
+
 export default function General() {
-	return <div>General</div>;
+	return (
+		<div>
+			General
+			<Editor />
+		</div>
+	);
 }
