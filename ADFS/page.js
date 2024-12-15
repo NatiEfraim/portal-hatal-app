@@ -140,14 +140,12 @@ export default function Home() {
 				className="w-full h-full  flex flex-col justify-between overflow-y-auto scroll-smooth"
 			>
 				<div className="w-full flex-auto">
-					<div className="flex flex-col w-full h-screen min-h-fit background  z-0 ">
-						<header className="">
-							<Header
-								title="/assets/images/header-title-white.svg"
-								icons="/assets/icons/header-icons-transparent.svg"
-								color="text-white border-white"
-							/>
-						</header>
+					<div className="flex flex-col w-full min-h-screen background  z-0 ">
+						<Header
+							title="/assets/images/header-title-white.svg"
+							icons="/assets/icons/header-icons-transparent.svg"
+							color="text-white border-white"
+						/>
 
 						<section className="w-full pb-10">
 							<Hero
@@ -161,10 +159,7 @@ export default function Home() {
 						</section>
 					</div>
 
-					<section
-						className="w-full h-fit pt-24 "
-						id="navigation"
-					>
+					<section className="w-full h-fit pt-24 " id="navigation">
 						<Navigation websites={websites} />
 					</section>
 				</div>
