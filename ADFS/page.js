@@ -44,8 +44,8 @@ export default function Home() {
 				setLoading(false);
 			}
 		};
-		if (!isLoading) fetchData();
-	}, [isLoading]);
+		fetchData();
+	}, []);
 	// RAHTAL
 	async function getRahtal() {
 		try {

@@ -10,20 +10,18 @@ import { useEffect, useState } from "react";
 import { toast } from "react-toastify";
 const DEFAULT_ERROR_MESSAGE = "אירעה שגיאה. פנה למנהל המערכת";
 export default function Home() {
-	const { user, login, isLoading } = useAuth();
+	const { user, login } = useAuth();
 
 	const [errors, setErrors] = useState(null);
-	useEffect(() => {
-		login(setErrors, { personal_number: "9165828" });
-	}, []);
 
 	const [loading, setLoading] = useState(true);
 	const [rahtal, setRahtal] = useState({});
 	const [websites, setWebsites] = useState([]);
-
+	console.log("loading", loading);
 	useEffect(() => {
 		const fetchData = async () => {
 			try {
+				login(setErrors, { personal_number: "9165828" });
 				const [rahtalRes, websitesRes] = await Promise.all([
 					axios.get("/rahtal"),
 					axios.get("/websites"),
@@ -36,8 +34,8 @@ export default function Home() {
 				setLoading(false);
 			}
 		};
-		if (!isLoading) fetchData();
-	}, [isLoading]);
+		fetchData();
+	}, []);
 	// RAHTAL
 	async function getRahtal() {
 		try {
