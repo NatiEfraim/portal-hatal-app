@@ -31,6 +31,7 @@ export default function Error({ error, reset }) {
 						height={450}
 						alt="error image"
 						className="w-auto h-auto"
+						draggable={false}
 					/>
 					<h2 className="text-m">
 						אירעה שגיאה, לחץ על הכפתור כדי לרענן את הדף

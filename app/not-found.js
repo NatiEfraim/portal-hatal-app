@@ -19,6 +19,7 @@ export default function notFound() {
 						alt="notFound image"
 						className="w-auto h-auto "
 						priority
+						draggable={false}
 					/>
 					<span className="text-slg opacity-60 ">העמוד לא קיים</span>
 				</div>

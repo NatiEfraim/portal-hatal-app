@@ -9,6 +9,7 @@ import Loader from "@components/ui/Loader";
 import { useEffect, useState } from "react";
 import { toast } from "react-toastify";
 const DEFAULT_ERROR_MESSAGE = "אירעה שגיאה. פנה למנהל המערכת";
+
 export default function Home() {
 	const { user, login } = useAuth();
 
@@ -17,7 +18,7 @@ export default function Home() {
 	const [loading, setLoading] = useState(true);
 	const [rahtal, setRahtal] = useState({});
 	const [websites, setWebsites] = useState([]);
-	console.log("loading", loading);
+
 	useEffect(() => {
 		const fetchData = async () => {
 			try {
@@ -121,10 +122,10 @@ export default function Home() {
 			setLoading(false);
 		}
 	}
-
+	const loader = loading ? <Loader errors={errors} /> : null;
 	return (
 		<>
-			{loading && <Loader errors={errors} />}
+			{loader}
 			<div
 				id="page"
 				className="w-full h-full  flex flex-col justify-between overflow-y-auto scroll-smooth"

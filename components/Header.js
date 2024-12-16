@@ -12,15 +12,13 @@ export default function Header({ title, icons, color }) {
 		>
 			<div className="flex flex-col items-center screenS:items-start whitespace-nowrap shrink-0">
 				<Image
-					width={180}
-					height={37}
+					width={274}
+					height={68}
 					alt="header title image"
 					src={title}
-					className="w-[180px] h-[37px]  "
+					className="w-[274px] h-[68px]  "
+					draggable={false}
 				/>
-				<p className="text-base  hidden screenXS:block ">
-					עליונות טכנולוגית - Hatal Inside
-				</p>
 			</div>
 			<div className="hidden shrink-0  screenS:flex">
 				<Image
@@ -31,6 +29,7 @@ export default function Header({ title, icons, color }) {
 					quality={100}
 					priority
 					className="w-[234px] h-[50px]"
+					draggable={false}
 				/>
 			</div>
 		</div>
