@@ -5,7 +5,7 @@ import { initialEditorData } from "@utils/data";
 
 export default function General() {
 	const [text, setText] = useState(initialEditorData);
-	console.log(text);
+	console.log("text", text);
 
 	const hasChanges = false;
 	return (

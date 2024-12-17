@@ -20,3 +20,7 @@ p.is-editor-empty:first-child::before {
 		color: #2884f4;
 	}
 }
+.character-count.character-count--warning,
+.character-count--warning svg {
+	color: #de1e1e !important;
+}
