@@ -24,7 +24,7 @@ export default function CharCounter({ editor, limit }) {
 				/>
 				<circle r="6" cx="10" cy="10" fill="white" />
 			</svg>
-			<span className="text-base">
+			<span className="text-base font-medium">
 				{editor?.storage?.characterCount.characters()} / {limit} תווים
 			</span>
 		</div>
