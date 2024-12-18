@@ -18,6 +18,7 @@ export default function Header({ title, icons, color }) {
 					src={title}
 					className="w-[274px] h-[68px]  "
 					draggable={false}
+					priority
 				/>
 			</div>
 			<div className="hidden shrink-0  screenS:flex">

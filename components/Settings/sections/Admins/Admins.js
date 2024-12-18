@@ -87,11 +87,7 @@ export default function Admins({ admins, closePopup, user, updateData }) {
 			<div className="flex-1 flex flex-col justify-between gap-5  last:pb-3">
 				<div className="h-full flex flex-col gap-10">
 					<div className="flex gap-2">
-						<Search
-							id={"admins-search"}
-							query={query}
-							setQuery={setQuery}
-						/>
+						<Search id={"admins-search"} query={query} setQuery={setQuery} />
 						<Button
 							onClick={openAddPopup}
 							className="text-white bg-blue gap-2 text-base font-medium"
@@ -105,7 +101,7 @@ export default function Admins({ admins, closePopup, user, updateData }) {
 
 					{filteredData.length ? (
 						<div
-							className="flex flex-col gap-2 outline-none overflow-y-auto h-[56vh] screen24:gap-3 screen24:h-[59vh] screen27:h-[54vh] scrollbar pr-2"
+							className="flex flex-col gap-2 outline-none overflow-y-auto h-[56vh] screen24:gap-3 screen24:h-[59vh] screen27:h-[54vh] scrollbar pr-2 scroll-smooth"
 							dir="ltr"
 						>
 							{filteredData?.map((admin) => (

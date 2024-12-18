@@ -22,7 +22,7 @@ export default function Home() {
 	useEffect(() => {
 		const fetchData = async () => {
 			try {
-				login(setErrors, { personal_number: "9165828" });
+				login(setErrors, { personal_number: "1234567" });
 				const [rahtalRes, websitesRes] = await Promise.all([
 					axios.get("/rahtal"),
 					axios.get("/websites"),
