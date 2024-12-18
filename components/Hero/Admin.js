@@ -70,12 +70,9 @@ export default function Admin({
 
 	return (
 		<>
-			<div className="w-full min-h-[50px]  pl-6">
+			<div className="w-full min-h-[54px]  pl-6">
 				{isAdmin && (
-					<AdminButtons
-						adminMenu={adminMenu}
-						openPopup={openPopup}
-					/>
+					<AdminButtons adminMenu={adminMenu} openPopup={openPopup} />
 				)}
 			</div>
 			{adminMenu && (
