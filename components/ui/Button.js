@@ -10,7 +10,7 @@ export default function Button({ children, className, ...rest }) {
 				className
 			)}
 		>
-			<span className="absolute w-full h-full top-0 left-0 bg-black opacity-0 z-10  transition-opacity duration-300 group-hover:opacity-10 " />
+			<span className="absolute w-full h-full top-0 left-0 bg-black opacity-0 z-10  transition-opacity duration-300 group-hover:opacity-10  " />
 			{children}
 		</button>
 	);

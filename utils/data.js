@@ -19,8 +19,15 @@ export const initialWebsiteData = {
 export const initialEditorData = {
 	content: [
 		{
-			type: "paragraph",
-			content: [{ type: "text", text: "ייעוד החטיבה הטכנולוגית" }],
+			type: "heading",
+			attrs: { level: 1 },
+			content: [
+				{
+					type: "text",
+					text: "ייעוד החטיבה הטכנולוגית",
+					marks: [{ type: "bold" }],
+				},
+			],
 		},
 		{
 			type: "paragraph",
@@ -32,8 +39,15 @@ export const initialEditorData = {
 			],
 		},
 		{
-			type: "paragraph",
-			content: [{ type: "text", text: "עליונות טכנולוגית בשדה הקרב " }],
+			type: "heading",
+			attrs: { level: 2 },
+			content: [
+				{
+					type: "text",
+					text: "עליונות טכנולוגית בשדה הקרב ",
+					marks: [{ type: "textStyle", attrs: { color: "#71B1FF" } }],
+				},
+			],
 		},
 		{
 			type: "paragraph",

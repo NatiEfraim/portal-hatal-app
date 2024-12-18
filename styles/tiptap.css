@@ -1,3 +1,6 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
 .tiptap {
 	height: 100% !important;
 }
@@ -23,4 +26,23 @@ p.is-editor-empty:first-child::before {
 .character-count.character-count--warning,
 .character-count--warning svg {
 	color: #de1e1e !important;
+}
+.is-active {
+	@apply bg-white bg-opacity-30 shadow-md;
+}
+h1 {
+	font-size: 64px;
+}
+
+h2 {
+	font-size: 40px;
+}
+
+h3 {
+	font-size: 28px;
+}
+
+option {
+	background-color: white;
+	color: #2884f4;
 }
