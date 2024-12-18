@@ -23,7 +23,7 @@ const Editor = ({ text, setText }) => {
 		editorProps: {
 			attributes: {
 				class:
-					"prose prose-sm sm:prose lg:prose-lg xl:prose-2xl  focus:outline-none p-2 text-[24px]",
+					"prose prose-sm sm:prose lg:prose-lg xl:prose-2xl  focus:outline-none p-2  text-[24px]",
 			},
 		},
 
@@ -53,8 +53,14 @@ const Editor = ({ text, setText }) => {
 	return (
 		<div className="flex-1 flex flex-col ">
 			<Menu editor={editor} />
-			<div className="h-full relative border-r border-l border-b rounded-b-lg flex flex-col justify-between overflow-auto scrollbar ">
-				<EditorContent editor={editor} className="h-full pb-5" />
+			<div
+				className="h-full relative border-r border-l border-b rounded-b-lg flex flex-col justify-between pr-1"
+				onClick={() => editor.chain().focus()}
+			>
+				<EditorContent
+					editor={editor}
+					className="editor overflow-auto scrollbar pr-1"
+				/>
 				<CharCounter editor={editor} limit={limit} />
 			</div>
 		</div>
