@@ -4,7 +4,7 @@ import ColorSelector from "./ColorSelector";
 
 export default function Menu({ editor }) {
 	return (
-		<div className="bg-blue text-white rounded-t-lg py-1 px-4 flex h-fit gap-3">
+		<div className="bg-blue border-r border-l border-blue text-white rounded-t-lg py-1 px-4 flex h-fit gap-3">
 			<div className="flex gap-3">
 				{/* UNDO */}
 				<Button
