@@ -128,7 +128,7 @@ export default function Home() {
 			{loader}
 			<div
 				id="page"
-				className="w-full h-full  flex flex-col justify-between overflow-y-auto scroll-smooth"
+				className="w-full h-full  flex flex-col justify-between overflow-y-auto scroll-smooth overscroll-contain"
 			>
 				<div className="w-full flex-auto">
 					<div className="flex flex-col w-full min-h-screen background  z-0 ">

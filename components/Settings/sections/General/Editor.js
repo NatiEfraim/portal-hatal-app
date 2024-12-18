@@ -59,7 +59,7 @@ const Editor = ({ text, setText }) => {
 			>
 				<EditorContent
 					editor={editor}
-					className="editor overflow-auto scrollbar pr-1"
+					className="editor overflow-auto overscroll-contain scrollbar pr-1"
 				/>
 				<CharCounter editor={editor} limit={limit} />
 			</div>

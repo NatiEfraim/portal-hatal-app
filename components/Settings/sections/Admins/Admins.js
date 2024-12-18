@@ -101,7 +101,7 @@ export default function Admins({ admins, closePopup, user, updateData }) {
 
 					{filteredData.length ? (
 						<div
-							className="flex flex-col gap-2 outline-none overflow-y-auto h-[56vh] screen24:gap-3 screen24:h-[59vh] screen27:h-[54vh] scrollbar pr-2 scroll-smooth"
+							className="flex flex-col gap-2 outline-none overflow-y-auto overscroll-contain h-[56vh] screen24:gap-3 screen24:h-[59vh] screen27:h-[54vh] scrollbar pr-2 scroll-smooth"
 							dir="ltr"
 						>
 							{filteredData?.map((admin) => (
