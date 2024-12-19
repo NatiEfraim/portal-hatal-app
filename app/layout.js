@@ -2,16 +2,13 @@ import "@styles/globals.css";
 import { Bounce, ToastContainer } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
 export const metadata = {
-	title: "Portal Hatal",
+	title: "פורטל חט״ל",
 	description: "A navigation portal for all things Hatal",
 };
 
 export default function RootLayout({ children }) {
 	return (
-		<html
-			lang="he"
-			dir="rtl"
-		>
+		<html lang="he" dir="rtl">
 			<body className="antialiased">
 				<ToastContainer
 					className="!font-main text-base"
