@@ -7,6 +7,7 @@ export function middleware(request) {
 	if (url.pathname === "/unsupported.html") {
 		return NextResponse.next();
 	}
+	console.log(userAgent(request));
 	// if browser parsing failed redirect to unsupported
 	if (!browser?.name || !browser?.major) {
 		console.warn(

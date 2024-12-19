@@ -77,7 +77,8 @@ export default function Hero({
 						draggable={false}
 						src={rahtal?.image}
 						fallBack={"/assets/images/placeholders/hero-placeholder.svg"}
-						className="hero__image-clamp  shrink-0 shadow-hero rounded-lg w-fit object-contain"
+						className="hero__image-clamp w-fit h-auto shrink-0 shadow-hero rounded-lg  object-contain"
+						priority
 					/>
 
 					<div className="w-full h-fit flex flex-col text-center items-center justify-center  ">
