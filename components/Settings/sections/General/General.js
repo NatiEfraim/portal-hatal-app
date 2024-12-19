@@ -5,8 +5,20 @@ import { initialEditorData } from "@utils/data";
 
 export default function General({ general, updateData, closePopup }) {
 	const [text, setText] = useState(general);
+	console.log("props", closePopup);
 
 	const hasChanges = JSON.stringify(text) !== JSON.stringify(general);
+
+	async function primaryAction() {
+		await updateData(text);
+	}
+	function secondaryAction() {
+		if (!hasChanges) {
+			closePopup();
+		} else {
+			setText(general);
+		}
+	}
 	return (
 		<div className="flex-1 flex flex-col justify-between gap-5  last:pb-3">
 			<div className="w-full h-full flex flex-col gap-4">
@@ -19,14 +31,14 @@ export default function General({ general, updateData, closePopup }) {
 						ללבן בעת שמירת השינויים.
 					</p>
 				</div>
-				<Editor text={text} setText={setText} />
+				<Editor key={JSON.stringify(text)} text={text} setText={setText} />
 			</div>
 			<SettingsActions
 				isDisabled={!hasChanges}
 				primaryText="שמור שינויים"
 				secondaryText={hasChanges ? "ביטול" : "סגור"}
-				// primaryAction={primaryAction}
-				// secondaryAction={secondaryAction}
+				primaryAction={primaryAction}
+				secondaryAction={secondaryAction}
 			/>
 		</div>
 	);

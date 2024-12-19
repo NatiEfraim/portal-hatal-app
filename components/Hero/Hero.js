@@ -10,6 +10,8 @@ import Text from "@tiptap/extension-text";
 import Paragraph from "@tiptap/extension-paragraph";
 import Document from "@tiptap/extension-document";
 import Bold from "@tiptap/extension-bold";
+import { Color } from "@tiptap/extension-color";
+import TextStyle from "@tiptap/extension-text-style";
 export default function Hero({
 	user,
 	general,
@@ -44,6 +46,8 @@ export default function Hero({
 										Text,
 										Bold,
 										Heading,
+										TextStyle,
+										Color,
 									]),
 								}}
 							/>
