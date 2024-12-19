@@ -46,6 +46,7 @@ const Editor = ({ text, setText }) => {
 			Color,
 		],
 	});
+
 	if (!editor) {
 		return null;
 	}
