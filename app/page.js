@@ -151,10 +151,10 @@ export default function Home() {
 			setLoading(false);
 		}
 	}
-	const loader = loading ? <Loader errors={errors} /> : null;
+
 	return (
 		<>
-			{loader}
+			{loading && <Loader errors={errors} />}
 			<div
 				id="page"
 				className="w-full h-full  flex flex-col justify-between overflow-y-auto scroll-smooth overscroll-contain"

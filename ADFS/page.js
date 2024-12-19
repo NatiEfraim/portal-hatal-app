@@ -11,7 +11,7 @@ import { toast } from "react-toastify";
 import { DEFAULT_ERROR_MESSAGE } from "@utils/data";
 
 export default function Home() {
-	const { user, login, isLoading } = useAuth();
+	const { user, login } = useAuth();
 	const [token, setToken] = useState("");
 	const [errors, setErrors] = useState(null);
 	useEffect(() => {
@@ -26,16 +26,20 @@ export default function Home() {
 	}, [token, login]);
 
 	const [loading, setLoading] = useState(true);
+	const [general, setGeneral] = useState({});
 	const [rahtal, setRahtal] = useState({});
 	const [websites, setWebsites] = useState([]);
 
 	useEffect(() => {
 		const fetchData = async () => {
 			try {
-				const [rahtalRes, websitesRes] = await Promise.all([
+				const [generalRes, rahtalRes, websitesRes] = await Promise.all([
+					axios.get("/general"),
 					axios.get("/rahtal"),
 					axios.get("/websites"),
 				]);
+
+				setGeneral(generalRes?.data ?? {});
 				setRahtal(rahtalRes?.data?.data ?? {});
 				setWebsites(websitesRes?.data?.data ?? []);
 			} catch (error) {
@@ -46,6 +50,31 @@ export default function Home() {
 		};
 		fetchData();
 	}, []);
+
+	// GENERAL
+	async function getGeneral() {
+		try {
+			const response = await axios.get("/general");
+
+			setGeneral(response?.data ?? {});
+		} catch (error) {
+			toast.error(error?.response?.data?.message ?? DEFAULT_ERROR_MESSAGE);
+		}
+	}
+	async function updateGeneral(data) {
+		try {
+			setLoading(true);
+			const response = await axios.put("/general", data);
+			await getGeneral();
+
+			toast.success(response?.data?.message ?? DEFAULT_ERROR_MESSAGE);
+		} catch (error) {
+			toast.error(error?.response?.data?.message ?? DEFAULT_ERROR_MESSAGE);
+		} finally {
+			setLoading(false);
+		}
+	}
+
 	// RAHTAL
 	async function getRahtal() {
 		try {
@@ -150,8 +179,10 @@ export default function Home() {
 						<section className="w-full pb-10">
 							<Hero
 								user={user}
+								general={general}
 								rahtal={rahtal}
 								websites={websites}
+								updateGeneral={updateGeneral}
 								updateRahtal={updateRahtal}
 								updateWebsites={updateWebsites}
 								setLoading={setLoading}
@@ -159,7 +190,7 @@ export default function Home() {
 						</section>
 					</div>
 
-					<section className="w-full h-fit pt-24 " id="navigation">
+					<section className="w-full h-fit pt-24 ">
 						<Navigation websites={websites} />
 					</section>
 				</div>
