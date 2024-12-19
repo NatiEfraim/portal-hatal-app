@@ -16,6 +16,7 @@ export default function Home() {
 	const [errors, setErrors] = useState(null);
 
 	const [loading, setLoading] = useState(true);
+	const [general, setGeneral] = useState({});
 	const [rahtal, setRahtal] = useState({});
 	const [websites, setWebsites] = useState([]);
 
@@ -23,10 +24,13 @@ export default function Home() {
 		const fetchData = async () => {
 			try {
 				login(setErrors, { personal_number: "99804761" });
-				const [rahtalRes, websitesRes] = await Promise.all([
+				const [generalRes, rahtalRes, websitesRes] = await Promise.all([
+					axios.get("/general"),
 					axios.get("/rahtal"),
 					axios.get("/websites"),
 				]);
+
+				setGeneral(generalRes?.data ?? {});
 				setRahtal(rahtalRes?.data?.data ?? {});
 				setWebsites(websitesRes?.data?.data ?? []);
 			} catch (error) {
@@ -37,6 +41,31 @@ export default function Home() {
 		};
 		fetchData();
 	}, []);
+
+	// GENERAL
+	async function getGeneral() {
+		try {
+			const response = await axios.get("/general");
+
+			setGeneral(response?.data ?? {});
+		} catch (error) {
+			toast.error(error?.response?.data?.message ?? DEFAULT_ERROR_MESSAGE);
+		}
+	}
+	async function updateGeneral(data) {
+		try {
+			setLoading(true);
+			const response = await axios.put("/general", data);
+			await getGeneral();
+
+			toast.success(response?.data?.message ?? DEFAULT_ERROR_MESSAGE);
+		} catch (error) {
+			toast.error(error?.response?.data?.message ?? DEFAULT_ERROR_MESSAGE);
+		} finally {
+			setLoading(false);
+		}
+	}
+
 	// RAHTAL
 	async function getRahtal() {
 		try {
@@ -141,8 +170,10 @@ export default function Home() {
 						<section className="w-full pb-10">
 							<Hero
 								user={user}
+								general={general}
 								rahtal={rahtal}
 								websites={websites}
+								updateGeneral={updateGeneral}
 								updateRahtal={updateRahtal}
 								updateWebsites={updateWebsites}
 								setLoading={setLoading}

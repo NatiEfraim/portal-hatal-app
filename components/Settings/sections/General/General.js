@@ -4,8 +4,7 @@ import { useState } from "react";
 import { initialEditorData } from "@utils/data";
 
 export default function General({ general, updateData, closePopup }) {
-	const [text, setText] = useState(initialEditorData);
-	console.log("text", text);
+	const [text, setText] = useState(general);
 
 	const hasChanges = JSON.stringify(text) !== JSON.stringify(general);
 	return (

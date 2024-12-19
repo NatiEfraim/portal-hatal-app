@@ -49,15 +49,18 @@ p.is-editor-empty:first-child::before {
 	@apply bg-white bg-opacity-30 shadow-md;
 }
 h1 {
-	font-size: 64px;
+	font-size: 4rem;
 }
 
 h2 {
-	font-size: 40px;
+	font-size: 2.5rem;
 }
 
 h3 {
-	font-size: 28px;
+	font-size: 1.75rem;
+}
+p {
+	font-size: 1.5rem;
 }
 
 option {

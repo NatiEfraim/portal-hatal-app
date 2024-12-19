@@ -15,9 +15,11 @@ import General from "./sections/General/General";
 
 export default function Settings({
 	user,
+	general,
 	rahtal,
 	admins,
 	websites,
+	updateGeneral,
 	updateRahtal,
 	updateAdmins,
 	updateWebsites,
@@ -34,8 +36,8 @@ export default function Settings({
 			icon: <Quote className="w-6 h-6 " />,
 			page: General,
 			nameId: "general",
-			// data: rahtal,
-			// updateData: updateRahtal,
+			data: general,
+			updateData: updateGeneral,
 		},
 		{
 			id: 2,

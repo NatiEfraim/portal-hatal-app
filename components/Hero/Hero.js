@@ -1,12 +1,21 @@
+"use client";
 import Image from "next/image";
 import Admin from "./Admin";
 import Link from "next/link";
 import ImageWithFallback from "@components/ui/ImageWithFallback";
-
+import { generateHTML } from "@tiptap/core";
+import "@styles/tiptap.css";
+import Heading from "@tiptap/extension-heading";
+import Text from "@tiptap/extension-text";
+import Paragraph from "@tiptap/extension-paragraph";
+import Document from "@tiptap/extension-document";
+import Bold from "@tiptap/extension-bold";
 export default function Hero({
 	user,
+	general,
 	rahtal,
 	websites,
+	updateGeneral,
 	updateRahtal,
 	updateWebsites,
 	setLoading,
@@ -15,35 +24,30 @@ export default function Hero({
 		<div className="w-full h-full flex flex-col text-white pt-6 hero__gap-clamp  screenS:gap-14 ">
 			<Admin
 				user={user}
+				general={general}
 				rahtal={rahtal}
 				websites={websites}
+				updateGeneral={updateGeneral}
 				updateRahtal={updateRahtal}
 				updateWebsites={updateWebsites}
 				setLoading={setLoading}
 			/>
 			<div className="hero__sides-clamp  flex justify-between  h-full screenFold:h-auto ">
 				<div className="flex flex-col screenFold:justify-between gap-10 screenFold:gap-5 screenFold:w-[63%]">
-					<div className="flex flex-col gap-2 ">
-						<div>
-							<h1 className=" lg__2xl-clamp font-bold whitespace-normal screenFold:whitespace-nowrap  ">
-								ייעוד החטיבה הטכנולוגית
-							</h1>
-
-							<p className=" base__m-clamp text-shadow ">
-								להוות גוף טכנולוגי היוזם, מפתח ומאשר אמל״ח רב מימדי לכוחות היבשה
-								בהתאם לצרכים המבצעיים ואחראי על מוכנות ואורך נשימה של משקי היבשה
-								לשם יצירת
-							</p>
-						</div>
-						<div>
-							<h2 className="text-lightBlue ml__lg-clamp font-semibold whitespace-normal screenFold:whitespace-nowrap">
-								עליונות טכנולוגית בשדה הקרב
-							</h2>
-							<p className="base__m-clamp text-shadow">
-								להוות גוף טכנולוגי ורגולטור למערכות מידע, DATA SCIENCE ובינה
-								מלאכותית באט״ל ובזרוע היבשה.
-							</p>
-						</div>
+					<div className="flex flex-col gap-2 min-h-[300px] w-full">
+						{general?.content && (
+							<div
+								dangerouslySetInnerHTML={{
+									__html: generateHTML(general, [
+										Document,
+										Paragraph,
+										Text,
+										Bold,
+										Heading,
+									]),
+								}}
+							/>
+						)}
 					</div>
 					<div className=" flex justify-start items-center ">
 						<Link
