@@ -7,8 +7,17 @@ export function middleware(request) {
 	if (url.pathname === "/unsupported.html") {
 		return NextResponse.next();
 	}
+	// if browser parsing failed redirect to unsupported
+	if (!browser?.name || !browser?.major) {
+		console.warn(
+			"User-Agent parsing failed:",
+			request.headers.get("user-agent")
+		);
+		url.pathname = "/unsupported.html";
+		return NextResponse.redirect(url);
+	}
 
-	if (browser?.name === "Chrome" && browser?.major < 91) {
+	if (browser?.name === "Chrome" && Number(browser?.major) < 91) {
 		url.pathname = "/unsupported.html";
 		return NextResponse.redirect(url);
 	}
