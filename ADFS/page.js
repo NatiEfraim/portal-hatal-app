@@ -16,14 +16,14 @@ export default function Home() {
 	const [errors, setErrors] = useState(null);
 	useEffect(() => {
 		// In case middleware doesn't work on secret
-		// 	console.log("userAgent", navigator.userAgent);
+		console.log("userAgent", navigator.userAgent);
 
-		// 	const isChrome =
-		// 		/Chrome/.test(navigator.userAgent) && !/Edg/.test(navigator.userAgent);
-		// 	console.log("isChrome", isChrome);
+		const isChrome =
+			/Chrome/.test(navigator.userAgent) && !/Edg/.test(navigator.userAgent);
+		console.log("isChrome", isChrome);
 
-		// 	const chromeVersion = navigator.userAgent.match(/Chrome\/(\d+)/)?.[1];
-		// 	console.log("version", chromeVersion);
+		const chromeVersion = navigator.userAgent.match(/Chrome\/(\d+)/)?.[1];
+		console.log("version", chromeVersion);
 		// 	if (isChrome && chromeVersion < 91) window.location = "/unsupported.html";
 		window.addEventListener("message", (event) => {
 			setToken(event.data);
