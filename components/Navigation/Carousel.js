@@ -51,16 +51,7 @@ export default function Carousel({ websites, query, setQuery }) {
 
 	const content = websites?.map((website) => (
 		<SwiperSlide key={website?.uuid}>
-			{({ isActive, isNext, isPrev, isVisible }) => (
-				<Slide
-					{...website}
-					className={clsx("", {
-						"opacity-100": isActive,
-						"opacity-80": isNext || isPrev,
-						"opacity-60 ": !isActive && !isNext && !isPrev,
-					})}
-				/>
-			)}
+			<Slide {...website} />
 		</SwiperSlide>
 	));
 
@@ -90,7 +81,7 @@ export default function Carousel({ websites, query, setQuery }) {
 						rotate: 0,
 						stretch: 0,
 						depth: 100,
-						modifier: 2,
+						modifier: 1.5,
 						slideShadows: false,
 					}}
 					pagination={{

@@ -29,6 +29,19 @@
 	width: fit-content;
 	height: fit-content;
 }
+.swiper-slide {
+	opacity: 0.6; /* Default opacity */
+	transition: opacity 0.3s ease;
+}
+
+.swiper-slide.swiper-slide-active {
+	opacity: 1; /* Full opacity for active slide */
+}
+
+.swiper-slide.swiper-slide-next,
+.swiper-slide.swiper-slide-prev {
+	opacity: 0.8; /* Higher opacity for next/prev slides */
+}
 .swiper-pagination-bullets {
 	white-space: nowrap !important;
 	width: fit-content !important;
