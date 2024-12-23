@@ -28,10 +28,7 @@
 	visibility: hidden;
 	width: fit-content;
 	height: fit-content;
-}
-.swiper-slide {
-	opacity: 0.6; /* Default opacity */
-	transition: opacity 0.3s ease;
+	opacity: 0.6;
 }
 
 .swiper-slide.swiper-slide-active {
