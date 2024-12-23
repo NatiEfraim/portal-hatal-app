@@ -70,16 +70,18 @@ export default function Hero({
 					</div>
 				</div>
 				<div className="hidden   items-center justify-center gap-6 shrink-0 screenFold:flex screenFold:flex-col ">
-					<ImageWithFallback
-						alt="rahtal hero image"
-						width={400}
-						height={477}
-						draggable={false}
-						src={rahtal?.image}
-						fallBack={"/assets/images/placeholders/hero-placeholder.svg"}
-						className="hero__image-clamp w-fit h-auto shrink-0 shadow-hero rounded-lg  object-contain"
-						priority
-					/>
+					<div className="hero__image-clamp  flex items-center justify-center bg-transparent   ">
+						<ImageWithFallback
+							alt="rahtal hero image"
+							width={400}
+							height={477}
+							draggable={false}
+							src={rahtal?.image}
+							fallBack={"/assets/images/placeholders/hero-placeholder.svg"}
+							className=" w-fit h-fit  max-h-[477px] shrink-0 shadow-hero rounded-lg "
+							priority
+						/>
+					</div>
 
 					<div className="w-full h-fit flex flex-col text-center items-center justify-center  ">
 						<h3 className="text-ml font-semibold text-shadow max-w-[24ch] break-words text-center min-h-[1lh] ">

@@ -112,16 +112,17 @@ export default function Rahtal({ rahtal, updateData, closePopup }) {
 								400x477 מידות המסגרת הן{" "}
 							</span>
 						</div>
-
-						<ImageWithFallback
-							alt="rahtal settings image"
-							width={350}
-							height={350}
-							draggable={false}
-							src={data?.image}
-							fallBack={"/assets/images/placeholders/general-placeholder.svg"}
-							className="max-w-[350px] max-h-[350px] screen27:max-h-[477px]  !shrink-0 rounded-lg object-contain  "
-						/>
+						<div className="w-[350px] h-[350px] flex items-center justify-center rounded-lg">
+							<ImageWithFallback
+								alt="rahtal settings image"
+								width={350}
+								height={350}
+								draggable={false}
+								src={data?.image}
+								fallBack={"/assets/images/placeholders/general-placeholder.svg"}
+								className="w-auto h-auto max-h-[350px] !shrink-0 rounded-lg   "
+							/>
+						</div>
 					</div>
 					<ImageButtons
 						fileInputRef={fileInputRef}
