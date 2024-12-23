@@ -16,6 +16,7 @@ body {
 	margin: 0;
 	padding: 0;
 	font-family: "IBM Plex Sans Hebrew", sans-serif;
+	scroll-behavior: smooth;
 }
 
 *,
@@ -141,10 +142,14 @@ xl 48 - 68
 I increase from 21inch to 27inch by 1.4
 */
 /* section clamps */
-.hero__image-clamp {
+.hero__image-container-clamp {
 	width: clamp(25rem, 6.25rem + 15.625vw, 31.25rem);
 	height: clamp(29.8125rem, 11.0625rem + 15.625vw, 36.0625rem);
 }
+.hero__image-clamp {
+	max-height: clamp(29.8125rem, 11.0625rem + 15.625vw, 36.0625rem);
+}
+
 .hero__gap-clamp {
 	gap: clamp(0.5rem, -2.37rem + 15.3vw, 3.5rem);
 }

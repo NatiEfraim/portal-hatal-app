@@ -12,6 +12,7 @@ import Document from "@tiptap/extension-document";
 import Bold from "@tiptap/extension-bold";
 import { Color } from "@tiptap/extension-color";
 import TextStyle from "@tiptap/extension-text-style";
+import { smoothScrollTo } from "@utils/hooks";
 export default function Hero({
 	user,
 	general,
@@ -57,6 +58,13 @@ export default function Hero({
 						<Link
 							href="#navigation"
 							className="flex items-center justify-center text-center font-main  rounded-lg  disabled:opacity-30 disabled:cursor-not-allowed  cursor-pointer focus-visible:outline-lightBlue outline-offset-1  outline-none bg-blue font-medium base__m-clamp screenXS:py-3 screenXS:px-6 px-4 py-2 gap-2 hover:brightness-90 transition duration-500 ease "
+							onClick={(e) => {
+								e.preventDefault();
+								document.querySelector("#navigation").scrollIntoView({
+									behavior: "smooth",
+									block: "center",
+								});
+							}}
 						>
 							אתרים וקישורים שימושיים
 							<Image
@@ -70,7 +78,7 @@ export default function Hero({
 					</div>
 				</div>
 				<div className="hidden   items-center justify-center gap-6 shrink-0 screenFold:flex screenFold:flex-col ">
-					<div className="hero__image-clamp  flex items-center justify-center bg-transparent   ">
+					<div className="hero__image-container-clamp  flex items-center justify-center bg-transparent   ">
 						<ImageWithFallback
 							alt="rahtal hero image"
 							width={400}
@@ -78,7 +86,7 @@ export default function Hero({
 							draggable={false}
 							src={rahtal?.image}
 							fallBack={"/assets/images/placeholders/hero-placeholder.svg"}
-							className=" w-fit h-fit  max-h-[477px] shrink-0 shadow-hero rounded-lg "
+							className="w-auto h-auto hero__image-clamp  shrink-0 shadow-hero rounded-lg "
 							priority
 						/>
 					</div>
