@@ -5,17 +5,14 @@ export function middleware(request) {
 	const { browser } = userAgent(request);
 
 	if (url.pathname === "/unsupported.html") {
+		if (
+			browser?.name !== "Chrome" ||
+			(browser?.name === "Chrome" && Number(browser?.major) >= 91)
+		) {
+			url.pathname = "/";
+			return NextResponse.redirect(url);
+		}
 		return NextResponse.next();
-	}
-	console.log(userAgent(request));
-	// if browser parsing failed redirect to unsupported
-	if (!browser?.name || !browser?.major) {
-		console.warn(
-			"User-Agent parsing failed:",
-			request.headers.get("user-agent")
-		);
-		url.pathname = "/unsupported.html";
-		return NextResponse.redirect(url);
 	}
 
 	if (browser?.name === "Chrome" && Number(browser?.major) < 91) {
