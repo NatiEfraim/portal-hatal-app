@@ -55,7 +55,7 @@ const Editor = ({ text, setText }) => {
 		<div className="flex-1 flex flex-col ">
 			<Menu editor={editor} />
 			<div
-				className="h-full relative border-r border-l border-b rounded-b-lg flex flex-col justify-between pr-1"
+				className="h-full relative focus-within:border-lightBlue border-r border-l border-b rounded-b-lg flex flex-col justify-between pr-1"
 				onClick={() => editor.chain().focus()}
 			>
 				<EditorContent
