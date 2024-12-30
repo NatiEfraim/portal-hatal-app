@@ -18,7 +18,7 @@ export default function General({ general, updateData, closePopup }) {
 					<h2 className="text-lightGray w-fit text-base">
 						עריכת מלל העמוד הראשי
 					</h2>
-					<p className="w-fit text-blue">
+					<p className="w-fit text-blue text-sm">
 						ניתן לבחור צבעים מבין רשימת הצבעים, צבע לבן יופיע שחור בעריכה וישתנה
 						ללבן בעת שמירת השינויים.
 					</p>
