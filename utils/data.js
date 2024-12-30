@@ -34,11 +34,11 @@ export const initialHeaderData = {
 			position: 3,
 			uuid: "e04db92d-8f6e-44fc-be68-b8468d79815b",
 		},
-		{
-			image: "zroa.svg",
-			position: 4,
-			uuid: "e04db92d-8f6e-44fc-be68-b8468d79816j",
-		},
+		// {
+		// 	image: "zroa.svg",
+		// 	position: 4,
+		// 	uuid: "e04db92d-8f6e-44fc-be68-b8468d79816j",
+		// },
 	],
 };
 

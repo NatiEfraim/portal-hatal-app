@@ -6,7 +6,7 @@ import Icons from "./Icons";
 
 export default function Header({ header, updateData, closePopup }) {
 	const [data, setData] = useState(initialHeaderData);
-
+	const limit = 4;
 	const hasChanges = JSON.stringify(data) !== JSON.stringify(header);
 
 	async function primaryAction() {
@@ -16,7 +16,15 @@ export default function Header({ header, updateData, closePopup }) {
 		const { value } = event.target;
 		setData((prevData) => ({ ...prevData, description: value }));
 	}
-	function handleAdd() {}
+	function handleAdd() {
+		if (data?.images.length === limit) console.log("dookie");
+	}
+	function handleDelete(uuid) {
+		setData((prevData) => ({
+			...prevData,
+			images: prevData?.images?.filter((image) => image?.uuid !== uuid),
+		}));
+	}
 	return (
 		<div className="flex-1 flex flex-col justify-between gap-5  last:pb-3">
 			<div className="w-full h-full flex flex-col gap-8">
@@ -47,11 +55,15 @@ export default function Header({ header, updateData, closePopup }) {
 					<div className="leading-tight flex flex-col">
 						<h2 className="text-lightGray w-fit text-base">סמלים</h2>
 						<p className="w-fit text-blue text-sm ">
-							בחירת הסמלים שיופיעו בשורת הכותרת. ניתן לבחור עד ארבעה סמלים
-							ובעזרת גרירה לשנות את הסדר.
+							בחירת הסמלים שיופיעו בשורת הכותרת. ניתן לבחור{" "}
+							<strong>עד ארבעה</strong> סמלים ובעזרת גרירה לשנות את הסדר.
 						</p>
 					</div>
-					<Icons data={data?.images} />
+					<Icons
+						data={data?.images}
+						handleDelete={handleDelete}
+						limit={limit}
+					/>
 				</div>
 			</div>
 			<SettingsActions
