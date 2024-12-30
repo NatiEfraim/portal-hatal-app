@@ -11,6 +11,7 @@ export default function Menu({ editor }) {
 					className="!py-1 !~px-1/2"
 					onClick={() => editor.chain().focus().undo().run()}
 					disabled={!editor.can().chain().focus().undo().run()}
+					tabIndex={-1}
 				>
 					<Undo />
 				</Button>
@@ -19,6 +20,7 @@ export default function Menu({ editor }) {
 					className="!py-1 !~px-1/2"
 					onClick={() => editor.chain().focus().redo().run()}
 					disabled={!editor.can().chain().focus().redo().run()}
+					tabIndex={-1}
 				>
 					<Redo />
 				</Button>
@@ -34,6 +36,7 @@ export default function Menu({ editor }) {
 						${editor.isFocused && editor.isActive("bold") ? "is-active" : ""}`}
 					onClick={() => editor.chain().focus().toggleBold().run()}
 					disabled={!editor.can().chain().focus().toggleBold().run()}
+					tabIndex={-1}
 				>
 					B
 				</Button>
@@ -46,6 +49,7 @@ export default function Menu({ editor }) {
 			>
 				<select
 					id="headings"
+					tabIndex={-1}
 					className={` bg-inherit text-base font-semibold focus:outline-none z-10 ${
 						editor.isActive("heading", { level: 1 }) ||
 						editor.isActive("heading", { level: 2 }) ||

@@ -9,6 +9,7 @@ export default function ColorSelector({ editor }) {
 	return (
 		<div className="relative">
 			<Button
+				tabIndex={-1}
 				className={clsx(" !p-1 w-fit h-full", {
 					"is-active": editor.isActive("textStyle"),
 				})}
