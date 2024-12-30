@@ -15,7 +15,7 @@ import CharCounter from "./CharCounter";
 import Menu from "./Menu";
 
 const Editor = ({ text, setText }) => {
-	const limit = 300;
+	const limit = 500;
 	const editor = useEditor({
 		content: text,
 		immediatelyRender: false,
