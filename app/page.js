@@ -12,18 +12,6 @@ const DEFAULT_ERROR_MESSAGE = "אירעה שגיאה. פנה למנהל המער
 
 export default function Home() {
 	const { user, login } = useAuth();
-	// In case middleware doesn't work on secret
-	// useEffect(() => {
-	// 	console.log("userAgent", navigator.userAgent);
-
-	// 	const isChrome =
-	// 		/Chrome/.test(navigator.userAgent) && !/Edg/.test(navigator.userAgent);
-	// 	console.log("isChrome", isChrome);
-
-	// 	const chromeVersion = navigator.userAgent.match(/Chrome\/(\d+)/)?.[1];
-	// 	console.log("version", chromeVersion);
-	// 	if (isChrome && chromeVersion < 91) window.location = "/unsupported.html";
-	// }, []);
 
 	const [errors, setErrors] = useState(null);
 
