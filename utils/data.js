@@ -16,50 +16,30 @@ export const initialWebsiteData = {
 	image: "",
 };
 
-export const initialEditorData = {
-	content: [
+export const initialHeaderData = {
+	description: "עליונות טכנולוגית - Portal Hatal",
+	images: [
 		{
-			type: "heading",
-			attrs: { level: 1 },
-			content: [
-				{
-					type: "text",
-					text: "ייעוד החטיבה הטכנולוגית",
-					marks: [{ type: "bold" }],
-				},
-			],
+			image: "hatal-inside.svg",
+			position: 1,
+			uuid: "e04db92d-8f6e-44fc-be68-b8468d79862g",
 		},
 		{
-			type: "paragraph",
-			content: [
-				{
-					type: "text",
-					text: "להוות גוף טכנולוגי היוזם, מפתח ומאשר אמל״ח רב מימדי לכוחות היבשה בהתאם לצרכים המבצעיים ואחראי על מוכנות ואורך נשימה של משקי היבשה לשם יצירת",
-				},
-			],
+			image: "hatal.svg",
+			position: 2,
+			uuid: "e04db92d-8f6e-44fc-be68-b8468d79855f",
 		},
 		{
-			type: "heading",
-			attrs: { level: 2 },
-			content: [
-				{
-					type: "text",
-					text: "עליונות טכנולוגית בשדה הקרב ",
-					marks: [{ type: "textStyle", attrs: { color: "#71B1FF" } }],
-				},
-			],
+			image: "atal.svg",
+			position: 3,
+			uuid: "e04db92d-8f6e-44fc-be68-b8468d79815b",
 		},
 		{
-			type: "paragraph",
-			content: [
-				{
-					type: "text",
-					text: "להוות גוף טכנולוגי ורגולטור למערכות מידע, DATA SCIENCE ובינה מלאכותית באט״ל ובזרוע היבשה.",
-				},
-			],
+			image: "zroa.svg",
+			position: 4,
+			uuid: "e04db92d-8f6e-44fc-be68-b8468d79816j",
 		},
 	],
-	type: "doc",
 };
 
 export async function getADFSUser(personalNumber) {
