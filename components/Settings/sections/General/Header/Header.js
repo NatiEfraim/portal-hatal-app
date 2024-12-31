@@ -15,7 +15,7 @@ export default function Header({ data, setData }) {
 	function handleDelete(uuid) {
 		setData((prevData) => ({
 			...prevData,
-			images: prevData?.images?.filter((image) => image?.uuid !== uuid),
+			icons: prevData?.icons?.filter((icon) => icon?.uuid !== uuid),
 		}));
 	}
 	return (
