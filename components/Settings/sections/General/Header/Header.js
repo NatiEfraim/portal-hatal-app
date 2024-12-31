@@ -9,8 +9,8 @@ export default function Header({ data, setData }) {
 		const { value } = event.target;
 		setData((prevData) => ({ ...prevData, description: value }));
 	}
-	function handleAdd() {
-		if (data?.images.length === limit) console.log("dookie");
+	function handleAdd(e) {
+		console.log(e);
 	}
 	function handleDelete(uuid) {
 		setData((prevData) => ({
@@ -52,7 +52,12 @@ export default function Header({ data, setData }) {
 							<strong>עד ארבעה</strong> סמלים ובעזרת גרירה לשנות את הסדר.
 						</p>
 					</div>
-					<Icons data={data?.icons} handleDelete={handleDelete} limit={limit} />
+					<Icons
+						data={data?.icons}
+						handleDelete={handleDelete}
+						handleAdd={handleAdd}
+						limit={limit}
+					/>
 				</div>
 			</div>
 		</div>

@@ -1,7 +1,7 @@
 import { Plus } from "lucide-react";
 import Icon from "./Icon";
 
-export default function Icons({ data, limit, handleDelete }) {
+export default function Icons({ data, limit, handleDelete, handleAdd }) {
 	console.log("data", data);
 
 	return (
@@ -21,7 +21,13 @@ export default function Icons({ data, limit, handleDelete }) {
 						className="bg-blue rounded-full cursor-pointer w-14 aspect-square flex items-center justify-center hover:brightness-90 "
 					>
 						<Plus className="text-white w-7 h-7" />
-						<input type="file" id="icon" name="icon" className="hidden" />
+						<input
+							type="file"
+							id="icon"
+							name="icon"
+							className="hidden"
+							onClick={(e) => handleAdd(e)}
+						/>
 					</label>
 				</div>
 			)}

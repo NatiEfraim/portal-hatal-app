@@ -9,7 +9,8 @@ export default function General({ general, updateData, closePopup }) {
 	const [data, setData] = useState(initialGeneralData);
 	console.log("data", data);
 
-	const hasChanges = JSON.stringify(data) !== JSON.stringify(general);
+	const hasChanges =
+		JSON.stringify(data) !== JSON.stringify(initialGeneralData);
 
 	async function primaryAction() {
 		await updateData(data);
