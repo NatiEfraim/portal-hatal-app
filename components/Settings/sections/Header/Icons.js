@@ -16,9 +16,9 @@ export default function Icons({ data, limit, handleDelete }) {
 			))}
 			{data.length !== limit && (
 				<div className="w-[6.25rem] aspect-square flex items-center justify-center">
-					<label htmlFor="icon">
+					<label htmlFor="icon" className="bg-blue rounded-full">
 						<Plus />
-						<input id="icon" name="icon" />
+						<input type="file" id="icon" name="icon" className="hidden" />
 					</label>
 				</div>
 			)}
