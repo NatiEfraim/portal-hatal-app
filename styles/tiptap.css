@@ -5,7 +5,6 @@
 	min-height: calc(100% - 34px);
 	max-height: 1px;
 	direction: ltr;
-	overscroll-behavior: contain;
 }
 @media (max-height: 700px) {
 	.editor {
