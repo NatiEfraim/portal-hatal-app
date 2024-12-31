@@ -38,10 +38,10 @@ export default function Hero({
 			<div className="hero__sides-clamp  flex justify-between  h-full screenFold:h-auto ">
 				<div className="flex flex-col screenFold:justify-between gap-10 screenFold:gap-5 screenFold:w-[63%]">
 					<div className="flex flex-col gap-2 min-h-[300px] w-full">
-						{general?.content && (
+						{general?.hero && (
 							<div
 								dangerouslySetInnerHTML={{
-									__html: generateHTML(general, [
+									__html: generateHTML(general?.hero, [
 										Document,
 										Paragraph,
 										Text,
