@@ -1,14 +1,11 @@
 import SettingsActions from "@components/ui/SettingsActions";
 import Editor from "./Editor";
 import { useState } from "react";
-import { initialGeneralData } from "@utils/data";
 
 export default function General({ general, updateData, closePopup }) {
-	// TODO: change from dummy data to server data
-	const [text, setText] = useState(initialGeneralData);
+	const [text, setText] = useState(general);
 
-	const hasChanges =
-		JSON.stringify(text) !== JSON.stringify(initialGeneralData);
+	const hasChanges = JSON.stringify(text) !== JSON.stringify(general);
 
 	async function primaryAction() {
 		await updateData(text);

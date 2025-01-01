@@ -1,10 +1,9 @@
 import Input from "@components/ui/Input";
-import { v4 as uuidv4 } from "uuid";
-import Icons from "./Icons";
-import { toast } from "react-toastify";
+
 import { initialHeaderData } from "@utils/data";
 import { useState } from "react";
 import SettingsActions from "@components/ui/SettingsActions";
+import SortableIcons from "./SortableIcons";
 export default function Header() {
 	// TODO: change from dummy data to server data
 	const [data, setData] = useState(initialHeaderData);
@@ -28,49 +27,8 @@ export default function Header() {
 		const { value } = event.target;
 		setData((prevData) => ({ ...prevData, description: value }));
 	}
-	function handleAdd(e) {
-		if (data?.icons?.length >= 4) return;
-
-		const file = e.target.files[0];
-		const allowedTypes = ["image/jpeg", "image/png", "image/jpg"];
-		if (file) {
-			if (!allowedTypes.includes(file.type)) {
-				toast.error("התמונה חייבת להיות מסוג: jpeg, png, jpg.");
-				return;
-			}
-
-			const previewURL = URL.createObjectURL(file);
-
-			const newIcon = {
-				image: file,
-				preview: previewURL,
-				position: data.icons.length + 1,
-				id: uuidv4(),
-			};
-			setData((prevData) => ({
-				...prevData,
-				icons: [...prevData.icons, newIcon], // Append the new icon
-			}));
-		}
-	}
 	console.log("data", data);
-	function handleDelete(id) {
-		setData((prevData) => {
-			const updatedIcons = prevData?.icons
-				?.filter((icon) => {
-					if (icon?.id === id && icon?.preview) {
-						URL.revokeObjectURL(icon.preview);
-					}
-					return icon?.id !== id;
-				})
-				?.map((icon, index) => ({
-					...icon,
-					position: index + 1,
-				}));
 
-			return { ...prevData, icons: updatedIcons };
-		});
-	}
 	return (
 		<div className="flex-1 flex flex-col justify-between gap-5  last:pb-3">
 			<div className="w-full h-full flex flex-col gap-8">
@@ -105,12 +63,7 @@ export default function Header() {
 							ובעזרת גרירה לשנות את הסדר.
 						</p>
 					</div>
-					<Icons
-						data={data?.icons}
-						handleDelete={handleDelete}
-						handleAdd={handleAdd}
-						limit={limit}
-					/>
+					<SortableIcons data={data?.icons} setData={setData} limit={limit} />
 				</div>
 			</div>
 			<SettingsActions
