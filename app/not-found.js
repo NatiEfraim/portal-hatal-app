@@ -1,3 +1,4 @@
+"use client";
 import Header from "@components/Header";
 import Image from "next/image";
 import Link from "next/link";
@@ -5,11 +6,13 @@ import Link from "next/link";
 export default function notFound() {
 	return (
 		<div className="flex h-full flex-col items-center justify-center">
-			<Header
+			{/* TODO: double check that it's okay to remove header */}
+			{/* <Header
 				title="/assets/images/header-title-black.svg"
-				icons="/assets/icons/header-icons.svg"
+				icons={[]}
+				description={""}
 				color="text-black border-black"
-			/>
+			/> */}
 			<div className="w-full h-full flex flex-col gap-10 justify-evenly items-center ">
 				<div className="flex flex-col gap-10 items-center justify-center w-full">
 					<Image
