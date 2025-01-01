@@ -1,5 +1,5 @@
 import clsx from "clsx";
-import { MonitorCog, Quote, SettingsIcon } from "lucide-react";
+import { Quote, SettingsIcon, Sparkles } from "lucide-react";
 import { useState } from "react";
 
 import { Link, SlidersHorizontal, UsersRound } from "lucide-react";
@@ -31,9 +31,9 @@ export default function Settings({
 	const sections = [
 		{
 			id: 1,
-			title: "כותרת",
+			title: "כותרת ראשית",
 			shortTitle: "כותרת",
-			icon: <MonitorCog className="w-6 h-6 " />,
+			icon: <Sparkles className="w-6 h-6 " />,
 			page: Header,
 			nameId: "header",
 			// data: general,
@@ -89,7 +89,7 @@ export default function Settings({
 		>
 			<div className="bg-white min-w-[425px]  w-4/5 h-[90%] max-h-[1031px] rounded-2xl overflow-hidden shadow-popup flex  bg-clip-border  ">
 				{/* Menu */}
-				<div className="bg-settingsBg z-10  h-full whitespace-nowrap min-w-[57px] w-fit settings__sidebar-clamp max-w-[356px]  settings__sidebar-clamp text-black px-2 py-6  border-l border-gray  ">
+				<div className="bg-settingsBg z-10  h-full whitespace-nowrap min-w-[57px] !w-fit settings__sidebar-clamp max-w-[360px]  settings__sidebar-clamp text-black px-2 py-6  border-l border-gray  ">
 					<div className="flex flex-col w-full h-full gap-14 overflow-y-auto scroll-smooth overscroll-contain">
 						<div className="flex gap-2 items-center justify-center settingsMenuShort:justify-start leading-none">
 							<SettingsIcon className="w-8 h-8" />
@@ -105,7 +105,7 @@ export default function Settings({
 										className={clsx(
 											"py-3 px-2 w-full   text-dark rounded-lg outline-none focus-visible:outline focus-visible:outline-lightBlue z-20",
 											{
-												"text-white bg-blue font-medium pointer-events-none outline-none  ":
+												"text-white bg-blue font-medium pointer-events-none outline-none   ":
 													selected === section?.id,
 											}
 										)}
@@ -114,7 +114,7 @@ export default function Settings({
 									>
 										<div className=" w-full flex items-center justify-center settingsMenuShort:justify-start gap-2 cursor-pointer  ">
 											{section?.icon}
-											<h2 className="w-[136px] text-right text-m hidden settingsMenuNormal:block  truncate ">
+											<h2 className="w-[136px] text-right text-m hidden settingsMenuNormal:block   ">
 												{section?.title}
 											</h2>
 											<h2 className="text-m hidden settingsMenuShort:block settingsMenuFold:hidden settingsMenuNormal:hidden">
