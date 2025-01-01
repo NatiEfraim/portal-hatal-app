@@ -8,7 +8,7 @@ import Loader from "@components/ui/Loader";
 
 import { useEffect, useState } from "react";
 import { toast } from "react-toastify";
-import { DEFAULT_ERROR_MESSAGE } from "@utils/data";
+import { DEFAULT_ERROR_MESSAGE, initialHeaderData } from "@utils/data";
 
 export default function Home() {
 	const { user, login } = useAuth();
@@ -173,8 +173,10 @@ export default function Home() {
 					<div className="flex flex-col w-full min-h-screen background  z-0 ">
 						<Header
 							title="/assets/images/header-title-white.svg"
-							icons="/assets/icons/header-icons-transparent.svg"
 							color="text-white border-white"
+							// TODO: change this to the variable
+							icons={initialHeaderData?.icons}
+							description="עליונות טכנולוגית - Hatal Inside"
 						/>
 
 						<section className="w-full pb-10">

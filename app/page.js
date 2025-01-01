@@ -5,6 +5,7 @@ import Header from "@components/Header";
 import Hero from "@components/Hero/Hero";
 import Navigation from "@components/Navigation/Navigation";
 import Loader from "@components/ui/Loader";
+import { initialHeaderData } from "@utils/data";
 
 import { useEffect, useState } from "react";
 import { toast } from "react-toastify";
@@ -163,8 +164,10 @@ export default function Home() {
 					<div className="flex flex-col w-full min-h-screen background  z-0 ">
 						<Header
 							title="/assets/images/header-title-white.svg"
-							icons="/assets/icons/header-icons-transparent.svg"
 							color="text-white border-white"
+							// TODO: change this to the variable
+							icons={initialHeaderData?.icons}
+							description="עליונות טכנולוגית - Hatal Inside"
 						/>
 
 						<section className="w-full pb-10">
