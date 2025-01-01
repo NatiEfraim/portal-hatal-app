@@ -11,17 +11,15 @@ import TextStyle from "@tiptap/extension-text-style";
 import CharacterCount from "@tiptap/extension-character-count";
 import Placeholder from "@tiptap/extension-placeholder";
 import History from "@tiptap/extension-history";
-import Menu from "./Menu";
 import CharCounter from "./CharCounter";
-import clsx from "clsx";
+import Menu from "./Menu";
 
-const Editor = ({ data, setData }) => {
+const Editor = ({ text, setText }) => {
 	const limit = 500;
-
 	const editor = useEditor({
-		content: data,
+		content: text,
 		immediatelyRender: false,
-		autofocus: false,
+		autofocus: "end",
 		editorProps: {
 			attributes: {
 				class:
@@ -30,7 +28,7 @@ const Editor = ({ data, setData }) => {
 		},
 
 		onUpdate: ({ editor }) => {
-			setData((prevData) => ({ ...prevData, hero: editor.getJSON() }));
+			setText(editor.getJSON());
 		},
 
 		extensions: [
@@ -54,36 +52,19 @@ const Editor = ({ data, setData }) => {
 	}
 
 	return (
-		<>
-			<div className="flex flex-col">
-				<h2 className="text-lightGray w-fit text-base">
-					עריכת מלל העמוד הראשי
-				</h2>
-				<p className="w-fit text-blue text-sm">
-					ניתן לבחור צבעים מבין רשימת הצבעים, צבע לבן יופיע שחור בעריכה וישתנה
-					ללבן בעת שמירת השינויים.
-				</p>
+		<div className="flex-1 flex flex-col ">
+			<Menu editor={editor} />
+			<div
+				className="h-full relative focus-within:border-lightBlue border-r border-l border-b rounded-b-lg flex flex-col justify-between pr-1"
+				onClick={() => editor.chain().focus()}
+			>
+				<EditorContent
+					editor={editor}
+					className="editor overflow-auto overscroll-contain scrollbar pr-1"
+				/>
+				<CharCounter editor={editor} limit={limit} />
 			</div>
-
-			<div className="h-full flex flex-col shrink-0 ">
-				<Menu editor={editor} />
-				<div
-					className={clsx(
-						"h-full relative focus-within:border-lightBlue  border-r border-l border-b rounded-b-lg flex flex-col justify-between pr-1 "
-					)}
-					onClick={() => editor.chain().focus()}
-				>
-					<EditorContent
-						editor={editor}
-						className={clsx(
-							"editor overflow-auto scrollbar overscroll-contain pr-1",
-							{ "pointer-events-none": !editor?.isFocused }
-						)}
-					/>
-					<CharCounter editor={editor} limit={limit} />
-				</div>
-			</div>
-		</>
+		</div>
 	);
 };
 

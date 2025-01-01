@@ -1,9 +1,8 @@
 import clsx from "clsx";
-import { MonitorCog, Quote, SettingsIcon, X } from "lucide-react";
+import { MonitorCog, Quote, SettingsIcon } from "lucide-react";
 import { useState } from "react";
 
 import { Link, SlidersHorizontal, UsersRound } from "lucide-react";
-import Button from "../ui/Button";
 
 import FocusTrap from "@components/ui/FocusTrap";
 
@@ -12,7 +11,7 @@ import Websites from "./sections/Websites/Websites";
 import Close from "@components/ui/Close";
 import Rahtal from "./sections/Rahtal/Rahtal";
 import General from "./sections/General/General";
-import Header from "./sections/General/Header/Header";
+import Header from "./sections/Header/Header";
 
 export default function Settings({
 	user,
@@ -32,6 +31,16 @@ export default function Settings({
 	const sections = [
 		{
 			id: 1,
+			title: "כותרת",
+			shortTitle: "כותרת",
+			icon: <MonitorCog className="w-6 h-6 " />,
+			page: Header,
+			nameId: "header",
+			// data: general,
+			// updateData: updateGeneral,
+		},
+		{
+			id: 2,
 			title: "כללי",
 			shortTitle: "כללי",
 			icon: <Quote className="w-6 h-6 " />,
@@ -41,7 +50,7 @@ export default function Settings({
 			updateData: updateGeneral,
 		},
 		{
-			id: 2,
+			id: 3,
 			title: 'ראש החט"ל',
 			shortTitle: 'רחט"ל',
 			icon: <SlidersHorizontal className="w-6 h-6 " />,
@@ -51,7 +60,7 @@ export default function Settings({
 			updateData: updateRahtal,
 		},
 		{
-			id: 3,
+			id: 4,
 			title: "מנהלי מערכת",
 			shortTitle: "מנהלים",
 			icon: <UsersRound className="w-6 h-6 " />,
@@ -61,7 +70,7 @@ export default function Settings({
 			updateData: updateAdmins,
 		},
 		{
-			id: 4,
+			id: 5,
 			title: "ניהול קישורים",
 			shortTitle: "קישורים",
 			icon: <Link className="w-6 h-6 " />,

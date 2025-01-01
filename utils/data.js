@@ -15,74 +15,73 @@ export const initialWebsiteData = {
 	link: "",
 	image: "",
 };
-
 export const initialGeneralData = {
-	hero: {
-		content: [
-			{
-				type: "heading",
-				attrs: { level: 1 },
-				content: [
-					{
-						type: "text",
-						text: "ייעוד החטיבה הטכנולוגית",
-						marks: [{ type: "bold" }],
-					},
-				],
-			},
-			{
-				type: "paragraph",
-				content: [
-					{
-						type: "text",
-						text: "להוות גוף טכנולוגי היוזם, מפתח ומאשר אמל״ח רב מימדי לכוחות היבשה בהתאם לצרכים המבצעיים ואחראי על מוכנות ואורך נשימה של משקי היבשה לשם יצירת",
-					},
-				],
-			},
-			{
-				type: "heading",
-				attrs: { level: 2 },
-				content: [
-					{
-						type: "text",
-						text: "עליונות טכנולוגית בשדה הקרב ",
-						marks: [{ type: "textStyle", attrs: { color: "#71B1FF" } }],
-					},
-				],
-			},
-			{
-				type: "paragraph",
-				content: [
-					{
-						type: "text",
-						text: "להוות גוף טכנולוגי ורגולטור למערכות מידע, DATA SCIENCE ובינה מלאכותית באט״ל ובזרוע היבשה.",
-					},
-				],
-			},
-		],
-		type: "doc",
-	},
+	content: [
+		{
+			type: "heading",
+			attrs: { level: 1 },
+			content: [
+				{
+					type: "text",
+					text: "ייעוד החטיבה הטכנולוגית",
+					marks: [{ type: "bold" }],
+				},
+			],
+		},
+		{
+			type: "paragraph",
+			content: [
+				{
+					type: "text",
+					text: "להוות גוף טכנולוגי היוזם, מפתח ומאשר אמל״ח רב מימדי לכוחות היבשה בהתאם לצרכים המבצעיים ואחראי על מוכנות ואורך נשימה של משקי היבשה לשם יצירת",
+				},
+			],
+		},
+		{
+			type: "heading",
+			attrs: { level: 2 },
+			content: [
+				{
+					type: "text",
+					text: "עליונות טכנולוגית בשדה הקרב ",
+					marks: [{ type: "textStyle", attrs: { color: "#71B1FF" } }],
+				},
+			],
+		},
+		{
+			type: "paragraph",
+			content: [
+				{
+					type: "text",
+					text: "להוות גוף טכנולוגי ורגולטור למערכות מידע, DATA SCIENCE ובינה מלאכותית באט״ל ובזרוע היבשה.",
+				},
+			],
+		},
+	],
+	type: "doc",
+};
+export const initialHeaderData = {
 	description: "עליונות טכנולוגית - Portal Hatal",
 	icons: [
 		{
-			image: "hatal-inside.svg",
+			image: "/assets/icons/header/hatal-inside.svg",
 			position: 1,
-			uuid: "e04db92d-8f6e-44fc-be68-b8468d79862g",
+			id: "e04db92d-8f6e-44fc-be68-b8468d79862g",
 		},
 		{
-			image: "hatal.svg",
+			image: "/assets/icons/header/hatal.svg",
 			position: 2,
-			uuid: "e04db92d-8f6e-44fc-be68-b8468d79855f",
+			id: "e04db92d-8f6e-44fc-be68-b8468d79855f",
 		},
 		{
-			image: "atal.svg",
+			image: "/assets/icons/header/atal.svg",
 			position: 3,
-			uuid: "e04db92d-8f6e-44fc-be68-b8468d79815b",
+			id: "e04db92d-8f6e-44fc-be68-b8468d79815b",
 		},
 		{
-			image: "zroa.svg",
+			image: "/assets/icons/header/zroa.svg",
 			position: 4,
-			uuid: "e04db92d-8f6e-44fc-be68-b8468d79816j",
+			id: "e04db92d-8f6e-44fc-be68-b8468d79816j",
 		},
 	],
 };

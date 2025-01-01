@@ -2,17 +2,10 @@ import { Plus } from "lucide-react";
 import Icon from "./Icon";
 
 export default function Icons({ data, limit, handleDelete, handleAdd }) {
-	console.log("data", data);
-
 	return (
 		<div className="flex justify-end gap-4" dir="ltr">
 			{data?.map((icon) => (
-				<Icon
-					key={icon?.uuid}
-					image={icon?.image}
-					uuid={icon?.uuid}
-					handleDelete={handleDelete}
-				/>
+				<Icon key={icon?.id} icon={icon} handleDelete={handleDelete} />
 			))}
 			{data?.length !== limit && (
 				<div className="w-[6.25rem] aspect-square flex items-center justify-center  ">
@@ -25,8 +18,9 @@ export default function Icons({ data, limit, handleDelete, handleAdd }) {
 							type="file"
 							id="icon"
 							name="icon"
+							onChange={(e) => handleAdd(e)}
+							accept="image/jpeg, image/png, image/jpg"
 							className="hidden"
-							onClick={(e) => handleAdd(e)}
 						/>
 					</label>
 				</div>
