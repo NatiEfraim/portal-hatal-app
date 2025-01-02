@@ -5,7 +5,6 @@ import { useState } from "react";
 import SettingsActions from "@components/ui/SettingsActions";
 import SortableIcons from "./SortableIcons";
 export default function Header({ header, updateData, closePopup }) {
-	// TODO: change from dummy data to server data
 	const [data, setData] = useState(header);
 	console.log("data", data);
 
@@ -49,13 +48,17 @@ export default function Header({ header, updateData, closePopup }) {
 			}
 
 			const updatedIcons = changes?.icons
-				?.filter(
-					(icon) =>
-						initialIconsIds.includes(icon.id) &&
-						JSON.stringify(
-							header?.icons?.find((existingIcon) => existingIcon.id === icon.id)
-						) !== JSON.stringify(icon)
-				)
+				?.filter((icon) => {
+					const initialIcon = header?.icons?.find(
+						(existingIcon) => existingIcon.id === icon.id
+					);
+					return (
+						initialIcon &&
+						initialIcon.position !== icon.position &&
+						!createdIcons.some((newIcon) => newIcon.id === icon.id) &&
+						!deletedIcons.includes(icon.id)
+					);
+				})
 				.map(({ image, ...rest }) => rest);
 
 			if (updatedIcons.length > 0) {
