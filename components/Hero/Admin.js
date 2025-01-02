@@ -7,9 +7,11 @@ import axios from "@app/lib/axios";
 
 export default function Admin({
 	user,
+	header,
 	general,
 	rahtal,
 	websites,
+	updateHeader,
 	updateGeneral,
 	updateRahtal,
 	updateWebsites,
@@ -80,10 +82,12 @@ export default function Admin({
 			{adminMenu && (
 				<Settings
 					user={user}
+					header={header}
 					general={general}
 					rahtal={rahtal}
 					admins={admins}
 					websites={websites}
+					updateHeader={updateHeader}
 					updateGeneral={updateGeneral}
 					updateRahtal={updateRahtal}
 					updateAdmins={updateAdmins}

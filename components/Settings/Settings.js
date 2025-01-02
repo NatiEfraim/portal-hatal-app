@@ -15,10 +15,12 @@ import Header from "./sections/Header/Header";
 
 export default function Settings({
 	user,
+	header,
 	general,
 	rahtal,
 	admins,
 	websites,
+	updateHeader,
 	updateGeneral,
 	updateRahtal,
 	updateAdmins,
@@ -36,8 +38,8 @@ export default function Settings({
 			icon: <Sparkles className="w-6 h-6 " />,
 			page: Header,
 			nameId: "header",
-			// data: general,
-			// updateData: updateGeneral,
+			data: header,
+			updateData: updateHeader,
 		},
 		{
 			id: 2,

@@ -3,8 +3,6 @@ import Image from "next/image";
 import React from "react";
 
 export default function Header({ title, description, icons = [], color }) {
-	console.log("icons", icons);
-
 	return (
 		<div
 			className={clsx(

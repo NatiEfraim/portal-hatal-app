@@ -15,9 +15,11 @@ import TextStyle from "@tiptap/extension-text-style";
 import { smoothScrollTo } from "@utils/hooks";
 export default function Hero({
 	user,
+	header,
 	general,
 	rahtal,
 	websites,
+	updateHeader,
 	updateGeneral,
 	updateRahtal,
 	updateWebsites,
@@ -27,9 +29,11 @@ export default function Hero({
 		<div className="w-full h-full flex flex-col text-white pt-6 hero__gap-clamp  screenS:gap-14 ">
 			<Admin
 				user={user}
+				header={header}
 				general={general}
 				rahtal={rahtal}
 				websites={websites}
+				updateHeader={updateHeader}
 				updateGeneral={updateGeneral}
 				updateRahtal={updateRahtal}
 				updateWebsites={updateWebsites}
