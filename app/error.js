@@ -18,14 +18,6 @@ export default function Error({ error, reset }) {
 
 	return (
 		<div className="w-full h-full flex flex-col SL__XL-clamp mb-2 justify-between items-center ">
-			{/* TODO: double check that it's okay to remove header */}
-			{/* <Header
-				title="/assets/images/header-title-black.svg"
-				
-				icons={[]}
-				description={""}
-				color="text-black border-black"
-			/> */}
 			<div className="flex-auto w-full flex flex-col gap-3 justify-evenly items-center text-center">
 				<div className="flex flex-col gap-10">
 					<Image
