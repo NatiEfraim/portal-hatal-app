@@ -48,10 +48,12 @@ export default function SortableIcons({ data, setData, limit }) {
 		}
 		setActive(null);
 	}
+
 	function handleAdd(e) {
 		if (data?.icons?.length >= limit) return;
 
 		const file = e.target.files[0];
+
 		const allowedTypes = ["image/jpeg", "image/png", "image/jpg"];
 		if (file) {
 			if (!allowedTypes.includes(file.type)) {

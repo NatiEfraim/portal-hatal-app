@@ -44,7 +44,10 @@ export const initialGeneralData = {
 				{
 					type: "text",
 					text: "עליונות טכנולוגית בשדה הקרב ",
-					marks: [{ type: "textStyle", attrs: { color: "#71B1FF" } }],
+					marks: [
+						{ type: "textStyle", attrs: { color: "#71B1FF" } },
+						{ type: "bold" },
+					],
 				},
 			],
 		},
