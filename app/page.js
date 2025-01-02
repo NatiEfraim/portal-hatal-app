@@ -72,9 +72,10 @@ export default function Home() {
 			}
 
 			if (data?.created) {
+				const formData = new FormData();
 				data?.created?.forEach((icon, index) => {
-					formData.append(`icons[${index}][image]`, icon.image);
-					formData.append(`icons[${index}][position]`, icon.position);
+					formData.append(`${index}[image]`, icon.image);
+					formData.append(`${index}[position]`, icon.position);
 				});
 
 				const createdRes = await axios.post("/header", formData);
@@ -86,7 +87,7 @@ export default function Home() {
 			}
 
 			if (data?.updated) {
-				const updatedRes = await axios.post("/header", data?.updated);
+				const updatedRes = await axios.put("/header", data?.updated);
 				console.log("createdRes", updatedRes);
 
 				toast.success(updatedRes?.data?.message || DEFAULT_ERROR_MESSAGE, {
@@ -96,6 +97,8 @@ export default function Home() {
 
 			await getHeader();
 		} catch (error) {
+			console.log("error", error);
+
 			toast.error(error?.response?.data?.message ?? DEFAULT_ERROR_MESSAGE);
 		} finally {
 			setLoading(false);
@@ -224,7 +227,6 @@ export default function Home() {
 						<Header
 							title="/assets/images/header-title-white.svg"
 							color="text-white border-white"
-							// TODO: change this to the variable
 							icons={header?.icons}
 							description={header?.description}
 						/>
