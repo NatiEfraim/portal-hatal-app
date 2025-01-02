@@ -4,22 +4,78 @@ import { initialHeaderData } from "@utils/data";
 import { useState } from "react";
 import SettingsActions from "@components/ui/SettingsActions";
 import SortableIcons from "./SortableIcons";
-export default function Header() {
+export default function Header({ header, updateData, closePopup }) {
 	// TODO: change from dummy data to server data
-	const [data, setData] = useState(initialHeaderData);
+	const [data, setData] = useState(header);
+	console.log("data", data);
 
 	const limit = 4;
-	const hasChanges = JSON.stringify(data) !== JSON.stringify(initialHeaderData);
-
+	const hasChanges = JSON.stringify(data) !== JSON.stringify(header);
 	async function primaryAction() {
-		// TODO: dont send preview key
-		await updateData(data);
+		const updatedData = structuredClone(data);
+
+		updatedData.icons = updatedData.icons.map(({ preview, ...icon }) => icon);
+
+		const changes = Object.keys(updatedData).reduce((acc, key) => {
+			if (JSON.stringify(updatedData[key]) !== JSON.stringify(header[key])) {
+				acc[key] = updatedData[key];
+			}
+			return acc;
+		}, {});
+		const payload = {};
+		console.log("changes", changes);
+
+		if (changes?.description !== undefined) {
+			payload.updated = {
+				...payload.updated,
+				description: changes.description,
+			};
+		}
+		if (changes?.icons) {
+			const initialIconsIds = header?.icons?.map((icon) => icon?.id);
+			const currentIconsIds = changes?.icons?.map((icon) => icon?.id);
+
+			const deletedIcons = initialIconsIds.filter(
+				(id) => !currentIconsIds.includes(id)
+			);
+			if (deletedIcons.length > 0) {
+				payload.deleted = deletedIcons;
+			}
+			const createdIcons = changes?.icons?.filter(
+				(icon) => !initialIconsIds.includes(icon.id)
+			);
+			if (createdIcons.length > 0) {
+				payload.created = createdIcons;
+			}
+
+			const updatedIcons = changes?.icons
+				?.filter(
+					(icon) =>
+						initialIconsIds.includes(icon.id) &&
+						JSON.stringify(
+							header?.icons?.find((existingIcon) => existingIcon.id === icon.id)
+						) !== JSON.stringify(icon)
+				)
+				.map(({ image, ...rest }) => rest);
+
+			if (updatedIcons.length > 0) {
+				payload.updated = {
+					...payload.updated,
+					icons: updatedIcons,
+				};
+			}
+		}
+		console.log("payload", payload);
+
+		if (Object.keys(payload).length > 0) {
+			await updateData(payload);
+		}
 	}
 	function secondaryAction() {
 		if (!hasChanges) {
 			closePopup();
 		} else {
-			setData(initialHeaderData);
+			setData(header);
 		}
 	}
 	//
@@ -27,7 +83,6 @@ export default function Header() {
 		const { value } = event.target;
 		setData((prevData) => ({ ...prevData, description: value }));
 	}
-	console.log("data", data);
 
 	return (
 		<div className="flex-1 flex flex-col justify-between gap-5  last:pb-3">
