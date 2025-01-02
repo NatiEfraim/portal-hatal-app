@@ -5,7 +5,6 @@ import Header from "@components/Header";
 import Hero from "@components/Hero/Hero";
 import Navigation from "@components/Navigation/Navigation";
 import Loader from "@components/ui/Loader";
-import { initialHeaderData } from "@utils/data";
 
 import { useEffect, useState } from "react";
 import { toast } from "react-toastify";
@@ -17,6 +16,7 @@ export default function Home() {
 	const [errors, setErrors] = useState(null);
 
 	const [loading, setLoading] = useState(true);
+	const [header, setHeader] = useState({});
 	const [general, setGeneral] = useState({});
 	const [rahtal, setRahtal] = useState({});
 	const [websites, setWebsites] = useState([]);
@@ -25,12 +25,15 @@ export default function Home() {
 		const fetchData = async () => {
 			try {
 				login(setErrors, { personal_number: "99804761" });
-				const [generalRes, rahtalRes, websitesRes] = await Promise.all([
-					axios.get("/general"),
-					axios.get("/rahtal"),
-					axios.get("/websites"),
-				]);
+				const [headerRes, generalRes, rahtalRes, websitesRes] =
+					await Promise.all([
+						axios.get("/header"),
+						axios.get("/general"),
+						axios.get("/rahtal"),
+						axios.get("/websites"),
+					]);
 
+				setHeader(headerRes?.data ?? {});
 				setGeneral(generalRes?.data ?? {});
 				setRahtal(rahtalRes?.data?.data ?? {});
 				setWebsites(websitesRes?.data?.data ?? []);
@@ -42,6 +45,62 @@ export default function Home() {
 		};
 		fetchData();
 	}, []);
+	// HEADER
+	async function getHeader() {
+		try {
+			const response = await axios.get("/header");
+
+			setHeader(response?.data ?? {});
+		} catch (error) {
+			toast.error(error?.response?.data?.message ?? DEFAULT_ERROR_MESSAGE);
+		}
+	}
+	async function updateHeader(data) {
+		console.log("update function", data);
+
+		try {
+			setLoading(true);
+			if (data?.deleted) {
+				const deleteRes = await axios.delete("/header", {
+					data: data?.deleted,
+				});
+				console.log("deleteRes", deleteRes);
+
+				toast.success(deleteRes?.data?.message || DEFAULT_ERROR_MESSAGE, {
+					toastId: "UpdatedHeader",
+				});
+			}
+
+			if (data?.created) {
+				data?.created?.forEach((icon, index) => {
+					formData.append(`icons[${index}][image]`, icon.image);
+					formData.append(`icons[${index}][position]`, icon.position);
+				});
+
+				const createdRes = await axios.post("/header", formData);
+				console.log("createdRes", createdRes);
+
+				toast.success(createdRes?.data?.message || DEFAULT_ERROR_MESSAGE, {
+					toastId: "UpdatedHeader",
+				});
+			}
+
+			if (data?.updated) {
+				const updatedRes = await axios.post("/header", data?.updated);
+				console.log("createdRes", updatedRes);
+
+				toast.success(updatedRes?.data?.message || DEFAULT_ERROR_MESSAGE, {
+					toastId: "UpdatedHeader",
+				});
+			}
+
+			await getHeader();
+		} catch (error) {
+			toast.error(error?.response?.data?.message ?? DEFAULT_ERROR_MESSAGE);
+		} finally {
+			setLoading(false);
+		}
+	}
 
 	// GENERAL
 	async function getGeneral() {
@@ -166,16 +225,18 @@ export default function Home() {
 							title="/assets/images/header-title-white.svg"
 							color="text-white border-white"
 							// TODO: change this to the variable
-							icons={initialHeaderData?.icons}
-							description="עליונות טכנולוגית - Hatal Inside"
+							icons={header?.icons}
+							description={header?.description}
 						/>
 
 						<section className="w-full pb-10">
 							<Hero
 								user={user}
+								header={header}
 								general={general}
 								rahtal={rahtal}
 								websites={websites}
+								updateHeader={updateHeader}
 								updateGeneral={updateGeneral}
 								updateRahtal={updateRahtal}
 								updateWebsites={updateWebsites}
