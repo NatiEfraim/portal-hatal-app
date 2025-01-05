@@ -117,10 +117,16 @@ export default function SortableIcons({ data, setData, limit }) {
 						))}
 					</div>
 					{data?.length !== limit && (
-						<div className="w-[6.25rem] aspect-square flex items-center justify-center  ">
+						<div className="w-[6.25rem] aspect-square flex items-center justify-center  outline-none ">
 							<label
 								htmlFor="icon"
-								className="bg-blue rounded-full cursor-pointer w-14 aspect-square flex items-center justify-center hover:brightness-90 "
+								className="bg-blue rounded-full cursor-pointer w-14 aspect-square flex items-center justify-center hover:brightness-90 focus-visible:outline-offset-2 focus-visible:outline-blue focus-visible:outline outline-none"
+								tabIndex={0}
+								onKeyDown={(e) => {
+									if (e.key === "Enter") {
+										document.getElementById("icon").click();
+									}
+								}}
 							>
 								<Plus className="text-white w-7 h-7" />
 								<input
