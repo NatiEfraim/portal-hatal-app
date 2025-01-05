@@ -56,15 +56,12 @@ export default function Home() {
 		}
 	}
 	async function updateHeader(data) {
-		console.log("update function", data);
-
 		try {
 			setLoading(true);
 			if (data?.deleted) {
 				const deleteRes = await axios.delete("/header", {
 					data: data?.deleted,
 				});
-				console.log("deleteRes", deleteRes);
 
 				toast.success(deleteRes?.data?.message || DEFAULT_ERROR_MESSAGE, {
 					toastId: "UpdatedHeader",
@@ -79,7 +76,6 @@ export default function Home() {
 				});
 
 				const createdRes = await axios.post("/header", formData);
-				console.log("createdRes", createdRes);
 
 				toast.success(createdRes?.data?.message || DEFAULT_ERROR_MESSAGE, {
 					toastId: "UpdatedHeader",
@@ -88,7 +84,6 @@ export default function Home() {
 
 			if (data?.updated) {
 				const updatedRes = await axios.put("/header", data?.updated);
-				console.log("createdRes", updatedRes);
 
 				toast.success(updatedRes?.data?.message || DEFAULT_ERROR_MESSAGE, {
 					toastId: "UpdatedHeader",
@@ -97,8 +92,6 @@ export default function Home() {
 
 			await getHeader();
 		} catch (error) {
-			console.log("error", error);
-
 			toast.error(error?.response?.data?.message ?? DEFAULT_ERROR_MESSAGE);
 		} finally {
 			setLoading(false);

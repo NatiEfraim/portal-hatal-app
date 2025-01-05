@@ -6,7 +6,6 @@ import SettingsActions from "@components/ui/SettingsActions";
 import SortableIcons from "./SortableIcons";
 export default function Header({ header, updateData, closePopup }) {
 	const [data, setData] = useState(header);
-	console.log("data", data);
 
 	const limit = 4;
 	const hasChanges = JSON.stringify(data) !== JSON.stringify(header);
@@ -22,7 +21,6 @@ export default function Header({ header, updateData, closePopup }) {
 			return acc;
 		}, {});
 		const payload = {};
-		console.log("changes", changes);
 
 		if (changes?.description !== undefined) {
 			payload.updated = {
@@ -68,7 +66,6 @@ export default function Header({ header, updateData, closePopup }) {
 				};
 			}
 		}
-		console.log("payload", payload);
 
 		if (Object.keys(payload).length > 0) {
 			await updateData(payload);
