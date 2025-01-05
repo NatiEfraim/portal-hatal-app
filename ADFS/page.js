@@ -8,7 +8,7 @@ import Loader from "@components/ui/Loader";
 
 import { useEffect, useState } from "react";
 import { toast } from "react-toastify";
-import { DEFAULT_ERROR_MESSAGE, initialHeaderData } from "@utils/data";
+import { DEFAULT_ERROR_MESSAGE } from "@utils/data";
 
 export default function Home() {
 	const { user, login } = useAuth();

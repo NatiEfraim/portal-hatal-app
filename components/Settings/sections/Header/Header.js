@@ -1,6 +1,5 @@
 import Input from "@components/ui/Input";
 
-import { initialHeaderData } from "@utils/data";
 import { useState } from "react";
 import SettingsActions from "@components/ui/SettingsActions";
 import SortableIcons from "./SortableIcons";

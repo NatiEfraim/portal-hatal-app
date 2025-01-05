@@ -2,7 +2,7 @@ import clsx from "clsx";
 import Image from "next/image";
 import React from "react";
 
-export default function Header({ title, description, icons = [], color }) {
+export default function Header({ title, description = "", icons = [], color }) {
 	return (
 		<div
 			className={clsx(
@@ -29,7 +29,7 @@ export default function Header({ title, description, icons = [], color }) {
 				)}
 			</div>
 			<div
-				className="hidden shrink-0  settingsMenuSmall:flex settingsMenuSmall:gap-4"
+				className="hidden shrink-0  settingsMenuSmall:flex settingsMenuSmall:gap-4  "
 				dir="ltr"
 			>
 				{icons?.map((icon) => (
@@ -41,7 +41,7 @@ export default function Header({ title, description, icons = [], color }) {
 						src={icon?.image}
 						quality={100}
 						priority
-						className="w-auto h-auto max-w-[50px] max-h-[50px]"
+						className="w-auto h-auto max-w-[50px] max-h-[50px] "
 						draggable={false}
 					/>
 				))}
