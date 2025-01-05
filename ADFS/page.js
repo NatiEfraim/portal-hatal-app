@@ -14,6 +14,13 @@ export default function Home() {
 	const { user, login } = useAuth();
 	const [token, setToken] = useState("");
 	const [errors, setErrors] = useState(null);
+
+	const [loading, setLoading] = useState(true);
+	const [header, setHeader] = useState({});
+	const [general, setGeneral] = useState({});
+	const [rahtal, setRahtal] = useState({});
+	const [websites, setWebsites] = useState([]);
+
 	useEffect(() => {
 		window.addEventListener("message", (event) => {
 			setToken(event.data);
@@ -25,12 +32,6 @@ export default function Home() {
 			login(setErrors, token);
 		}
 	}, [token, login]);
-
-	const [loading, setLoading] = useState(true);
-	const [header, setHeader] = useState({});
-	const [general, setGeneral] = useState({});
-	const [rahtal, setRahtal] = useState({});
-	const [websites, setWebsites] = useState([]);
 
 	useEffect(() => {
 		const fetchData = async () => {
