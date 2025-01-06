@@ -68,7 +68,7 @@ export default function Hero({
 								alt="arrow icon"
 								width={24}
 								height={24}
-								src="/assets/icons/buttons/arrow-link.svg"
+								src="/assets/icons/arrow-link.svg"
 								className="h-6 w-6"
 							/>
 						</Link>
