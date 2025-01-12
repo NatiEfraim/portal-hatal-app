@@ -7,7 +7,6 @@ export default function ColorSelector({ editor }) {
 	const [isOpen, setIsOpen] = useState(false);
 	const dropdownRef = useRef(null);
 	const currentColor = editor.getAttributes("textStyle").color;
-	console.log("currentColor: " + currentColor);
 	const handleBlur = (e) => {
 		if (dropdownRef.current && !dropdownRef.current.contains(e.relatedTarget)) {
 			setIsOpen(false); // Close the dropdown only if clicking outside

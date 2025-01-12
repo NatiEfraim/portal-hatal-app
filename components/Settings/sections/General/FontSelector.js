@@ -5,12 +5,15 @@ import { useRef, useState } from "react";
 export default function FontSelector({ editor }) {
 	const [isOpen, setIsOpen] = useState(false);
 	const dropdownRef = useRef(null);
+	// TODO: make Rubik and Alef fonts work
 	const fonts = [
 		{ name: "אריאל", identifier: "Arial" },
 		{ name: "דוד", identifier: "David Libre" },
 		{ name: "רוביק", identifier: "Rubik" },
 		{ name: "אלף", identifier: "Alef" },
 	];
+	console.log(fonts);
+
 	const handleBlur = (e) => {
 		if (dropdownRef.current && !dropdownRef.current.contains(e.relatedTarget)) {
 			setIsOpen(false);
@@ -28,7 +31,9 @@ export default function FontSelector({ editor }) {
 			</Button>
 			{isOpen && (
 				<div
-					className="absolute w-fit h-fit bg-white rounded-lg left-1/2 -top-full -translate-x-1/2 translate-y-1/2 shadow-lg z-20 border border-[#CFCFCF] text-black pr-2"
+					className={`absolute w-fit h-fit bg-white rounded-lg left-1/2 -top-full -translate-x-1/2 translate-y-1/2 shadow-lg z-20 border border-[#CFCFCF] text-black ${
+						fonts.length > 4 ? "pr-2" : ""
+					}`}
 					ref={dropdownRef}
 				>
 					<div
