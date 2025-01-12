@@ -1,29 +1,15 @@
-import clsx from "clsx";
 import Image from "next/image";
 import React from "react";
 
-export default function Header({ title, description = "", icons = [], color }) {
+export default function Header({ description = "", icons = [] }) {
 	return (
-		<div
-			className={clsx(
-				"w-full flex justify-center text-center settingsMenuSmall:text-right settingsMenuSmall:justify-between items-center ~px-7/14 py-8 border-b  border-opacity-50 z-10 min-h-[132px]",
-				color
-			)}
-		>
+		<div className="w-full flex justify-center text-center settingsMenuSmall:text-right settingsMenuSmall:justify-between items-center ~px-7/14 py-8 border-b border-white  border-opacity-30 z-10 max-h-[137px]">
 			<div className="flex flex-col  items-center justify-center settingsMenuSmall:items-start whitespace-nowrap shrink-0">
-				<Image
-					width={180}
-					height={37}
-					alt="header title image"
-					src={title}
-					className="w-[180px] h-[37px]  "
-					draggable={false}
-					priority
-				/>
+				<h1 className="text-lg font-bold text-white leading-tight">
+					פורטל חט"ל
+				</h1>
 				{description && (
-					<span
-						className={clsx("text-base helvetica settingsMenuShort: ", color)}
-					>
+					<span className="text-base  text-white leading-tight">
 						{description}
 					</span>
 				)}
