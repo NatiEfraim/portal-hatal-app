@@ -1,20 +1,32 @@
 import Button from "@components/ui/Button";
-import clsx from "clsx";
-import { ChevronDown, ChevronUp } from "lucide-react";
-import { useState } from "react";
+
+import { ChevronDown } from "lucide-react";
+import { useRef, useState } from "react";
 
 export default function ColorSelector({ editor }) {
 	const [isOpen, setIsOpen] = useState(false);
-
+	const dropdownRef = useRef(null);
 	const currentColor = editor.getAttributes("textStyle").color;
-
+	console.log("currentColor: " + currentColor);
+	const handleBlur = (e) => {
+		if (dropdownRef.current && !dropdownRef.current.contains(e.relatedTarget)) {
+			setIsOpen(false); // Close the dropdown only if clicking outside
+		}
+	};
 	return (
 		<div className="relative">
 			<Button
 				tabIndex={-1}
 				className={` !p-1 w-fit h-full
-					${editor.isFocused && editor.isActive("textStyle") ? "is-active" : ""}`}
+					${
+						editor.isFocused &&
+						currentColor &&
+						editor.isActive("textStyle", { color: currentColor })
+							? "is-active"
+							: ""
+					}`}
 				onClick={() => setIsOpen((prevIsOpen) => !prevIsOpen)}
+				onBlur={handleBlur}
 			>
 				<div className=" flex flex-col items-center justify-center w-6 h-fit">
 					<p className="text-m leading-none ">A</p>
@@ -35,6 +47,7 @@ export default function ColorSelector({ editor }) {
 				<div
 					className="absolute  h-[120px] bg-white  rounded-lg -bottom-[70px] left-7 -translate-x-1/2 translate-y-1/2 shadow-lg z-20 border border-[#CFCFCF] max-h-[120px] overflow-y-auto scrollbar overscroll-contain scroll-smooth  "
 					dir="ltr"
+					ref={dropdownRef}
 				>
 					<div className="text-black  px-3 py-2 flex settingsMenuShort:flex-col items-center justify-center ">
 						<div className="w-full h-full flex flex-col justify-center items-center gap-2 settingsMenuShort:flex-row">
