@@ -1,6 +1,7 @@
 import Button from "@components/ui/Button";
-import { Redo2 as Undo, Undo2 as Redo } from "lucide-react";
+import { Redo2 as Undo, Undo2 as Redo, BookType } from "lucide-react";
 import ColorSelector from "./ColorSelector";
+import FontSelector from "./FontSelector";
 
 export default function Menu({ editor }) {
 	return (
@@ -77,13 +78,15 @@ export default function Menu({ editor }) {
 						}
 					}}
 				>
-					<option value={1}>כותרת מרכזית</option>
-					<option value={2}>כותרת משנית</option>
-					<option value={3}>טקסט גדול</option>
+					<option value={1}>כותרת 1</option>
+					<option value={2}>כותרת 2</option>
+					<option value={3}>כותרת 3</option>
 					<option value={4}>טקסט</option>
 				</select>
 				<span className="absolute w-full h-full top-0 left-0 bg-black opacity-0   transition-opacity duration-300 group-hover:opacity-10   " />
 			</label>
+
+			<FontSelector editor={editor} />
 		</div>
 	);
 }
