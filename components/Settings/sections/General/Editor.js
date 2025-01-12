@@ -12,6 +12,7 @@ import CharacterCount from "@tiptap/extension-character-count";
 import Placeholder from "@tiptap/extension-placeholder";
 import History from "@tiptap/extension-history";
 import CharCounter from "./CharCounter";
+import FontFamily from "@tiptap/extension-font-family";
 import Menu from "./Menu";
 
 const Editor = ({ text, setText }) => {
@@ -32,6 +33,7 @@ const Editor = ({ text, setText }) => {
 		},
 
 		extensions: [
+			FontFamily,
 			Document,
 			Paragraph,
 			Text,
