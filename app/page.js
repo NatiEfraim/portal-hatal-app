@@ -240,7 +240,7 @@ export default function Home() {
 						</section>
 					</div>
 
-					<section className="w-full h-fit pt-24 ">
+					<section className="w-full h-fit pt-14 pb-12 ">
 						<Navigation websites={websites} />
 					</section>
 				</div>

@@ -14,7 +14,7 @@ export default function Navigation({ websites }) {
 					לדפדף בין האפשרויות.
 				</p>
 			</div>
-			<div className="w-full flex-1 flex flex-col">
+			<div className="w-full flex-1 flex gap-5 flex-col">
 				<div className="w-full screenFold:w-1/2 nav__sides-clamp">
 					<Search id={"carousel-search"} query={query} setQuery={setQuery} />
 				</div>
