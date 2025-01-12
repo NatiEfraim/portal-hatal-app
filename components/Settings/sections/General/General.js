@@ -1,11 +1,19 @@
 import SettingsActions from "@components/ui/SettingsActions";
 import Editor from "./Editor";
 import { useState } from "react";
+import { normalizeObject } from "@utils/validate";
 
 export default function General({ general, updateData, closePopup }) {
 	const [text, setText] = useState(general);
 
-	const hasChanges = JSON.stringify(text) !== JSON.stringify(general);
+	const hasChanges =
+		JSON.stringify(normalizeObject(text)) !==
+		JSON.stringify(normalizeObject(general));
+
+	console.log("hasChanges: ", hasChanges);
+
+	console.log("Original general:", general);
+	console.log("Modified text:", text);
 
 	async function primaryAction() {
 		await updateData(text);
