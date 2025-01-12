@@ -26,12 +26,6 @@ body {
 }
 
 @font-face {
-	font-family: "Helvetica";
-	src: url("/fonts/Helvetica.ttf") format("truetype");
-	font-weight: 400;
-	font-style: normal;
-}
-@font-face {
 	font-family: "IBM Plex Sans Hebrew";
 	src: url("/fonts/IBMPlexSansHebrew-ExtraLight.ttf") format("truetype");
 	font-weight: 200; /* ExtraLight */
@@ -78,9 +72,6 @@ body {
 		linear-gradient(transparent, transparent, #0002, #0004);
 }
 
-.helvetica {
-	font-family: "Helvetica", sans-serif;
-}
 .background {
 	background-image: url("/assets/images/background.svg");
 	background-repeat: no-repeat;
