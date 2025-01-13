@@ -5,7 +5,8 @@ import FontSelector from "./FontSelector";
 
 export default function Menu({ editor }) {
 	const handleMouseDown = (event) => {
-		event.preventDefault(); // Prevent focus loss
+		if (event.target.closest("select")) return;
+		event.preventDefault();
 	};
 	return (
 		<div
