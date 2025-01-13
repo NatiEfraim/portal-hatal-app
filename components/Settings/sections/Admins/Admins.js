@@ -11,6 +11,8 @@ import "@styles/loader.css";
 import SectionNotFound from "@components/ui/SectionNotFound";
 export default function Admins({ admins, closePopup, user, updateData }) {
 	const [data, setData] = useState(admins);
+	console.log("initial", admins);
+	console.log("data", data);
 	const [query, setQuery] = useState("");
 	const [userData, setUserData] = useState(initialADFSUserData);
 	const [popup, setPopup] = useState(false);
@@ -54,9 +56,17 @@ export default function Admins({ admins, closePopup, user, updateData }) {
 	// memozied this function since its passed as a prop to the popup which caused infinite rerenders
 	const checkPersonalNumberExists = useCallback(
 		(personalNumber) => {
-			return data.some((admin) => admin?.personal_number === personalNumber);
+			const existsInData = data.some(
+				(admin) => admin?.personal_number === personalNumber
+			);
+			const existsInInitial = admins.some(
+				(admin) =>
+					admin?.personal_number === personalNumber &&
+					!data.some((item) => item.uuid === admin.uuid)
+			);
+			return existsInData || existsInInitial;
 		},
-		[data]
+		[data, admins]
 	);
 	const closeAddPopup = () => {
 		setUserData(initialADFSUserData);
