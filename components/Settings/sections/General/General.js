@@ -10,11 +10,6 @@ export default function General({ general, updateData, closePopup }) {
 		JSON.stringify(normalizeObject(text)) !==
 		JSON.stringify(normalizeObject(general));
 
-	console.log("hasChanges: ", hasChanges);
-
-	console.log("Original general:", general);
-	console.log("Modified text:", text);
-
 	async function primaryAction() {
 		await updateData(text);
 	}

@@ -11,8 +11,7 @@ import "@styles/loader.css";
 import SectionNotFound from "@components/ui/SectionNotFound";
 export default function Admins({ admins, closePopup, user, updateData }) {
 	const [data, setData] = useState(admins);
-	console.log("initial", admins);
-	console.log("data", data);
+
 	const [query, setQuery] = useState("");
 	const [userData, setUserData] = useState(initialADFSUserData);
 	const [popup, setPopup] = useState(false);

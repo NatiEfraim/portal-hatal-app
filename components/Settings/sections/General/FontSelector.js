@@ -5,14 +5,12 @@ import { useState } from "react";
 export default function FontSelector({ editor }) {
 	const [isOpen, setIsOpen] = useState(false);
 
-	// TODO: make Rubik and Alef fonts work
 	const fonts = [
 		{ name: "אריאל", identifier: "Arial" },
 		{ name: "דוד", identifier: "David Libre" },
 		{ name: "רוביק", identifier: "Rubik" },
 		{ name: "אלף", identifier: "Alef" },
 	];
-	console.log(fonts);
 
 	const anyFontActive = fonts.some(({ identifier }) =>
 		editor.isActive("textStyle", { fontFamily: identifier })
