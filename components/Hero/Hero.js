@@ -62,6 +62,13 @@ export default function Hero({
 						<Link
 							href="#navigation"
 							className="flex items-center justify-center text-center font-main  rounded-lg  disabled:opacity-30 disabled:cursor-not-allowed  cursor-pointer focus-visible:outline-lightBlue outline-offset-1  outline-none bg-blue font-medium base__m-clamp screenXS:py-3 screenXS:px-6 px-4 py-2 gap-2 hover:brightness-90 transition duration-500 ease "
+							onClick={(e) => {
+								e.preventDefault();
+								const target = document.querySelector("#navigation");
+								if (target) {
+									target.scrollIntoView({ behavior: "smooth" }); // Smooth scroll
+								}
+							}}
 						>
 							אתרים וקישורים שימושיים
 							<Image
