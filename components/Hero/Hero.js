@@ -12,7 +12,7 @@ import Document from "@tiptap/extension-document";
 import Bold from "@tiptap/extension-bold";
 import { Color } from "@tiptap/extension-color";
 import TextStyle from "@tiptap/extension-text-style";
-import { smoothScrollTo } from "@utils/hooks";
+import FontFamily from "@tiptap/extension-font-family";
 export default function Hero({
 	user,
 	header,
@@ -51,6 +51,7 @@ export default function Hero({
 										Text,
 										Bold,
 										Heading,
+										FontFamily,
 										TextStyle,
 										Color,
 									]),
