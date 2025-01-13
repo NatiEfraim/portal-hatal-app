@@ -1,15 +1,26 @@
 import Button from "@components/ui/Button";
 
 import { ChevronDown } from "lucide-react";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
 export default function ColorSelector({ editor }) {
 	const [isOpen, setIsOpen] = useState(false);
-
+	const dropdownRef = useRef(null);
 	const currentColor = editor.getAttributes("textStyle").color;
-
+	useEffect(() => {
+		const handleClickOutside = (event) => {
+			const eventPath = event.composedPath();
+			if (!eventPath.includes(dropdownRef.current)) {
+				setIsOpen(false);
+			}
+		};
+		window.addEventListener("click", handleClickOutside);
+		return () => {
+			window.removeEventListener("click", handleClickOutside);
+		};
+	}, []);
 	return (
-		<div className="relative">
+		<div className="relative" ref={dropdownRef}>
 			<Button
 				tabIndex={-1}
 				className={` !p-1 w-fit h-full

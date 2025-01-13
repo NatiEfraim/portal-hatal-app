@@ -1,6 +1,6 @@
 import Button from "@components/ui/Button";
 import { BookType } from "lucide-react";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
 export default function FontSelector({ editor }) {
 	const [isOpen, setIsOpen] = useState(false);
@@ -11,12 +11,24 @@ export default function FontSelector({ editor }) {
 		{ name: "רוביק", identifier: "Rubik" },
 		{ name: "אלף", identifier: "Alef" },
 	];
-
+	const dropdownRef = useRef(null);
+	useEffect(() => {
+		const handleClickOutside = (event) => {
+			const eventPath = event.composedPath();
+			if (!eventPath.includes(dropdownRef.current)) {
+				setIsOpen(false);
+			}
+		};
+		window.addEventListener("click", handleClickOutside);
+		return () => {
+			window.removeEventListener("click", handleClickOutside);
+		};
+	}, []);
 	const anyFontActive = fonts.some(({ identifier }) =>
 		editor.isActive("textStyle", { fontFamily: identifier })
 	);
 	return (
-		<div className="relative">
+		<div className="relative" ref={dropdownRef}>
 			<Button
 				tabIndex={-1}
 				className={`!py-1 !~px-1/2 w-fit h-full ${
