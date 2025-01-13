@@ -4,8 +4,14 @@ import ColorSelector from "./ColorSelector";
 import FontSelector from "./FontSelector";
 
 export default function Menu({ editor }) {
+	const handleMouseDown = (event) => {
+		event.preventDefault(); // Prevent focus loss
+	};
 	return (
-		<div className="bg-blue border-r border-l border-blue text-white rounded-t-lg py-1 ~px-2/4 flex h-fit ~gap-1/3">
+		<div
+			className="bg-blue border-r border-l border-blue text-white rounded-t-lg py-1 ~px-2/4 flex h-fit ~gap-1/3"
+			onMouseDown={handleMouseDown}
+		>
 			<div className="flex ~gap-1/3">
 				{/* UNDO */}
 				<Button

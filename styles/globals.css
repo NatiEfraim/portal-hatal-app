@@ -67,6 +67,27 @@ body {
 	font-style: normal;
 }
 
+/* Rubik Variable Font */
+@font-face {
+	font-family: "Rubik";
+	src: url("/fonts/Rubik-VariableFont_wght.ttf") format("truetype");
+	font-weight: 100 900; /* Variable weight range */
+}
+
+/* Alef Bold */
+@font-face {
+	font-family: "Alef";
+	src: url("/fonts/Alef-Bold.ttf") format("truetype");
+	font-weight: 700; /* Bold */
+}
+
+/* Alef Regular */
+@font-face {
+	font-family: "Alef";
+	src: url("/fonts/Alef-Regular.ttf") format("truetype");
+	font-weight: 400; /* Regular */
+}
+
 .special-image {
 	-webkit-box-reflect: below 1px
 		linear-gradient(transparent, transparent, #0002, #0004);

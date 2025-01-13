@@ -1,10 +1,10 @@
 import Button from "@components/ui/Button";
 import { BookType } from "lucide-react";
-import { useRef, useState } from "react";
+import { useState } from "react";
 
 export default function FontSelector({ editor }) {
 	const [isOpen, setIsOpen] = useState(false);
-	const dropdownRef = useRef(null);
+
 	// TODO: make Rubik and Alef fonts work
 	const fonts = [
 		{ name: "אריאל", identifier: "Arial" },
@@ -14,18 +14,17 @@ export default function FontSelector({ editor }) {
 	];
 	console.log(fonts);
 
-	const handleBlur = (e) => {
-		if (dropdownRef.current && !dropdownRef.current.contains(e.relatedTarget)) {
-			setIsOpen(false);
-		}
-	};
+	const anyFontActive = fonts.some(({ identifier }) =>
+		editor.isActive("textStyle", { fontFamily: identifier })
+	);
 	return (
 		<div className="relative">
 			<Button
 				tabIndex={-1}
-				className="!py-1 !~px-1/2 w-fit h-full"
+				className={`!py-1 !~px-1/2 w-fit h-full ${
+					anyFontActive ? "is-active" : ""
+				}`}
 				onClick={() => setIsOpen((prevIsOpen) => !prevIsOpen)}
-				onBlur={handleBlur}
 			>
 				<BookType />
 			</Button>
@@ -34,7 +33,6 @@ export default function FontSelector({ editor }) {
 					className={`absolute w-fit h-fit bg-white rounded-lg left-1/2 -top-full -translate-x-1/2 translate-y-1/2 shadow-lg z-20 border border-[#CFCFCF] text-black ${
 						fonts.length > 4 ? "pr-2" : ""
 					}`}
-					ref={dropdownRef}
 				>
 					<div
 						className="relative max-h-[192px] overflow-y-auto overscroll-contain scroll-smooth scrollbar"
