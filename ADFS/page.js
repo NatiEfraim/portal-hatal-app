@@ -8,7 +8,7 @@ import Loader from "@components/ui/Loader";
 
 import { useEffect, useState } from "react";
 import { toast } from "react-toastify";
-import { DEFAULT_ERROR_MESSAGE } from "@utils/data";
+import { DEFAULT_ERROR_MESSAGE, initialGeneralData } from "@utils/data";
 
 export default function Home() {
 	const { user, login } = useAuth();
@@ -44,7 +44,9 @@ export default function Home() {
 						axios.get("/websites"),
 					]);
 				setHeader(headerRes?.data ?? {});
-				setGeneral(generalRes?.data ?? {});
+				setGeneral(
+					generalRes?.data?.content ? generalRes?.data : initialGeneralData
+				);
 				setRahtal(rahtalRes?.data?.data ?? {});
 				setWebsites(websitesRes?.data?.data ?? []);
 			} catch (error) {
@@ -114,7 +116,7 @@ export default function Home() {
 		try {
 			const response = await axios.get("/general");
 
-			setGeneral(response?.data ?? {});
+			setGeneral(response?.data?.content ? response?.data : initialGeneralData);
 		} catch (error) {
 			toast.error(error?.response?.data?.message ?? DEFAULT_ERROR_MESSAGE);
 		}

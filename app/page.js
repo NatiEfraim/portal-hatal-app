@@ -5,6 +5,7 @@ import Header from "@components/Header";
 import Hero from "@components/Hero/Hero";
 import Navigation from "@components/Navigation/Navigation";
 import Loader from "@components/ui/Loader";
+import { initialGeneralData } from "@utils/data";
 
 import { useEffect, useState } from "react";
 import { toast } from "react-toastify";
@@ -34,7 +35,9 @@ export default function Home() {
 					]);
 
 				setHeader(headerRes?.data ?? {});
-				setGeneral(generalRes?.data ?? {});
+				setGeneral(
+					generalRes?.data?.content ? generalRes?.data : initialGeneralData
+				);
 				setRahtal(rahtalRes?.data?.data ?? {});
 				setWebsites(websitesRes?.data?.data ?? []);
 			} catch (error) {
@@ -103,7 +106,7 @@ export default function Home() {
 		try {
 			const response = await axios.get("/general");
 
-			setGeneral(response?.data ?? {});
+			setGeneral(response?.data?.content ? response?.data : initialGeneralData);
 		} catch (error) {
 			toast.error(error?.response?.data?.message ?? DEFAULT_ERROR_MESSAGE);
 		}
