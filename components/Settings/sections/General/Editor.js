@@ -17,6 +17,7 @@ import { FontSize } from "./FontSize";
 
 const Editor = ({ text, setText }) => {
 	const limit = 500;
+	console.log("text", text);
 
 	const editor = useEditor({
 		content: text,
@@ -29,7 +30,7 @@ const Editor = ({ text, setText }) => {
 		editorProps: {
 			attributes: {
 				class:
-					"prose prose-sm sm:prose lg:prose-lg xl:prose-2xl  focus:outline-none p-2  text-[24px]",
+					"prose prose-sm sm:prose lg:prose-lg xl:prose-2xl  focus:outline-none p-2  text-m",
 			},
 		},
 

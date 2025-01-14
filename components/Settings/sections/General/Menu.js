@@ -6,12 +6,11 @@ import FontSizeSelector from "./FontSizeSelector";
 
 export default function Menu({ editor }) {
 	const handleMouseDown = (event) => {
-		if (event.target.closest("select")) return;
 		event.preventDefault();
 	};
 	return (
 		<div
-			className="bg-blue border-r border-l border-blue text-white rounded-t-lg py-1 ~px-2/4 flex h-fit ~gap-1/3"
+			className="bg-blue border-r border-l border-blue text-white rounded-t-lg py-1 ~px-2/4 flex h-fit items-center ~gap-1/3"
 			onMouseDown={handleMouseDown}
 		>
 			<div className="flex ~gap-1/3">

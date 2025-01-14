@@ -40,7 +40,7 @@ export default function FontSelector({ editor }) {
 			</Button>
 			{isOpen && (
 				<div
-					className={`absolute w-fit h-fit bg-white rounded-lg left-1/2 -top-full -translate-x-1/2 translate-y-1/2 shadow-lg z-20 border border-[#CFCFCF] text-black ${
+					className={`absolute w-fit h-fit bg-white rounded-lg left-1/2 -top-[50px] -translate-x-1/2 translate-y-1/2  shadow-lg z-20 border border-[#CFCFCF] text-black ${
 						fonts.length > 4 ? "pr-2" : ""
 					}`}
 				>
