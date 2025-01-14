@@ -1,15 +1,22 @@
 import SettingsActions from "@components/ui/SettingsActions";
 import Editor from "./Editor";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { normalizeObject } from "@utils/validate";
 
-export default function General({ general, updateData, closePopup }) {
+export default function General({
+	general,
+	updateData,
+	closePopup,
+	setSectionHasChanges,
+}) {
 	const [text, setText] = useState(general);
 
 	const hasChanges =
 		JSON.stringify(normalizeObject(text)) !==
 		JSON.stringify(normalizeObject(general));
-
+	useEffect(() => {
+		setSectionHasChanges(hasChanges);
+	}, [hasChanges]);
 	async function primaryAction() {
 		await updateData(text);
 	}

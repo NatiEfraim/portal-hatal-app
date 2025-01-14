@@ -10,14 +10,21 @@ import SortableWebsites from "./SortableWebsites";
 import { initialWebsiteData } from "@utils/data";
 import { toast } from "react-toastify";
 
-export default function Websites({ websites, closePopup, updateData }) {
+export default function Websites({
+	websites,
+	closePopup,
+	updateData,
+	setSectionHasChanges,
+}) {
 	const [data, setData] = useState(websites);
 	const [query, setQuery] = useState("");
 	const [websiteData, setWebsiteData] = useState(initialWebsiteData);
 	const [popup, setPopup] = useState(false);
 	const [edit, setEdit] = useState([]);
 	const hasChanges = JSON.stringify(data) !== JSON.stringify(websites);
-
+	useEffect(() => {
+		setSectionHasChanges(hasChanges);
+	}, [hasChanges]);
 	const normalizedQuery = query.trim().toLowerCase();
 	const preprocessedData = data.map((website) => ({
 		...website,

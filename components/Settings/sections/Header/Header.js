@@ -1,13 +1,21 @@
 import Input from "@components/ui/Input";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import SettingsActions from "@components/ui/SettingsActions";
 import SortableIcons from "./SortableIcons";
-export default function Header({ header, updateData, closePopup }) {
+export default function Header({
+	header,
+	updateData,
+	closePopup,
+	setSectionHasChanges,
+}) {
 	const [data, setData] = useState(header);
 
 	const limit = 4;
 	const hasChanges = JSON.stringify(data) !== JSON.stringify(header);
+	useEffect(() => {
+		setSectionHasChanges(hasChanges);
+	}, [hasChanges]);
 	async function primaryAction() {
 		const updatedData = structuredClone(data);
 

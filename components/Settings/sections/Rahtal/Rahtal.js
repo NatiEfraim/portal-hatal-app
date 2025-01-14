@@ -6,7 +6,12 @@ import SettingsActions from "@components/ui/SettingsActions";
 import { useEffect, useRef, useState } from "react";
 import { toast } from "react-toastify";
 
-export default function Rahtal({ rahtal, updateData, closePopup }) {
+export default function Rahtal({
+	rahtal,
+	updateData,
+	closePopup,
+	setSectionHasChanges,
+}) {
 	const [data, setData] = useState(rahtal);
 
 	const fileInputRef = useRef(null);
@@ -21,6 +26,9 @@ export default function Rahtal({ rahtal, updateData, closePopup }) {
 		};
 		return JSON.stringify(normalizedData) !== JSON.stringify(normalizedRahtal);
 	})();
+	useEffect(() => {
+		setSectionHasChanges(hasChanges);
+	}, [hasChanges]);
 
 	function handleInputChange(event) {
 		const { name, value } = event?.target;

@@ -9,13 +9,22 @@ import PopupConent from "./PopupConent";
 import { initialADFSUserData } from "@utils/data";
 import "@styles/loader.css";
 import SectionNotFound from "@components/ui/SectionNotFound";
-export default function Admins({ admins, closePopup, user, updateData }) {
+export default function Admins({
+	admins,
+	closePopup,
+	user,
+	updateData,
+	setSectionHasChanges,
+}) {
 	const [data, setData] = useState(admins);
 
 	const [query, setQuery] = useState("");
 	const [userData, setUserData] = useState(initialADFSUserData);
 	const [popup, setPopup] = useState(false);
 	const hasChanges = JSON.stringify(data) !== JSON.stringify(admins);
+	useEffect(() => {
+		setSectionHasChanges(hasChanges);
+	}, [hasChanges]);
 	const normalizedQuery = query.trim().toLowerCase();
 	const filteredData = normalizedQuery
 		? data.filter(
