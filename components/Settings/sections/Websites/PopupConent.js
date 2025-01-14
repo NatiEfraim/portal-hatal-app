@@ -54,7 +54,7 @@ export default function PopupConent({ data, setData }) {
 						className="w-auto h-auto max-w-[200px] max-h-[160px] shrink-0 "
 					/>
 				</div>
-				<span className="text-base text-blue">מידות המסגרת הן 400x477</span>
+				<span className="text-base text-blue">מידות המסגרת הן 200x160</span>
 				<div className="flex gap-8">
 					<Upload
 						fileId="upload"

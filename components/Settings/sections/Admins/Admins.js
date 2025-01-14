@@ -78,19 +78,12 @@ export default function Admins({ admins, closePopup, user, updateData }) {
 		setUserData(initialADFSUserData);
 		closeAddPopup();
 	}
-	useEffect(() => {
-		const section = document.getElementById("settings-section");
-		if (popup) {
-			section.classList.remove("overflow-y-auto");
-		} else {
-			section.classList.add("overflow-y-auto");
-		}
-	}, [popup]);
 
 	return (
 		<>
 			{popup && (
 				<Popup
+					popup={popup}
 					data={userData}
 					setData={setUserData}
 					checkAlreadyExists={checkPersonalNumberExists}

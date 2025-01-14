@@ -159,19 +159,13 @@ export default function Websites({ websites, closePopup, updateData }) {
 		setPopup(false);
 	};
 	const openAddPopup = () => setPopup(true);
-	useEffect(() => {
-		const section = document.getElementById("settings-section");
-		if (popup) {
-			section.classList.remove("overflow-y-auto");
-		} else {
-			section.classList.add("overflow-y-auto");
-		}
-	}, [popup]);
+
 	return (
 		<>
 			{popup && (
 				<Popup
 					className="!w-4/5"
+					popup={popup}
 					data={websiteData}
 					setData={setWebsiteData}
 					isDisabled={

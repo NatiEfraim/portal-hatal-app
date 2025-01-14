@@ -1,6 +1,4 @@
-import { X } from "lucide-react";
-import React, { useEffect, useState } from "react";
-import Button from "./Button";
+import { useEffect } from "react";
 import SettingsActions from "./SettingsActions";
 import FocusTrap from "./FocusTrap";
 import clsx from "clsx";
@@ -9,6 +7,7 @@ import Close from "./Close";
 export default function Popup({
 	checkAlreadyExists,
 	isDisabled,
+	popup,
 	data,
 	setData,
 	content,
@@ -17,6 +16,14 @@ export default function Popup({
 	title,
 	className,
 }) {
+	useEffect(() => {
+		const section = document.getElementById("settings-section");
+		if (popup) {
+			section.classList.remove("overflow-y-auto");
+		} else {
+			section.classList.add("overflow-y-auto");
+		}
+	}, [popup]);
 	return (
 		<FocusTrap className="w-full h-full absolute  inset-0  flex justify-center  items-center bg-[#00000040] backdrop-blur-sm   z-40   ">
 			<div
