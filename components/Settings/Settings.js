@@ -130,7 +130,10 @@ export default function Settings({
 					</div>
 				</div>
 				{/* content */}
-				<section className="relative   text-dark  flex-1 h-full settings__section-clamp pt-10  max-h-[1031px] overflow-y-auto scroll-smooth overscroll-contain  ">
+				<section
+					className="relative w-full h-full   text-dark  flex-1  settings__section-clamp pt-10  max-h-[1031px] overflow-y-auto  scroll-smooth overscroll-contain  "
+					id="settings-section"
+				>
 					<div className="w-full h-full flex flex-col gap-10 ">
 						<Close action={closePopup} />
 						<h2 className="text-lg text-dark font-semibold ">
