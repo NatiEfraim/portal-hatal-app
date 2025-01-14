@@ -13,6 +13,7 @@ import Bold from "@tiptap/extension-bold";
 import { Color } from "@tiptap/extension-color";
 import TextStyle from "@tiptap/extension-text-style";
 import FontFamily from "@tiptap/extension-font-family";
+import { FontSize } from "@components/Settings/sections/General/FontSize";
 export default function Hero({
 	user,
 	header,
@@ -50,7 +51,7 @@ export default function Hero({
 										Paragraph,
 										Text,
 										Bold,
-										Heading,
+										FontSize,
 										FontFamily,
 										TextStyle,
 										Color,

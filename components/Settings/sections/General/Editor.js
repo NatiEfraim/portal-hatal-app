@@ -1,7 +1,6 @@
 "use client";
 import "@styles/tiptap.css";
 import { useEditor, EditorContent } from "@tiptap/react";
-import Heading from "@tiptap/extension-heading";
 import Text from "@tiptap/extension-text";
 import Paragraph from "@tiptap/extension-paragraph";
 import Document from "@tiptap/extension-document";
@@ -14,13 +13,19 @@ import History from "@tiptap/extension-history";
 import CharCounter from "./CharCounter";
 import FontFamily from "@tiptap/extension-font-family";
 import Menu from "./Menu";
+import { FontSize } from "./FontSize";
 
 const Editor = ({ text, setText }) => {
 	const limit = 500;
+
 	const editor = useEditor({
 		content: text,
 		immediatelyRender: false,
 		autofocus: "end",
+		enableContentCheck: true,
+		onContentError({ editor, error }) {
+			console.error("error", error);
+		},
 		editorProps: {
 			attributes: {
 				class:
@@ -38,7 +43,7 @@ const Editor = ({ text, setText }) => {
 			Paragraph,
 			Text,
 			History,
-			Heading.configure({ levels: [1, 2, 3] }),
+			FontSize,
 			Bold,
 			Placeholder.configure({ placeholder: "כתוב משהו..." }),
 			CharacterCount.configure({
