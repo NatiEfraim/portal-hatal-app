@@ -1,3 +1,4 @@
+import clsx from "clsx";
 import Button from "./Button";
 
 export default function SettingsActions({
@@ -6,6 +7,7 @@ export default function SettingsActions({
 	secondaryAction,
 	primaryText,
 	secondaryText,
+	className,
 }) {
 	return (
 		<div className="w-full  flex gap-2 justify-end  ">
@@ -19,7 +21,10 @@ export default function SettingsActions({
 			<Button
 				tabIndex={isDisabled ? -1 : 0}
 				disabled={isDisabled}
-				className="text-white bg-blue text-m font-medium  whitespace-nowrap"
+				className={clsx(
+					"text-white bg-blue text-m font-medium  whitespace-nowrap",
+					className
+				)}
 				onClick={primaryAction}
 			>
 				{primaryText}
