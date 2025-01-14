@@ -39,9 +39,9 @@ export default function PopupConent({ data, setData }) {
 		}
 	}
 	return (
-		<div className="flex flex-col settingsMenuNormal:flex-row  ~gap-6/10 ">
+		<div className="flex flex-col settingsMenuNormal:flex-row   ~gap-6/10 ">
 			<div className=" flex flex-col justify-center items-center gap-4">
-				<div className="w-[200px] h-[160px] flex items-center justify-center ">
+				<div className="w-[200px] h-[160px] flex  items-center justify-center ">
 					<ImageWithFallback
 						alt="rahtal settings image"
 						width={200}
@@ -54,7 +54,7 @@ export default function PopupConent({ data, setData }) {
 						className="w-auto h-auto max-w-[200px] max-h-[160px] shrink-0 "
 					/>
 				</div>
-
+				<span className="text-base text-blue">מידות המסגרת הן 400x477</span>
 				<div className="flex gap-8">
 					<Upload
 						fileId="upload"

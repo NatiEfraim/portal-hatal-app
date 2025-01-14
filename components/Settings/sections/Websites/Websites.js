@@ -1,7 +1,7 @@
 import Button from "@components/ui/Button";
 import Search from "@components/ui/Search";
 import { CirclePlus } from "lucide-react";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import SettingsActions from "@components/ui/SettingsActions";
 import { v4 as uuidv4 } from "uuid";
 import Popup from "@components/ui/Popup";
@@ -159,7 +159,14 @@ export default function Websites({ websites, closePopup, updateData }) {
 		setPopup(false);
 	};
 	const openAddPopup = () => setPopup(true);
-
+	useEffect(() => {
+		const section = document.getElementById("settings-section");
+		if (popup) {
+			section.classList.remove("overflow-y-auto");
+		} else {
+			section.classList.add("overflow-y-auto");
+		}
+	}, [popup]);
 	return (
 		<>
 			{popup && (
