@@ -16,6 +16,11 @@ export const initialWebsiteData = {
 	image: "",
 };
 
+export const initialGeneralData = {
+	content: [{ type: "paragraph" }],
+	type: "doc",
+};
+
 export async function getADFSUser(personalNumber) {
 	try {
 		const response = await axios.get(`/users/${personalNumber}`);
