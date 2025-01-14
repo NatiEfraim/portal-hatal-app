@@ -114,7 +114,8 @@ export default function Header({ header, updateData, closePopup }) {
 						<h2 className="text-lightGray w-fit text-base">סמלים</h2>
 						<p className="w-fit text-blue text-sm ">
 							בחירת הסמלים שיופיעו בשורת הכותרת. ניתן לבחור עד ארבעה סמלים
-							ובעזרת גרירה לשנות את הסדר.
+							,בגודל מומלץ של <strong>50x50</strong>, ובעזרת גרירה לשנות את
+							הסדר.
 						</p>
 					</div>
 					<SortableIcons data={data?.icons} setData={setData} limit={limit} />

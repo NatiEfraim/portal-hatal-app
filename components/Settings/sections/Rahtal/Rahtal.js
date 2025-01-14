@@ -108,8 +108,8 @@ export default function Rahtal({ rahtal, updateData, closePopup }) {
 					<div className="flex flex-col gap-4 shrink-0">
 						<div>
 							<p className="text-lightGray text-base w-fit">תמונת הרחט"ל</p>
-							<span className="text-blue" dir="ltr">
-								400x477 מידות המסגרת הן{" "}
+							<span className="text-blue text-right">
+								מידות המסגרת הן 400x477
 							</span>
 						</div>
 						<div className="w-[350px] h-[350px] flex items-center justify-center rounded-lg">
