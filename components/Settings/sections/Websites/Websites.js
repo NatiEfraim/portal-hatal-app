@@ -1,6 +1,6 @@
 import Button from "@components/ui/Button";
 import Search from "@components/ui/Search";
-import { CirclePlus } from "lucide-react";
+import { AlertCircle, CirclePlus } from "lucide-react";
 import { useEffect, useState } from "react";
 import SettingsActions from "@components/ui/SettingsActions";
 import { v4 as uuidv4 } from "uuid";
@@ -70,9 +70,6 @@ export default function Websites({
 		}
 	}
 	function handleImageDelete(uuid) {
-		console.log("data", data);
-		console.log("uuid", uuid);
-
 		setData((prevData) =>
 			prevData.map((website) =>
 				website.uuid === uuid ? { ...website, image: "" } : website
@@ -87,32 +84,39 @@ export default function Websites({
 		setData(updatedData);
 		setEdit(updatedEdit);
 	}
-	function checkWebsiteUnique() {
+	function checkWebsiteUnique(uuid) {
 		const errors = [];
-		if (
-			data?.some(
+
+		const isDuplicate = (field, value, excludedUuid) => {
+			return data.some(
 				(website) =>
-					website?.name?.toLowerCase().trim() ===
-					websiteData?.name?.toLowerCase().trim()
-			)
-		) {
+					website?.uuid !== excludedUuid &&
+					website?.[field]?.toLowerCase().trim() === value?.toLowerCase().trim()
+			);
+		};
+
+		const websiteToValidate = uuid
+			? data.find((website) => website.uuid === uuid)
+			: websiteData;
+
+		if (!websiteToValidate) {
+			return { isValid: false, error: ["לא נמצא אתר לעריכה"] };
+		}
+
+		if (isDuplicate("name", websiteToValidate.name, uuid)) {
 			errors.push("אתר עם השם הזה כבר קיים");
 		}
 
-		if (
-			data?.some(
-				(website) =>
-					website?.link?.toLowerCase().trim() ===
-					websiteData?.link?.toLowerCase().trim()
-			)
-		) {
+		if (isDuplicate("link", websiteToValidate.link, uuid)) {
 			errors.push("אתר עם הקישור הזה כבר קיים");
 		}
+
 		if (errors.length > 0) {
 			return { isValid: false, error: errors };
 		}
 		return { isValid: true, error: null };
 	}
+
 	async function handleWebsiteCreation() {
 		const { uuid, position, ...rest } = websiteData;
 		const emptyFields = Object.values(rest).some((value) => {
@@ -240,13 +244,18 @@ export default function Websites({
 					</div>
 				</div>
 				<div
-					className={`flex w-full ${
+					className={`flex w-full gap-2 items-center ${
 						edit.length ? "justify-between" : "justify-end"
 					} `}
 				>
 					{edit.length !== 0 && (
-						<div className="text-red text-base w-fit text-center flex items-center font-semibold">
-							יש {edit.length} שדות בעריכה
+						<div className="text-red text-base w-fit text-center flex items-center font-semibold gap-1">
+							<AlertCircle className="screenS:block hidden w-7 h-7" />
+							<span>
+								{edit.length === 1
+									? "שדה בעריכה"
+									: `${edit.length} שדות בעריכה`}
+							</span>
 						</div>
 					)}
 					<SettingsActions

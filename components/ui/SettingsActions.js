@@ -10,7 +10,7 @@ export default function SettingsActions({
 	className,
 }) {
 	return (
-		<div className="flex gap-2 justify-end  ">
+		<div className="flex gap-2 justify-end  max-h-[54px]  ">
 			<Button
 				tabIndex={0}
 				className="text-lightGray border-[1.5px] border-[#F1F1F1] bg-white   text-m font-medium  "
