@@ -18,7 +18,6 @@
 		"@tiptap/extension-color": "^2.10.3",
 		"@tiptap/extension-document": "^2.10.3",
 		"@tiptap/extension-font-family": "^2.11.2",
-		"@tiptap/extension-heading": "^2.10.3",
 		"@tiptap/extension-history": "^2.10.3",
 		"@tiptap/extension-paragraph": "^2.10.3",
 		"@tiptap/extension-placeholder": "^2.10.3",
