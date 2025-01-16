@@ -106,6 +106,28 @@ export default function Websites({
 		return { isValid: true, error: null };
 	}
 	async function handleWebsiteCreation() {
+		const { uuid, position, ...rest } = websiteData;
+		const emptyFields = Object.values(rest).some((value) => {
+			if (value instanceof File) {
+				return false;
+			}
+			return value.trim() === "";
+		});
+
+		const allFields = document.querySelectorAll(".validate");
+		allFields.forEach((field) => {
+			const fieldValue =
+				field.name === "image"
+					? !websiteData[field.id]?.name
+					: websiteData[field.id];
+
+			field.classList.toggle("invalid", fieldValue === "" || !fieldValue);
+		});
+
+		if (emptyFields) {
+			return;
+		}
+
 		const isUnique = checkWebsiteUnique();
 		if (!isUnique?.isValid) {
 			isUnique?.error.forEach((error, index) =>
@@ -175,12 +197,7 @@ export default function Websites({
 					popup={popup}
 					data={websiteData}
 					setData={setWebsiteData}
-					isDisabled={
-						!websiteData?.name ||
-						!websiteData?.link ||
-						!websiteData?.image ||
-						!websiteData?.description
-					}
+					isDisabled={false}
 					primaryAction={handleWebsiteCreation}
 					content={(props) => <PopupConent {...props} />}
 					closePopup={closeAddPopup}

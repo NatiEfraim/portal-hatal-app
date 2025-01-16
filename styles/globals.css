@@ -240,3 +240,7 @@ I increase from 21inch to 27inch by 1.4
 .websites__inputs-title-clamp {
 	font-size: clamp(1.25rem, 0.874rem + 1.203vw, 1.75rem);
 }
+
+.invalid {
+	outline: 2px solid red !important;
+}

@@ -41,7 +41,10 @@ export default function PopupConent({ data, setData }) {
 	return (
 		<div className="flex flex-col settingsMenuNormal:flex-row   ~gap-6/10 ">
 			<div className=" flex flex-col justify-center items-center gap-4">
-				<div className="w-[200px] h-[160px] flex  items-center justify-center ">
+				<div
+					className="w-[200px] h-[160px] flex  items-center justify-center validate rounded-[9.6px] "
+					id="image"
+				>
 					<ImageWithFallback
 						alt="rahtal settings image"
 						width={200}
@@ -59,7 +62,7 @@ export default function PopupConent({ data, setData }) {
 					<Upload
 						fileId="upload"
 						fileInputRef={fileInputRef}
-						buttonClassName="!p-3 !rounded-full w-fit bg-[#F0F6FE] "
+						buttonClassName="!p-3 !rounded-full w-fit bg-[#F0F6FE]  "
 						iconClassName="w-8 h-8 text-blue"
 						handleAdd={handleAdd}
 					/>
@@ -83,7 +86,7 @@ export default function PopupConent({ data, setData }) {
 						placeholder="---"
 						required={true}
 						max={30}
-						className="placeholder:text-blue text-m"
+						className="placeholder:text-blue text-m validate"
 						handleChange={handleChange}
 						value={data?.name}
 					/>
@@ -101,7 +104,7 @@ export default function PopupConent({ data, setData }) {
 						placeholder="---"
 						max={45}
 						required={true}
-						className="placeholder:text-blue text-m"
+						className="placeholder:text-blue text-m validate"
 						handleChange={handleChange}
 						value={data?.description}
 					/>
@@ -115,7 +118,7 @@ export default function PopupConent({ data, setData }) {
 						name="link"
 						required={true}
 						placeholder="---"
-						className="placeholder:text-blue text-m"
+						className="placeholder:text-blue text-m validate"
 						handleChange={handleChange}
 						value={data?.link}
 					/>

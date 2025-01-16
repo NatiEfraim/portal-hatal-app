@@ -51,6 +51,7 @@ export default function PopupConent({ data, setData, checkAlreadyExists }) {
 					name="personal_number"
 					placeholder="---"
 					className="placeholder:text-blue text-m "
+					required={true}
 					value={personalNumber}
 					handleChange={handleChange}
 				/>

@@ -83,6 +83,13 @@ export default function Admins({
 	const openAddPopup = () => setPopup(true);
 
 	function addPopupPrimaryAction() {
+		const someEmpty = Object.values(userData).some((value) => value === "");
+		const personalNumberInput = document.getElementById("personal_number");
+		personalNumberInput.classList.toggle("invalid", someEmpty);
+		if (someEmpty) {
+			return;
+		}
+
 		handleAdminAdd();
 		setUserData(initialADFSUserData);
 		closeAddPopup();
@@ -98,7 +105,7 @@ export default function Admins({
 					checkAlreadyExists={checkPersonalNumberExists}
 					primaryAction={addPopupPrimaryAction}
 					className="!w-3/4"
-					isDisabled={!userData?.full_name}
+					isDisabled={false}
 					content={(props) => <PopupConent {...props} />}
 					closePopup={closeAddPopup}
 					title="הוספת מנהל מערכת"
