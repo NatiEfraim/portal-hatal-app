@@ -5,7 +5,6 @@ import Link from "next/link";
 import ImageWithFallback from "@components/ui/ImageWithFallback";
 import { generateHTML } from "@tiptap/core";
 import "@styles/tiptap.css";
-import Heading from "@tiptap/extension-heading";
 import Text from "@tiptap/extension-text";
 import Paragraph from "@tiptap/extension-paragraph";
 import Document from "@tiptap/extension-document";
