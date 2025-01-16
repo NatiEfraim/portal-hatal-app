@@ -36,12 +36,6 @@ const Editor = ({ text, setText }) => {
 		onUpdate: ({ editor }) => {
 			setText(editor.getJSON());
 		},
-		onCreate: ({ editor }) => {
-			editor
-				.chain()
-				.setMark("textStyle", { fontSize: `${defaultFontSize}px` })
-				.run();
-		},
 
 		extensions: [
 			FontFamily,
@@ -50,7 +44,7 @@ const Editor = ({ text, setText }) => {
 			Text,
 			History,
 			FontSize.configure({
-				defaultSize: `${defaultFontSize}px`,
+				defaultFontSize: `${defaultFontSize}px`,
 			}),
 			Bold,
 			Placeholder.configure({ placeholder: "כתוב משהו..." }),

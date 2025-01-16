@@ -7,7 +7,7 @@ export const FontSize = Extension.create({
 	addOptions() {
 		return {
 			types: ["textStyle"],
-			defaultFontSize: "20px",
+			defaultFontSize: "20px", // fallback
 		};
 	},
 
