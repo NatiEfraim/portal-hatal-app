@@ -58,7 +58,7 @@ export default function ImageButtons({
 				/>
 			</label>
 			<Button
-				onClick={handleDelete}
+				onClick={() => handleDelete(uuid)}
 				disabled={isDisabled}
 				tabIndex={isDisabled ? -1 : tabIndex}
 				title="Delete Image"
