@@ -17,7 +17,7 @@ import { FontSize } from "./FontSize";
 
 const Editor = ({ text, setText }) => {
 	const limit = 500;
-
+	const defaultFontSize = 20;
 	const editor = useEditor({
 		content: text,
 		immediatelyRender: false,
@@ -35,6 +35,13 @@ const Editor = ({ text, setText }) => {
 
 		onUpdate: ({ editor }) => {
 			setText(editor.getJSON());
+		},
+		onCreate: ({ editor }) => {
+			editor
+				.chain()
+				.focus()
+				.setMark("textStyle", { fontSize: `${defaultFontSize}px` })
+				.run();
 		},
 
 		extensions: [
