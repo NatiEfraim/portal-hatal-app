@@ -29,7 +29,7 @@ export default function Popup({
 
 						{content({ data, setData, checkAlreadyExists })}
 					</div>
-					<div className="w-full flex items-center justify-start">
+					<div className="w-full flex items-center justify-end">
 						<SettingsActions
 							isDisabled={isDisabled}
 							primaryText="הוסף"

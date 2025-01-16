@@ -70,6 +70,9 @@ export default function Websites({
 		}
 	}
 	function handleImageDelete(uuid) {
+		console.log("data", data);
+		console.log("uuid", uuid);
+
 		setData((prevData) =>
 			prevData.map((website) =>
 				website.uuid === uuid ? { ...website, image: "" } : website
@@ -236,8 +239,16 @@ export default function Websites({
 						<div className="absolute   h-10 bottom-0  w-full pointer-events-none bg-gradient-to-t from-white to-transparent" />
 					</div>
 				</div>
-				<div className="flex">
-					<span className="text-red">there are fields being edited</span>
+				<div
+					className={`flex w-full ${
+						edit.length ? "justify-between" : "justify-end"
+					} `}
+				>
+					{edit.length !== 0 && (
+						<div className="text-red text-base w-fit text-center flex items-center font-semibold">
+							יש {edit.length} שדות בעריכה
+						</div>
+					)}
 					<SettingsActions
 						primaryText="שמור שינויים"
 						secondaryText={hasChanges ? "ביטול" : "סגור"}

@@ -23,7 +23,7 @@ export default function ConfirmPopup({
 							לא נשמרו, האם ברצונך להמשיך בכל זאת?{" "}
 						</p>
 					</div>
-					<div className="w-full flex items-center justify-start">
+					<div className="w-full flex items-center justify-end">
 						<SettingsActions
 							isDisabled={false}
 							primaryText="המשך"
