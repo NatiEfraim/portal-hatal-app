@@ -3,11 +3,9 @@ import { Minus, Plus } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 
 export default function FontSizeSelector({ editor }) {
-	const [fontSize, setFontSize] = useState(() => {
-		return editor?.getAttributes("textStyle")?.fontSize
-			? Number(editor?.getAttributes("textStyle")?.fontSize?.replace("px", ""))
-			: 20;
-	});
+	const fontSize = editor?.getAttributes("textStyle")?.fontSize
+		? Number(editor?.getAttributes("textStyle")?.fontSize?.replace("px", ""))
+		: 20;
 	const [isOpen, setIsOpen] = useState(false);
 	const dropdownRef = useRef(null);
 	useEffect(() => {
@@ -22,17 +20,21 @@ export default function FontSizeSelector({ editor }) {
 			window.removeEventListener("click", handleClickOutside);
 		};
 	}, []);
+	const fontSizes = [20, 24, 28, 32, 36, 40, 44, 48, 52, 56, 60, 64];
 	const incrementFontSize = () => {
+		if (isOpen) setIsOpen(false);
+
 		if (fontSize < 64) {
-			setFontSize((prevFontSize) => prevFontSize + 1);
-			editor.chain().focus().setFontSize(`${fontSize}px`).run();
+			const newFontSize = fontSize + 1;
+			editor.chain().focus().setFontSize(`${newFontSize}px`).run();
 		}
 	};
 
 	const decrementFontSize = () => {
+		if (isOpen) setIsOpen(false);
 		if (fontSize > 20) {
-			setFontSize((prevFontSize) => prevFontSize - 1);
-			editor.chain().focus().setFontSize(`${fontSize}px`).run();
+			const newFontSize = fontSize - 1;
+			editor.chain().focus().setFontSize(`${newFontSize}px`).run();
 		}
 	};
 	return (
@@ -42,6 +44,7 @@ export default function FontSizeSelector({ editor }) {
 					className="!p-1 font-bold  !rounded-full"
 					onClick={incrementFontSize}
 					disabled={fontSize >= 64}
+					tabIndex={-1}
 				>
 					<Plus />
 				</Button>
@@ -55,6 +58,7 @@ export default function FontSizeSelector({ editor }) {
 					className="!p-1 font-bold !rounded-full"
 					onClick={decrementFontSize}
 					disabled={fontSize <= 20}
+					tabIndex={-1}
 				>
 					<Minus />
 				</Button>
@@ -66,28 +70,26 @@ export default function FontSizeSelector({ editor }) {
 						dir="ltr"
 					>
 						<div className="flex flex-col gap-2 p-2 text-base">
-							{/* {fonts.map(({ name, identifier }) => {
+							{fontSizes.map((size, index) => {
 								const isActive = editor.isActive("textStyle", {
-									fontFamily: identifier,
+									fontSize: `${size}px`,
 								});
 
 								return (
 									<button
 										tabIndex={-1}
-										key={identifier}
+										key={index}
 										onClick={() =>
-											isActive
-												? editor.chain().focus().unsetFontFamily().run()
-												: editor.chain().focus().setFontFamily(identifier).run()
+											editor.chain().focus().setFontSize(`${size}px`).run()
 										}
 										className={`py-1 px-2 hover:bg-blue hover:bg-opacity-40 hover:shadow-md rounded-lg ${
 											isActive ? "bg-blue shadow-md text-white" : ""
 										}`}
 									>
-										{name}
+										{size}
 									</button>
 								);
-							})} */}
+							})}
 						</div>
 					</div>
 				</div>
