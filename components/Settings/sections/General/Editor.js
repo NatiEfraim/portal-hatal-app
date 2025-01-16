@@ -17,7 +17,6 @@ import { FontSize } from "./FontSize";
 
 const Editor = ({ text, setText }) => {
 	const limit = 500;
-	console.log("text", text);
 
 	const editor = useEditor({
 		content: text,
@@ -25,7 +24,7 @@ const Editor = ({ text, setText }) => {
 		autofocus: "end",
 		enableContentCheck: true,
 		onContentError({ editor, error }) {
-			console.error("error", error);
+			console.log("error", error.message);
 		},
 		editorProps: {
 			attributes: {
