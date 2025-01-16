@@ -17,10 +17,10 @@ export default function ConfirmPopup({
 							השינויים לא נשמרו!
 						</h1>
 
-						<p className="">
+						<p className="text-m">
 							השינויים בעמוד{" "}
-							<strong className="text-blue">{selectedSection?.title}</strong> לא
-							נשמרו, האם ברצונך להמשיך בכל זאת?{" "}
+							<strong className="text-blue ">{selectedSection?.title}</strong>{" "}
+							לא נשמרו, האם ברצונך להמשיך בכל זאת?{" "}
 						</p>
 					</div>
 					<div className="w-full flex items-center justify-start">
