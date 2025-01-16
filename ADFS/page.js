@@ -45,7 +45,9 @@ export default function Home() {
 					]);
 				setHeader(headerRes?.data ?? {});
 				setGeneral(
-					generalRes?.data?.content ? generalRes?.data : initialGeneralData
+					generalRes?.data?.content && generalRes?.data?.content.length >= 1
+						? generalRes?.data
+						: initialGeneralData
 				);
 				setRahtal(rahtalRes?.data?.data ?? {});
 				setWebsites(websitesRes?.data?.data ?? []);
@@ -116,7 +118,11 @@ export default function Home() {
 		try {
 			const response = await axios.get("/general");
 
-			setGeneral(response?.data?.content ? response?.data : initialGeneralData);
+			setGeneral(
+				response?.data?.content && response?.data?.content.length >= 1
+					? response?.data
+					: initialGeneralData
+			);
 		} catch (error) {
 			toast.error(error?.response?.data?.message ?? DEFAULT_ERROR_MESSAGE);
 		}

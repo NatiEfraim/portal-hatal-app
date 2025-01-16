@@ -7,6 +7,7 @@ export const FontSize = Extension.create({
 	addOptions() {
 		return {
 			types: ["textStyle"],
+			defaultFontSize: "20px",
 		};
 	},
 
@@ -23,7 +24,6 @@ export const FontSize = Extension.create({
 							if (!attributes.fontSize) {
 								return {};
 							}
-
 							return {
 								style: `font-size: ${attributes.fontSize}`,
 							};
@@ -50,5 +50,12 @@ export const FontSize = Extension.create({
 						.run();
 				},
 		};
+	},
+
+	onCreate({ editor }) {
+		editor
+			.chain()
+			.setMark("textStyle", { fontSize: this.options.defaultFontSize })
+			.run();
 	},
 });

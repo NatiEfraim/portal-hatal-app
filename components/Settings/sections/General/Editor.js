@@ -29,7 +29,7 @@ const Editor = ({ text, setText }) => {
 		editorProps: {
 			attributes: {
 				class:
-					"prose prose-sm sm:prose lg:prose-lg xl:prose-2xl  focus:outline-none p-2  text-m",
+					"prose prose-sm sm:prose lg:prose-lg xl:prose-2xl  focus:outline-none p-2  text-base",
 			},
 		},
 
@@ -39,7 +39,6 @@ const Editor = ({ text, setText }) => {
 		onCreate: ({ editor }) => {
 			editor
 				.chain()
-				.focus()
 				.setMark("textStyle", { fontSize: `${defaultFontSize}px` })
 				.run();
 		},
@@ -50,7 +49,9 @@ const Editor = ({ text, setText }) => {
 			Paragraph,
 			Text,
 			History,
-			FontSize,
+			FontSize.configure({
+				defaultSize: `${defaultFontSize}px`,
+			}),
 			Bold,
 			Placeholder.configure({ placeholder: "כתוב משהו..." }),
 			CharacterCount.configure({
