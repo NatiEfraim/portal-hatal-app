@@ -25,6 +25,11 @@ export default function Admins({
 	useEffect(() => {
 		setSectionHasChanges(hasChanges);
 	}, [hasChanges]);
+	useEffect(() => {
+		const section = document.getElementById("settings-section");
+
+		section.classList.toggle("overflow-y-auto", !popup);
+	}, [popup]);
 	const normalizedQuery = query.trim().toLowerCase();
 	const filteredData = normalizedQuery
 		? data.filter(

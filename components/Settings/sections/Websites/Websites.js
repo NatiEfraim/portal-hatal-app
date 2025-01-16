@@ -25,6 +25,11 @@ export default function Websites({
 	useEffect(() => {
 		setSectionHasChanges(hasChanges);
 	}, [hasChanges]);
+	useEffect(() => {
+		const section = document.getElementById("settings-section");
+
+		section.classList.toggle("overflow-y-auto", !popup);
+	}, [popup]);
 	const normalizedQuery = query.trim().toLowerCase();
 	const preprocessedData = data.map((website) => ({
 		...website,
@@ -188,7 +193,6 @@ export default function Websites({
 		setPopup(false);
 	};
 	const openAddPopup = () => setPopup(true);
-
 	return (
 		<>
 			{popup && (
@@ -232,14 +236,16 @@ export default function Websites({
 						<div className="absolute   h-10 bottom-0  w-full pointer-events-none bg-gradient-to-t from-white to-transparent" />
 					</div>
 				</div>
-
-				<SettingsActions
-					primaryText="שמור שינויים"
-					secondaryText={hasChanges ? "ביטול" : "סגור"}
-					isDisabled={!hasChanges || edit.length}
-					primaryAction={primaryAction}
-					secondaryAction={secondaryAction}
-				/>
+				<div className="flex">
+					<span className="text-red">there are fields being edited</span>
+					<SettingsActions
+						primaryText="שמור שינויים"
+						secondaryText={hasChanges ? "ביטול" : "סגור"}
+						isDisabled={!hasChanges || edit.length}
+						primaryAction={primaryAction}
+						secondaryAction={secondaryAction}
+					/>
+				</div>
 			</div>
 		</>
 	);
