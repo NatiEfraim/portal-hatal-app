@@ -9,7 +9,7 @@ import FocusTrap from "@components/ui/FocusTrap";
 import Admins from "./sections/Admins/Admins";
 import Websites from "./sections/Websites/Websites";
 import Close from "@components/ui/Close";
-import Rahtal from "./sections/Rahtal/Rahtal";
+import Hero from "./sections/Hero/Hero";
 import General from "./sections/General/General";
 import Header from "./sections/Header/Header";
 import Popup from "@components/ui/Popup";
@@ -19,12 +19,12 @@ export default function Settings({
 	user,
 	header,
 	general,
-	rahtal,
+	hero,
 	admins,
 	websites,
 	updateHeader,
 	updateGeneral,
-	updateRahtal,
+	updateHero,
 	updateAdmins,
 	updateWebsites,
 	adminMenu,
@@ -60,10 +60,10 @@ export default function Settings({
 			title: 'ראש החט"ל',
 			shortTitle: 'רחט"ל',
 			icon: <SlidersHorizontal className="w-6 h-6 " />,
-			page: Rahtal,
-			nameId: "rahtal",
-			data: rahtal,
-			updateData: updateRahtal,
+			page: Hero,
+			nameId: "hero",
+			data: hero,
+			updateData: updateHero,
 		},
 		{
 			id: 4,

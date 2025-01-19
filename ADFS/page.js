@@ -18,7 +18,7 @@ export default function Home() {
 	const [loading, setLoading] = useState(true);
 	const [header, setHeader] = useState({});
 	const [general, setGeneral] = useState({});
-	const [rahtal, setRahtal] = useState({});
+	const [hero, setHero] = useState({});
 	const [websites, setWebsites] = useState([]);
 
 	useEffect(() => {
@@ -36,20 +36,41 @@ export default function Home() {
 	useEffect(() => {
 		const fetchData = async () => {
 			try {
-				const [headerRes, generalRes, rahtalRes, websitesRes] =
-					await Promise.all([
-						axios.get("/header"),
-						axios.get("/general"),
-						axios.get("/rahtal"),
-						axios.get("/websites"),
-					]);
+				const [headerRes, generalRes, heroRes, websitesRes] = await Promise.all(
+					[
+						axios.get("/header").catch((error) => {
+							toast.error(
+								error?.response?.data?.message ?? DEFAULT_ERROR_MESSAGE
+							);
+							return { data: {} };
+						}),
+						axios.get("/general").catch((error) => {
+							toast.error(
+								error?.response?.data?.message ?? DEFAULT_ERROR_MESSAGE
+							);
+							return { data: {} };
+						}),
+						axios.get("/hero").catch((error) => {
+							toast.error(
+								error?.response?.data?.message ?? DEFAULT_ERROR_MESSAGE
+							);
+							return { data: { data: {} } };
+						}),
+						axios.get("/websites").catch((error) => {
+							toast.error(
+								error?.response?.data?.message ?? DEFAULT_ERROR_MESSAGE
+							);
+							return { data: { data: [] } };
+						}),
+					]
+				);
 				setHeader(headerRes?.data ?? {});
 				setGeneral(
 					generalRes?.data?.content && generalRes?.data?.content.length >= 1
 						? generalRes?.data
 						: initialGeneralData
 				);
-				setRahtal(rahtalRes?.data?.data ?? {});
+				setHero(heroRes?.data?.data ?? {});
 				setWebsites(websitesRes?.data?.data ?? []);
 			} catch (error) {
 				toast.error(error?.response?.data?.message ?? DEFAULT_ERROR_MESSAGE);
@@ -141,16 +162,16 @@ export default function Home() {
 		}
 	}
 
-	// RAHTAL
-	async function getRahtal() {
+	// HERO
+	async function getHero() {
 		try {
-			const response = await axios.get("/rahtal");
-			setRahtal(response?.data?.data ?? {});
+			const response = await axios.get("/hero");
+			setHero(response?.data?.data ?? {});
 		} catch (error) {
 			toast.error(error?.response?.data?.message ?? DEFAULT_ERROR_MESSAGE);
 		}
 	}
-	async function updateRahtal(changedData, uuid) {
+	async function updateHero(changedData, uuid) {
 		const formData = new FormData();
 		for (const key in changedData) {
 			formData.append(key, changedData[key]);
@@ -158,8 +179,8 @@ export default function Home() {
 
 		try {
 			setLoading(true);
-			const response = await axios.post(`/rahtal/${uuid}`, formData);
-			await getRahtal();
+			const response = await axios.post(`/hero/${uuid}`, formData);
+			await getHero();
 
 			toast.success(response?.data?.message ?? DEFAULT_ERROR_MESSAGE);
 		} catch (error) {
@@ -248,11 +269,11 @@ export default function Home() {
 								user={user}
 								header={header}
 								general={general}
-								rahtal={rahtal}
+								hero={hero}
 								websites={websites}
 								updateHeader={updateHeader}
 								updateGeneral={updateGeneral}
-								updateRahtal={updateRahtal}
+								updateHero={updateHero}
 								updateWebsites={updateWebsites}
 								setLoading={setLoading}
 							/>

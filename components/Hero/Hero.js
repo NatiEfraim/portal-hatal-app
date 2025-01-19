@@ -17,11 +17,11 @@ export default function Hero({
 	user,
 	header,
 	general,
-	rahtal,
+	hero,
 	websites,
 	updateHeader,
 	updateGeneral,
-	updateRahtal,
+	updateHero,
 	updateWebsites,
 	setLoading,
 }) {
@@ -31,11 +31,11 @@ export default function Hero({
 				user={user}
 				header={header}
 				general={general}
-				rahtal={rahtal}
+				hero={hero}
 				websites={websites}
 				updateHeader={updateHeader}
 				updateGeneral={updateGeneral}
-				updateRahtal={updateRahtal}
+				updateHero={updateHero}
 				updateWebsites={updateWebsites}
 				setLoading={setLoading}
 			/>
@@ -85,11 +85,11 @@ export default function Hero({
 				<div className="hidden   items-center justify-center gap-6 shrink-0 screenFold:flex screenFold:flex-col ">
 					<div className="hero__image-container-clamp  flex items-center justify-center bg-transparent   ">
 						<ImageWithFallback
-							alt="rahtal hero image"
+							alt="hero image"
 							width={400}
 							height={477}
 							draggable={false}
-							src={rahtal?.image}
+							src={hero?.image}
 							fallBack={"/assets/images/placeholders/hero-placeholder.svg"}
 							className="w-auto h-auto hero__image-clamp  shrink-0 shadow-hero rounded-lg "
 							priority
@@ -98,7 +98,7 @@ export default function Hero({
 
 					<div className="w-full h-fit flex flex-col text-center items-center justify-center  ">
 						<h3 className="text-ml font-semibold text-shadow max-w-[24ch] break-words text-center min-h-[1lh] ">
-							{rahtal?.full_name}
+							{hero?.full_name}
 						</h3>
 						<span className="text-base text-shadow">ראש החט״ל</span>
 					</div>

@@ -6,13 +6,13 @@ import SettingsActions from "@components/ui/SettingsActions";
 import { useEffect, useRef, useState } from "react";
 import { toast } from "react-toastify";
 
-export default function Rahtal({
-	rahtal,
+export default function Hero({
+	hero,
 	updateData,
 	closePopup,
 	setSectionHasChanges,
 }) {
-	const [data, setData] = useState(rahtal);
+	const [data, setData] = useState(hero);
 
 	const fileInputRef = useRef(null);
 	const hasChanges = (() => {
@@ -20,11 +20,11 @@ export default function Rahtal({
 			...data,
 			full_name: data.full_name?.trim(),
 		};
-		const normalizedRahtal = {
-			...rahtal,
-			full_name: rahtal.full_name?.trim(),
+		const normalizedHero = {
+			...hero,
+			full_name: hero.full_name?.trim(),
 		};
-		return JSON.stringify(normalizedData) !== JSON.stringify(normalizedRahtal);
+		return JSON.stringify(normalizedData) !== JSON.stringify(normalizedHero);
 	})();
 	useEffect(() => {
 		setSectionHasChanges(hasChanges);
@@ -39,7 +39,7 @@ export default function Rahtal({
 	function getChangedData() {
 		const changedData = {};
 		["image", "full_name"]?.forEach((key) => {
-			if (data[key] !== rahtal[key]) {
+			if (data[key] !== hero[key]) {
 				changedData[key] = data[key];
 			}
 		});
@@ -57,7 +57,7 @@ export default function Rahtal({
 		if (!hasChanges) {
 			closePopup();
 		} else {
-			setData(rahtal);
+			setData(hero);
 		}
 	}
 
@@ -122,7 +122,7 @@ export default function Rahtal({
 						</div>
 						<div className="w-[350px] h-[350px] flex items-center justify-center rounded-lg">
 							<ImageWithFallback
-								alt="rahtal settings image"
+								alt="hero settings image"
 								width={350}
 								height={350}
 								draggable={false}

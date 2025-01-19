@@ -9,11 +9,11 @@ export default function Admin({
 	user,
 	header,
 	general,
-	rahtal,
+	hero,
 	websites,
 	updateHeader,
 	updateGeneral,
-	updateRahtal,
+	updateHero,
 	updateWebsites,
 	setLoading,
 }) {
@@ -84,12 +84,12 @@ export default function Admin({
 					user={user}
 					header={header}
 					general={general}
-					rahtal={rahtal}
+					hero={hero}
 					admins={admins}
 					websites={websites}
 					updateHeader={updateHeader}
 					updateGeneral={updateGeneral}
-					updateRahtal={updateRahtal}
+					updateHero={updateHero}
 					updateAdmins={updateAdmins}
 					updateWebsites={updateWebsites}
 					adminMenu={adminMenu}
