@@ -31,6 +31,16 @@ const Editor = ({ text, setText }) => {
 				class:
 					"prose prose-sm sm:prose lg:prose-lg xl:prose-2xl  focus:outline-none p-2  text-base",
 			},
+			handlePaste: (view, event, slice) => {
+				const plainText = event.clipboardData.getData("text/plain");
+				const { state, dispatch } = view;
+				const transaction = state.tr.replaceSelectionWith(
+					state.schema.text(plainText)
+				);
+				dispatch(transaction);
+				event.preventDefault();
+				return true;
+			},
 		},
 
 		onUpdate: ({ editor }) => {
