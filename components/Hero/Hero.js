@@ -13,10 +13,11 @@ import { Color } from "@tiptap/extension-color";
 import TextStyle from "@tiptap/extension-text-style";
 import FontFamily from "@tiptap/extension-font-family";
 import { FontSize } from "@components/Settings/sections/General/FontSize";
+import { initialGeneralData } from "@utils/data";
 export default function Hero({
 	user,
 	header,
-	general,
+	general = initialGeneralData,
 	hero,
 	websites,
 	updateHeader,
