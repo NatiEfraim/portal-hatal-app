@@ -27,13 +27,14 @@ export default function SortableWebsites({
 	checkWebsiteUnique,
 	edit,
 	setEdit,
-	data,
+	data = [],
 	setData,
 	handleImageAdd,
 	handleImageDelete,
 	handleDelete,
 }) {
 	const [active, setActive] = useState(null);
+	console.log("data", data);
 
 	function handleDragEnd(event) {
 		const { active, over } = event;
@@ -57,7 +58,7 @@ export default function SortableWebsites({
 		setActive(null);
 	}
 	const activeItem = useMemo(
-		() => data.find((website) => website?.uuid === active),
+		() => data?.find((website) => website?.uuid === active),
 		[active, data]
 	);
 	function handleChange(event, uuid) {
@@ -126,7 +127,7 @@ export default function SortableWebsites({
 				modifiers={[restrictToVerticalAxis]}
 			>
 				<SortableContext
-					items={data.map((item) => item?.uuid)}
+					items={data?.map((item) => item?.uuid)}
 					strategy={verticalListSortingStrategy}
 				>
 					{data?.length ? (

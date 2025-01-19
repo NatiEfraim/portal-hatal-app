@@ -20,7 +20,7 @@ import { useMemo, useState } from "react";
 import { v4 as uuidv4 } from "uuid";
 import { toast } from "react-toastify";
 
-export default function SortableIcons({ data, setData, limit }) {
+export default function SortableIcons({ data = [], setData, limit }) {
 	const [active, setActive] = useState(null);
 	function handleDragEnd(event) {
 		const { active, over } = event;
@@ -94,9 +94,10 @@ export default function SortableIcons({ data, setData, limit }) {
 		});
 	}
 	const activeItem = useMemo(
-		() => data.find((icon) => icon?.id === active),
+		() => data?.find((icon) => icon?.id === active),
 		[active, data]
 	);
+
 	return (
 		<DndContext
 			onDragStart={({ active }) => {
@@ -107,7 +108,7 @@ export default function SortableIcons({ data, setData, limit }) {
 			modifiers={[restrictToHorizontalAxis, restrictToParentElement]}
 		>
 			<SortableContext
-				items={data.map((item) => item?.id)}
+				items={data?.map((item) => item?.id)}
 				strategy={horizontalListSortingStrategy}
 			>
 				<div className="flex justify-end gap-4" dir="ltr">

@@ -46,7 +46,7 @@ export default function PopupConent({ data, setData }) {
 					id="image"
 				>
 					<ImageWithFallback
-						alt="rahtal settings image"
+						alt="websites settings image"
 						width={200}
 						height={160}
 						draggable={false}

@@ -96,7 +96,7 @@ export default function Websites({
 		};
 
 		const websiteToValidate = uuid
-			? data.find((website) => website.uuid === uuid)
+			? data?.find((website) => website.uuid === uuid)
 			: websiteData;
 
 		if (!websiteToValidate) {
