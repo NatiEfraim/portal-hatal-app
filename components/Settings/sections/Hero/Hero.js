@@ -28,7 +28,7 @@ export default function Hero({
 	})();
 	useEffect(() => {
 		setSectionHasChanges(hasChanges);
-	}, [hasChanges]);
+	}, [hasChanges, setSectionHasChanges]);
 
 	function handleInputChange(event) {
 		const { name, value } = event?.target;

@@ -24,7 +24,7 @@ export default function Admins({
 	const hasChanges = JSON.stringify(data) !== JSON.stringify(admins);
 	useEffect(() => {
 		setSectionHasChanges(hasChanges);
-	}, [hasChanges]);
+	}, [hasChanges, setSectionHasChanges]);
 	useEffect(() => {
 		const section = document.getElementById("settings-section");
 

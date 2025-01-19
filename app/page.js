@@ -21,11 +21,13 @@ export default function Home() {
 	const [general, setGeneral] = useState({});
 	const [hero, setHero] = useState({});
 	const [websites, setWebsites] = useState([]);
+	useEffect(() => {
+		login(setErrors, { personal_number: "9205667" });
+	}, [login]);
 
 	useEffect(() => {
 		const fetchData = async () => {
 			try {
-				login(setErrors, { personal_number: "99804761" });
 				const [headerRes, generalRes, heroRes, websitesRes] = await Promise.all(
 					[
 						axios.get("/header").catch((error) => {

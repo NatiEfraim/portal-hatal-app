@@ -24,7 +24,7 @@ export default function Websites({
 	const hasChanges = JSON.stringify(data) !== JSON.stringify(websites);
 	useEffect(() => {
 		setSectionHasChanges(hasChanges);
-	}, [hasChanges]);
+	}, [hasChanges, setSectionHasChanges]);
 	useEffect(() => {
 		const section = document.getElementById("settings-section");
 

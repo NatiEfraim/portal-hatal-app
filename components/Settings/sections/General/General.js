@@ -16,7 +16,7 @@ export default function General({
 		JSON.stringify(normalizeObject(general));
 	useEffect(() => {
 		setSectionHasChanges(hasChanges);
-	}, [hasChanges]);
+	}, [hasChanges, setSectionHasChanges]);
 	async function primaryAction() {
 		await updateData(text);
 	}

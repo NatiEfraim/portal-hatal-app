@@ -15,7 +15,7 @@ export default function Header({
 	const hasChanges = JSON.stringify(data) !== JSON.stringify(header);
 	useEffect(() => {
 		setSectionHasChanges(hasChanges);
-	}, [hasChanges]);
+	}, [hasChanges, setSectionHasChanges]);
 	async function primaryAction() {
 		const updatedData = structuredClone(data);
 
