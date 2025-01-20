@@ -19,8 +19,6 @@ import Menu from "./Menu";
 import { FontSize } from "./FontSize";
 
 const Editor = ({ text, setText }) => {
-	console.log("text", text);
-
 	const limit = 500;
 	const defaultFontSize = 20;
 	const editor = useEditor({
@@ -38,6 +36,7 @@ const Editor = ({ text, setText }) => {
 					"prose prose-sm sm:prose lg:prose-lg xl:prose-2xl  focus:outline-none p-2  text-base",
 			},
 		},
+		onPaste: (event, slice) => {},
 
 		onUpdate: ({ editor }) => {
 			setText(editor.getJSON());
