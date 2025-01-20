@@ -21,6 +21,8 @@ import { FontSize } from "./FontSize";
 const Editor = ({ text, setText }) => {
 	const limit = 500;
 	const defaultFontSize = 20;
+	console.log("content", text);
+
 	const editor = useEditor({
 		content: text,
 		immediatelyRender: false,
@@ -33,12 +35,17 @@ const Editor = ({ text, setText }) => {
 		editorProps: {
 			attributes: {
 				class:
-					"prose prose-sm sm:prose lg:prose-lg xl:prose-2xl  focus:outline-none p-2  text-base",
+					"prose prose-sm sm:prose lg:prose-lg xl:prose-2xl  focus:outline-none p-2 text-base ",
 			},
 		},
-		onPaste: (event, slice) => {},
 
 		onUpdate: ({ editor }) => {
+			if (editor.isEmpty) {
+				editor
+					.chain()
+					.setMark("textStyle", { fontSize: `${defaultFontSize}px` })
+					.run();
+			}
 			setText(editor.getJSON());
 		},
 
@@ -54,7 +61,9 @@ const Editor = ({ text, setText }) => {
 			Gapcursor,
 			History,
 			FontSize.configure({
-				defaultFontSize: `${defaultFontSize}px`,
+				defaultFontSize: defaultFontSize,
+				minFontSize: 20,
+				maxFontSize: 64,
 			}),
 			Bold,
 			Placeholder.configure({ placeholder: "כתוב משהו..." }),

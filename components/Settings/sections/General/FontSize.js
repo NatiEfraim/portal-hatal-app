@@ -7,7 +7,10 @@ export const FontSize = Extension.create({
 	addOptions() {
 		return {
 			types: ["textStyle"],
-			defaultFontSize: "20px", // fallback
+			// Set default if not provided
+			defaultFontSize: 20,
+			minFontSize: 20,
+			maxFontSize: 64,
 		};
 	},
 
@@ -17,9 +20,25 @@ export const FontSize = Extension.create({
 				types: this.options.types,
 				attributes: {
 					fontSize: {
-						default: null,
-						parseHTML: (element) =>
-							element.style.fontSize.replace(/['"]+/g, ""),
+						default: `${this.options.defaultFontSize}px`,
+						parseHTML: (element) => {
+							let fontSize = element.style.fontSize.replace(/['"]+/g, "");
+
+							// If no font size is found, use the default font size
+							if (!fontSize || isNaN(parseInt(fontSize, 10))) {
+								fontSize = `${this.options.defaultFontSize}px`;
+							}
+
+							// Clamp font size to be between minFontSize and maxFontSize
+							fontSize = parseInt(fontSize, 10);
+
+							fontSize = Math.max(
+								this.options.minFontSize,
+								Math.min(this.options.maxFontSize, fontSize)
+							);
+
+							return `${fontSize}px`;
+						},
 						renderHTML: (attributes) => {
 							if (!attributes.fontSize) {
 								return {};
@@ -39,14 +58,25 @@ export const FontSize = Extension.create({
 			setFontSize:
 				(fontSize) =>
 				({ chain }) => {
-					return chain().setMark("textStyle", { fontSize }).run();
+					const clampedFontSize = Math.max(
+						this.options.minFontSize,
+						Math.min(
+							this.options.maxFontSize,
+							parseInt(fontSize, 10) || this.options.defaultFontSize
+						)
+					);
+
+					return chain()
+						.setMark("textStyle", { fontSize: `${clampedFontSize}px` })
+						.run();
 				},
 			unsetFontSize:
 				() =>
 				({ chain }) => {
 					return chain()
-						.setMark("textStyle", { fontSize: null })
-						.removeEmptyTextStyle()
+						.setMark("textStyle", {
+							fontSize: `${this.options.defaultFontSize}px`,
+						})
 						.run();
 				},
 		};
@@ -55,7 +85,7 @@ export const FontSize = Extension.create({
 	onCreate({ editor }) {
 		editor
 			.chain()
-			.setMark("textStyle", { fontSize: this.options.defaultFontSize })
+			.setMark("textStyle", { fontSize: `${this.options.defaultFontSize}px` })
 			.run();
 	},
 });

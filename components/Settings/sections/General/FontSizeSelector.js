@@ -3,9 +3,11 @@ import { Minus, Plus } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 
 export default function FontSizeSelector({ editor }) {
-	const fontSize = editor?.getAttributes("textStyle")?.fontSize
-		? Number(editor?.getAttributes("textStyle")?.fontSize?.replace("px", ""))
-		: 20;
+	const fontSize = +editor
+		?.getAttributes("textStyle")
+		?.fontSize?.replace("px", "");
+	// console.log(editor.getAttributes("textStyle"));
+
 	const [isOpen, setIsOpen] = useState(false);
 	const dropdownRef = useRef(null);
 	useEffect(() => {
