@@ -14,8 +14,6 @@ import { FontSize } from "@components/Settings/sections/General/FontSize";
 import "@styles/tiptap.css";
 import { initialGeneralData } from "@utils/data";
 const ReadOnlyEditor = ({ content = initialGeneralData }) => {
-	console.log("content", content);
-
 	const editor = useEditor({
 		content: content,
 		editable: false,
@@ -45,12 +43,7 @@ const ReadOnlyEditor = ({ content = initialGeneralData }) => {
 		return null;
 	}
 
-	return (
-		<EditorContent
-			editor={editor}
-			className="editor overflow-auto overscroll-contain scrollbar pr-1"
-		/>
-	);
+	return <EditorContent editor={editor} />;
 };
 
 export default ReadOnlyEditor;
