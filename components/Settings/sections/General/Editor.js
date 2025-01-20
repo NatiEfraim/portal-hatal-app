@@ -31,14 +31,51 @@ const Editor = ({ text, setText }) => {
 				class:
 					"prose prose-sm sm:prose lg:prose-lg xl:prose-2xl  focus:outline-none p-2  text-base",
 			},
-			handlePaste: (view, event, slice) => {
-				const plainText = event.clipboardData.getData("text/plain");
-				const { state, dispatch } = view;
-				const transaction = state.tr.replaceSelectionWith(
-					state.schema.text(plainText)
+			handlePaste: (view, event) => {
+				const clipboardData = event.clipboardData;
+				if (!clipboardData) return false;
+
+				const text = clipboardData.getData("text/plain");
+				if (!text) return false;
+
+				const cleanText = text.replace(
+					/[^\x20-\x7E\u00A0-\u02AF\u0370-\u03FF\p{Letter}\s]/gu,
+					""
 				);
-				dispatch(transaction);
+
+				const lines = cleanText
+					.split(/\r?\n/)
+					.filter((line) => line.trim() !== "");
+
 				event.preventDefault();
+
+				const { tr } = view.state;
+				const { from } = view.state.selection;
+
+				const textAttributes = {
+					fontFamily: null,
+					fontSize: "20px",
+					color: null,
+				};
+
+				lines.forEach((line, index) => {
+					const paragraphNode = view.state.schema.node(
+						"paragraph",
+						null,
+						view.state.schema.text(line, [
+							view.state.schema.marks.textStyle.create(textAttributes),
+						])
+					);
+
+					if (index === 0) {
+						tr.replaceRangeWith(from, from, paragraphNode);
+					} else {
+						tr.insert(tr.doc.content.size, paragraphNode);
+					}
+				});
+
+				view.dispatch(tr);
+
 				return true;
 			},
 		},
