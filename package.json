@@ -17,7 +17,9 @@
 		"@tiptap/extension-character-count": "^2.10.3",
 		"@tiptap/extension-color": "^2.10.3",
 		"@tiptap/extension-document": "^2.10.3",
+		"@tiptap/extension-dropcursor": "^2.11.2",
 		"@tiptap/extension-font-family": "^2.11.2",
+		"@tiptap/extension-gapcursor": "^2.11.2",
 		"@tiptap/extension-history": "^2.10.3",
 		"@tiptap/extension-paragraph": "^2.10.3",
 		"@tiptap/extension-placeholder": "^2.10.3",
@@ -36,6 +38,7 @@
 		"sharp": "^0.33.5",
 		"swiper": "^11.1.14",
 		"swr": "^2.2.5",
+		"tiptap-text-direction": "^0.3.1",
 		"uuid": "^11.0.3"
 	},
 	"devDependencies": {
