@@ -12,10 +12,15 @@ import Placeholder from "@tiptap/extension-placeholder";
 import History from "@tiptap/extension-history";
 import CharCounter from "./CharCounter";
 import FontFamily from "@tiptap/extension-font-family";
+import Gapcursor from "@tiptap/extension-gapcursor";
+import TextDirection from "tiptap-text-direction";
+import Dropcursor from "@tiptap/extension-dropcursor";
 import Menu from "./Menu";
 import { FontSize } from "./FontSize";
 
 const Editor = ({ text, setText }) => {
+	console.log("text", text);
+
 	const limit = 500;
 	const defaultFontSize = 20;
 	const editor = useEditor({
@@ -26,57 +31,11 @@ const Editor = ({ text, setText }) => {
 		onContentError({ editor, error }) {
 			console.log("error", error.message);
 		},
+
 		editorProps: {
 			attributes: {
 				class:
 					"prose prose-sm sm:prose lg:prose-lg xl:prose-2xl  focus:outline-none p-2  text-base",
-			},
-			handlePaste: (view, event) => {
-				const clipboardData = event.clipboardData;
-				if (!clipboardData) return false;
-
-				const text = clipboardData.getData("text/plain");
-				if (!text) return false;
-
-				const cleanText = text.replace(
-					/[^\x20-\x7E\u00A0-\u02AF\u0370-\u03FF\p{Letter}\s]/gu,
-					""
-				);
-
-				const lines = cleanText
-					.split(/\r?\n/)
-					.filter((line) => line.trim() !== "");
-
-				event.preventDefault();
-
-				const { tr } = view.state;
-				const { from } = view.state.selection;
-
-				const textAttributes = {
-					fontFamily: null,
-					fontSize: "20px",
-					color: null,
-				};
-
-				lines.forEach((line, index) => {
-					const paragraphNode = view.state.schema.node(
-						"paragraph",
-						null,
-						view.state.schema.text(line, [
-							view.state.schema.marks.textStyle.create(textAttributes),
-						])
-					);
-
-					if (index === 0) {
-						tr.replaceRangeWith(from, from, paragraphNode);
-					} else {
-						tr.insert(tr.doc.content.size, paragraphNode);
-					}
-				});
-
-				view.dispatch(tr);
-
-				return true;
 			},
 		},
 
@@ -89,6 +48,11 @@ const Editor = ({ text, setText }) => {
 			Document,
 			Paragraph,
 			Text,
+			TextDirection.configure({
+				defaultDirection: "rtl",
+			}),
+			Dropcursor,
+			Gapcursor,
 			History,
 			FontSize.configure({
 				defaultFontSize: `${defaultFontSize}px`,
