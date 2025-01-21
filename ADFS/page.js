@@ -17,7 +17,7 @@ export default function Home() {
 
 	const [loading, setLoading] = useState(true);
 	const [header, setHeader] = useState({});
-	const [general, setGeneral] = useState({});
+	const [general, setGeneral] = useState(initialGeneralData);
 	const [hero, setHero] = useState({});
 	const [websites, setWebsites] = useState([]);
 
@@ -48,7 +48,7 @@ export default function Home() {
 							toast.error(
 								error?.response?.data?.message ?? DEFAULT_ERROR_MESSAGE
 							);
-							return { data: {} };
+							return { data: initialGeneralData };
 						}),
 						axios.get("/hero").catch((error) => {
 							toast.error(
