@@ -30,6 +30,7 @@ export default function FontSelector({ editor }) {
 	return (
 		<div className="relative" ref={dropdownRef}>
 			<Button
+				title="fonts"
 				tabIndex={-1}
 				className={`!py-1 !~px-1/2 w-fit h-full ${
 					anyFontActive ? "is-active" : ""

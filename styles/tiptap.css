@@ -18,6 +18,7 @@
 .tiptap {
 	height: 100%;
 	direction: rtl;
+	font-size: 20px;
 }
 
 p.is-editor-empty:first-child::before {

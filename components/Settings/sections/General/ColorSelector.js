@@ -22,6 +22,7 @@ export default function ColorSelector({ editor }) {
 	return (
 		<div className="relative" ref={dropdownRef}>
 			<Button
+				title="color picker"
 				tabIndex={-1}
 				className={` !p-1 w-fit h-full
 					${
