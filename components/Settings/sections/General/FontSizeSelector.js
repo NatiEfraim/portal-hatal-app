@@ -2,11 +2,10 @@ import Button from "@components/ui/Button";
 import { Minus, Plus } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 
-export default function FontSizeSelector({ editor }) {
-	const fontSize = +editor
-		?.getAttributes("textStyle")
-		?.fontSize?.replace("px", "");
-	// console.log(editor.getAttributes("textStyle"));
+export default function FontSizeSelector({ editor, defaultFontSize = 20 }) {
+	const fontSize = editor?.getAttributes("textStyle")?.fontSize
+		? +editor?.getAttributes("textStyle")?.fontSize?.replace("px", "")
+		: defaultFontSize;
 
 	const [isOpen, setIsOpen] = useState(false);
 	const dropdownRef = useRef(null);
@@ -43,6 +42,7 @@ export default function FontSizeSelector({ editor }) {
 		<div className="relative" ref={dropdownRef}>
 			<div className="flex items-center gap-1">
 				<Button
+					title="increment"
 					className="!p-1 font-bold  !rounded-full"
 					onClick={incrementFontSize}
 					disabled={fontSize >= 64}
@@ -51,12 +51,14 @@ export default function FontSizeSelector({ editor }) {
 					<Plus />
 				</Button>
 				<div
+					title="font sizes"
 					className="text-base bg-white text-blue rounded-lg p-1 cursor-pointer"
 					onClick={() => setIsOpen((prevIsOpen) => !prevIsOpen)}
 				>
 					{fontSize}
 				</div>
 				<Button
+					title="decrement"
 					className="!p-1 font-bold !rounded-full"
 					onClick={decrementFontSize}
 					disabled={fontSize <= 20}
@@ -66,7 +68,7 @@ export default function FontSizeSelector({ editor }) {
 				</Button>
 			</div>
 			{isOpen && (
-				<div className="absolute w-fit h-fit bg-white rounded-lg left-1/2 -top-full -translate-x-1/2 translate-y-1/2 shadow-lg z-20 border border-[#CFCFCF] text-black">
+				<div className="absolute w-fit h-fit bg-white rounded-lg left-1/2 -top-[45px] -translate-x-1/2 translate-y-1/2 shadow-lg z-20 border border-[#CFCFCF] text-black">
 					<div
 						className="relative max-h-[192px] overflow-y-auto overscroll-contain scroll-smooth scrollbar"
 						dir="ltr"
