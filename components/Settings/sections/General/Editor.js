@@ -17,11 +17,11 @@ import TextDirection from "tiptap-text-direction";
 import Dropcursor from "@tiptap/extension-dropcursor";
 import Menu from "./Menu";
 import { FontSize } from "./FontSize";
+import { toast } from "react-toastify";
 
 const Editor = ({ text, setText }) => {
 	const limit = 500;
 	const defaultFontSize = 20;
-	console.log("content", text);
 
 	const editor = useEditor({
 		content: text,
@@ -36,6 +36,25 @@ const Editor = ({ text, setText }) => {
 			attributes: {
 				class:
 					"prose prose-sm sm:prose lg:prose-lg xl:prose-2xl  focus:outline-none p-2 text-base ",
+			},
+			handlePaste: (view, event, slice) => {
+				const plainText = event.clipboardData.getData("text/plain");
+				const currentContentLength =
+					editor?.storage?.characterCount.characters();
+				const totalLength = currentContentLength + plainText.length;
+				if (totalLength > limit) {
+					toast.error(`התוכן המודבק חורג מהמגבלה`, {
+						toastId: "limit exceeded",
+					});
+				}
+
+				const { state, dispatch } = view;
+				const transaction = state.tr.replaceSelectionWith(
+					state.schema.text(plainText)
+				);
+				dispatch(transaction);
+				event.preventDefault();
+				return true;
 			},
 		},
 
@@ -81,7 +100,7 @@ const Editor = ({ text, setText }) => {
 
 	return (
 		<div className="flex-1 flex flex-col ">
-			<Menu editor={editor} />
+			<Menu editor={editor} defaultFontSize={defaultFontSize} />
 			<div
 				className="h-full relative focus-within:border-lightBlue border-r border-l border-b rounded-b-lg flex flex-col justify-between pr-1"
 				onClick={() => editor.chain().focus()}
