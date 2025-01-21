@@ -2,10 +2,10 @@ import Button from "@components/ui/Button";
 import { Minus, Plus } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 
-export default function FontSizeSelector({ editor, defaultFontSize = 20 }) {
+export default function FontSizeSelector({ editor, defaultFontSize }) {
 	const fontSize = editor?.getAttributes("textStyle")?.fontSize
 		? +editor?.getAttributes("textStyle")?.fontSize?.replace("px", "")
-		: defaultFontSize;
+		: +defaultFontSize.replace("px", "");
 
 	const [isOpen, setIsOpen] = useState(false);
 	const dropdownRef = useRef(null);

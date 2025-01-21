@@ -21,7 +21,7 @@ import { toast } from "react-toastify";
 
 const Editor = ({ text, setText }) => {
 	const limit = 500;
-	const defaultFontSize = 20;
+	const defaultFontSize = "20px";
 
 	const editor = useEditor({
 		content: text,
@@ -39,9 +39,13 @@ const Editor = ({ text, setText }) => {
 			},
 			handlePaste: (view, event, slice) => {
 				const plainText = event.clipboardData.getData("text/plain");
+
 				const currentContentLength =
 					editor?.storage?.characterCount.characters();
-				const totalLength = currentContentLength + plainText.length;
+				const { from, to } = view.state.selection;
+				const selectedTextLength = to - from;
+				const totalLength =
+					currentContentLength - selectedTextLength + plainText.length;
 				if (totalLength > limit) {
 					toast.error(`התוכן המודבק חורג מהמגבלה`, {
 						toastId: "limit exceeded",
@@ -59,13 +63,15 @@ const Editor = ({ text, setText }) => {
 		},
 
 		onUpdate: ({ editor }) => {
-			if (editor.isEmpty) {
-				editor
-					.chain()
-					.setMark("textStyle", { fontSize: `${defaultFontSize}px` })
-					.run();
-			}
-			setText(editor.getJSON());
+			// Get the JSON content
+			const jsonContent = editor.getJSON();
+
+			// Iterate and clean line breaks in text content
+			const cleanContent = JSON.parse(
+				JSON.stringify(jsonContent).replace(/\\r\\n/g, "\\n")
+			);
+
+			setText(cleanContent);
 		},
 
 		extensions: [
@@ -81,8 +87,6 @@ const Editor = ({ text, setText }) => {
 			History,
 			FontSize.configure({
 				defaultFontSize: defaultFontSize,
-				minFontSize: 20,
-				maxFontSize: 64,
 			}),
 			Bold,
 			Placeholder.configure({ placeholder: "כתוב משהו..." }),
