@@ -103,7 +103,7 @@ export default function Header({
 							כותרת משנית
 						</label>
 						<p className="w-fit text-blue text-sm ">
-							הכותרת שתופיע מתחת ללוגו פורטל חט״ל
+							הכותרת שתופיע מתתחת לפורטל נס"א{" "}
 						</p>
 					</div>
 					<Input

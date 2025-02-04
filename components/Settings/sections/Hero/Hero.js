@@ -92,7 +92,7 @@ export default function Hero({
 							htmlFor="full_name"
 							className="text-lightGray w-fit text-base"
 						>
-							שם ראש החט״ל
+							שם מפקד נס"א
 						</label>
 
 						<span className="text-blue w-fit">
@@ -107,7 +107,7 @@ export default function Hero({
 							handleChange={handleInputChange}
 							value={data?.full_name}
 							max={30}
-							placeholder='דרגה ושם הרחט"ל'
+							placeholder="דרגה ושם המפקד"
 							className="!border-blue w-full leading-none text-m"
 						/>
 					</div>
@@ -115,7 +115,7 @@ export default function Hero({
 				<div className="flex flex-col gap-4 ">
 					<div className="flex flex-col gap-4 shrink-0">
 						<div>
-							<p className="text-lightGray text-base w-fit">תמונת הרחט"ל</p>
+							<p className="text-lightGray text-base w-fit">תמונת מפקד נס"א</p>
 							<span className="text-blue text-right">
 								מידות המסגרת הן 400x477
 							</span>

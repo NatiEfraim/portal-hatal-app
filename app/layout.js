@@ -2,8 +2,8 @@ import "@styles/globals.css";
 import { Bounce, ToastContainer } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
 export const metadata = {
-	title: "פורטל חט״ל",
-	description: "A navigation portal for all things Hatal",
+	title: 'פורטל נס"א',
+	description: "A navigation portal for all things Nasa",
 };
 
 export default function RootLayout({ children }) {
