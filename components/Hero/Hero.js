@@ -75,9 +75,9 @@ export default function Hero({
 					</div>
 
 					<div className="w-full h-fit flex flex-col text-center items-center justify-center  ">
-						<h3 className="text-ml font-semibold text-shadow max-w-[24ch] break-words text-center min-h-[1lh] ">
+						<h2 className="text-ml font-semibold text-shadow max-w-[24ch] break-words text-center min-h-[1lh] ">
 							{hero?.full_name}
-						</h3>
+						</h2>
 						<span className="text-base text-shadow">ראש החט״ל</span>
 					</div>
 				</div>
