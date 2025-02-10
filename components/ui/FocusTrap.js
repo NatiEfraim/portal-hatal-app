@@ -11,7 +11,9 @@ export default function FocusTrap({ children, className, dependencies = [] }) {
 		const updateFocusableElements = () => {
 			return Array.from(
 				container.querySelectorAll(
-					'button:not([disabled]):not([tabIndex="-1"]), input:not([disabled]):not([tabIndex="-1"]):not(.hidden), [tabindex]:not([tabindex="-1"]), [tabindex="0"]'
+					'button:not([disabled]):not([tabindex="-1"]), ' +
+						'input:not([disabled]):not([tabindex="-1"]):not(.hidden), ' +
+						'[tabindex]:not([tabindex="-1"]), [tabindex="0"]'
 				)
 			);
 		};
@@ -24,11 +26,23 @@ export default function FocusTrap({ children, className, dependencies = [] }) {
 			if (event.key === "Tab") {
 				if (event.shiftKey && document.activeElement === firstElement) {
 					event.preventDefault();
-					lastElement.focus();
+					lastElement?.focus();
 				} else if (!event.shiftKey && document.activeElement === lastElement) {
 					event.preventDefault();
-					firstElement.focus();
+					firstElement?.focus();
 				}
+			}
+		};
+
+		const handleFocusIn = (event) => {
+			if (!container.contains(event.target)) {
+				firstElement?.focus();
+			}
+		};
+
+		const handleFocusOut = (event) => {
+			if (!container.contains(event.relatedTarget)) {
+				lastElement?.focus();
 			}
 		};
 
@@ -39,24 +53,26 @@ export default function FocusTrap({ children, className, dependencies = [] }) {
 		});
 
 		observer.observe(container, {
-			attributes: true,
+			childList: true,
 			subtree: true,
-			attributeFilter: ["disabled"],
+			attributes: true,
+			attributeFilter: ["disabled", "tabindex"],
 		});
 
 		document.addEventListener("keydown", handleTabKeyPress);
+		document.addEventListener("focusin", handleFocusIn);
+		document.addEventListener("focusout", handleFocusOut);
 
 		return () => {
 			document.removeEventListener("keydown", handleTabKeyPress);
+			document.removeEventListener("focusin", handleFocusIn);
+			document.removeEventListener("focusout", handleFocusOut);
 			observer.disconnect();
 		};
 	}, [memoizedDependencies]);
 
 	return (
-		<div
-			className={className}
-			ref={containerRef}
-		>
+		<div className={className} ref={containerRef}>
 			{children}
 		</div>
 	);
