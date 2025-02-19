@@ -57,8 +57,8 @@ export default function Settings({
 		},
 		{
 			id: 3,
-			title: 'מפקד נס"א',
-			shortTitle: 'מ. נס"א',
+			title: 'ראש החט"ל',
+			shortTitle: 'רחט"ל',
 			icon: <SlidersHorizontal className="w-6 h-6 " />,
 			page: Hero,
 			nameId: "hero",

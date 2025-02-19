@@ -78,7 +78,7 @@ export default function Hero({
 						<h2 className="text-ml font-semibold text-shadow max-w-[24ch] break-words text-center min-h-[1lh] ">
 							{hero?.full_name}
 						</h2>
-						<span className="text-base text-shadow">מפקד נס"א</span>
+						<span className="text-base text-shadow">ראש החט״ל</span>
 					</div>
 				</div>
 			</div>
