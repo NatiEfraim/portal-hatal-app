@@ -30,6 +30,7 @@ const Editor = ({ text, setText }) => {
 		enableContentCheck: true,
 		onContentError({ editor, error }) {
 			console.log("error", error.message);
+			editor.commands.setContent(initialGeneralData);
 		},
 
 		editorProps: {
