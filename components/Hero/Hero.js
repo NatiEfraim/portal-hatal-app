@@ -5,7 +5,17 @@ import Link from "next/link";
 import ImageWithFallback from "@components/ui/ImageWithFallback";
 import { initialGeneralData } from "@utils/data";
 import ReadOnlyEditor from "./ReadOnlyEditor";
-
+import { generateHTML } from "@tiptap/core";
+import Text from "@tiptap/extension-text";
+import Paragraph from "@tiptap/extension-paragraph";
+import Document from "@tiptap/extension-document";
+import Bold from "@tiptap/extension-bold";
+import { Color } from "@tiptap/extension-color";
+import TextStyle from "@tiptap/extension-text-style";
+import History from "@tiptap/extension-history";
+import FontFamily from "@tiptap/extension-font-family";
+import TextDirection from "tiptap-text-direction";
+import { FontSize } from "@components/Settings/sections/General/FontSize";
 export default function Hero({
 	user,
 	header,
@@ -18,6 +28,20 @@ export default function Hero({
 	updateWebsites,
 	setLoading,
 }) {
+	const html = generateHTML(general, [
+		FontFamily,
+		Document,
+		Paragraph,
+		Text,
+		TextDirection,
+		History,
+		FontSize,
+		Bold,
+		TextStyle,
+		Color,
+	]);
+	console.log("html", html);
+
 	return (
 		<div className="w-full h-full flex flex-col text-white pt-6 hero__gap-clamp  screenS:gap-14 ">
 			<Admin
@@ -34,8 +58,11 @@ export default function Hero({
 			/>
 			<div className="hero__sides-clamp  flex justify-between  h-full screenFold:h-auto ">
 				<div className="flex flex-col screenFold:justify-between gap-10 screenFold:gap-5 screenFold:w-[63%]">
-					<div className="flex flex-col gap-2 min-h-[300px] w-full text-base">
-						<ReadOnlyEditor key={JSON.stringify(general)} content={general} />
+					<div
+						className="flex flex-col gap-2 min-h-[300px] w-full text-base"
+						dangerouslySetInnerHTML={{ __html: html }}
+					>
+						{/* <ReadOnlyEditor key={JSON.stringify(general)} content={general} /> */}
 					</div>
 					<div className=" flex justify-start items-center ">
 						<Link
