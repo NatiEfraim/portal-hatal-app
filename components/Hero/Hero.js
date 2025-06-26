@@ -4,7 +4,7 @@ import Admin from "./Admin";
 import Link from "next/link";
 import ImageWithFallback from "@components/ui/ImageWithFallback";
 import { initialGeneralData } from "@utils/data";
-import ReadOnlyEditor from "./ReadOnlyEditor";
+
 import { generateHTML } from "@tiptap/core";
 import Text from "@tiptap/extension-text";
 import Paragraph from "@tiptap/extension-paragraph";
@@ -16,6 +16,7 @@ import History from "@tiptap/extension-history";
 import FontFamily from "@tiptap/extension-font-family";
 import TextDirection from "tiptap-text-direction";
 import { FontSize } from "@components/Settings/sections/General/FontSize";
+import { useEffect, useState } from "react";
 export default function Hero({
 	user,
 	header,
@@ -28,19 +29,23 @@ export default function Hero({
 	updateWebsites,
 	setLoading,
 }) {
-	const html = generateHTML(general, [
-		FontFamily,
-		Document,
-		Paragraph,
-		Text,
-		TextDirection,
-		History,
-		FontSize,
-		Bold,
-		TextStyle,
-		Color,
-	]);
-	console.log("html", html);
+	const [html, setHtml] = useState("");
+
+	useEffect(() => {
+		const generated = generateHTML(general, [
+			FontFamily,
+			Document,
+			Paragraph,
+			Text,
+			TextDirection,
+			History,
+			FontSize,
+			Bold,
+			TextStyle,
+			Color,
+		]);
+		setHtml(generated);
+	}, [general]);
 
 	return (
 		<div className="w-full h-full flex flex-col text-white pt-6 hero__gap-clamp  screenS:gap-14 ">
