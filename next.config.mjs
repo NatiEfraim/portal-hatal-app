@@ -4,18 +4,18 @@ const nextConfig = {
 	images: {
 		remotePatterns: [
 			// PROD
-			{
-				protocol: "https",
-				hostname: "216.1.103.30",
-				port: "9000",
-				pathname: "/portalhatal/images/**",
-			},
+			// {
+			// 	protocol: "https",
+			// 	hostname: "216.1.103.30",
+			// 	port: "9000",
+			// 	pathname: "/portalhatal/images/**",
+			// },
 			// DEV
 			{
 				protocol: "https",
 				hostname: "hatal-s3.idf",
-				port: "9000",
-				pathname: "/portalhataldev/images/**",
+				port: "8443",
+				pathname: "/portalhataldev/public/**",
 			},
 			// LOCAL
 			// {
