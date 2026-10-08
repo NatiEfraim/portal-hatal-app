@@ -11,18 +11,21 @@ export default function SettingsActions({
 }) {
 	return (
 		<div className="flex gap-2 justify-end  max-h-[54px]  ">
-			<Button
-				tabIndex={0}
-				className="text-lightGray border-[1.5px] border-[#F1F1F1] bg-white   text-m font-medium  "
-				onClick={secondaryAction}
-			>
-				{secondaryText}
-			</Button>
+			{/* the secondary button is optional: "ביטול" appears only with unsaved changes */}
+			{secondaryText && (
+				<Button
+					tabIndex={0}
+					className="text-dark border border-line bg-white text-base font-medium px-5"
+					onClick={secondaryAction}
+				>
+					{secondaryText}
+				</Button>
+			)}
 			<Button
 				tabIndex={isDisabled ? -1 : 0}
 				disabled={isDisabled}
 				className={clsx(
-					"text-white bg-blue text-m font-medium  whitespace-nowrap",
+					"text-white bg-blue text-base font-medium whitespace-nowrap px-5 shadow-[0_8px_20px_-8px_rgba(37,99,235,0.7)]",
 					className
 				)}
 				onClick={primaryAction}

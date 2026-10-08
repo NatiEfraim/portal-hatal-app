@@ -1,6 +1,5 @@
 "use client";
 import Image from "next/image";
-import Admin from "./Admin";
 import Link from "next/link";
 import ImageWithFallback from "@components/ui/ImageWithFallback";
 import { initialGeneralData } from "@utils/data";
@@ -48,23 +47,11 @@ export default function Hero({
 	}, [general]);
 
 	return (
-		<div className="w-full h-full flex flex-col text-white pt-6 hero__gap-clamp  screenS:gap-14 ">
-			<Admin
-				user={user}
-				header={header}
-				general={general}
-				hero={hero}
-				websites={websites}
-				updateHeader={updateHeader}
-				updateGeneral={updateGeneral}
-				updateHero={updateHero}
-				updateWebsites={updateWebsites}
-				setLoading={setLoading}
-			/>
+		<div className="w-full h-full flex flex-col text-white pt-14 hero__gap-clamp  screenS:gap-14 ">
 			<div className="hero__sides-clamp  flex justify-between  h-full screenFold:h-auto ">
 				<div className="flex flex-col screenFold:justify-between gap-10 screenFold:gap-5 screenFold:w-[63%]">
 					<div
-						className="flex flex-col gap-2 min-h-[300px] w-full text-base"
+						className="flex flex-col gap-3 min-h-[300px] w-full text-m leading-relaxed text-white/90 [&_p]:max-w-[60ch]"
 						dangerouslySetInnerHTML={{ __html: html }}
 					>
 						{/* <ReadOnlyEditor key={JSON.stringify(general)} content={general} /> */}
@@ -72,7 +59,7 @@ export default function Hero({
 					<div className=" flex justify-start items-center ">
 						<Link
 							href="#navigation"
-							className="flex items-center justify-center text-center font-main  rounded-lg  disabled:opacity-30 disabled:cursor-not-allowed  cursor-pointer focus-visible:outline-lightBlue outline-offset-1  outline-none bg-blue font-medium base__m-clamp screenXS:py-3 screenXS:px-6 px-4 py-2 gap-2 hover:brightness-90 transition duration-500 ease "
+							className="flex items-center justify-center text-center font-main rounded-xl disabled:opacity-30 disabled:cursor-not-allowed cursor-pointer focus-visible:outline-lightBlue outline-offset-2 outline-none bg-blue font-medium base__m-clamp screenXS:py-3 screenXS:px-6 px-4 py-2 gap-2 shadow-[0_10px_30px_-10px_rgba(37,99,235,0.8)] hover:-translate-y-0.5 hover:brightness-110 transition duration-300 ease "
 							onClick={(e) => {
 								e.preventDefault();
 								const target = document.querySelector("#navigation");
@@ -93,7 +80,7 @@ export default function Hero({
 					</div>
 				</div>
 				<div className="hidden   items-center justify-center gap-6 shrink-0 screenFold:flex screenFold:flex-col ">
-					<div className="hero__image-container-clamp  flex items-center justify-center bg-transparent   ">
+					<div className="hero__image-container-clamp flex items-center justify-center rounded-4xl bg-white/[0.06] border border-white/10 p-3 backdrop-blur-sm">
 						<ImageWithFallback
 							alt="hero image"
 							width={400}
@@ -101,16 +88,16 @@ export default function Hero({
 							draggable={false}
 							src={hero?.image}
 							fallBack={"/assets/images/placeholders/hero-placeholder.svg"}
-							className="w-auto h-auto hero__image-clamp  shrink-0 shadow-hero rounded-lg "
+							className="w-auto h-auto hero__image-clamp shrink-0 shadow-hero rounded-3xl "
 							priority
 						/>
 					</div>
 
-					<div className="w-full h-fit flex flex-col text-center items-center justify-center  ">
+					<div className="w-full h-fit flex flex-col text-center items-center justify-center gap-1">
 						<h2 className="text-ml font-semibold text-shadow max-w-[24ch] break-words text-center min-h-[1lh] ">
 							{hero?.full_name}
 						</h2>
-						<span className="text-base text-shadow">ראש החט״ל</span>
+						<span className="text-sm font-medium text-white/80 bg-white/10 border border-white/10 rounded-full px-3 py-1">ראש החט״ל</span>
 					</div>
 				</div>
 			</div>

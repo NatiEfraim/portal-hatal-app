@@ -107,7 +107,7 @@ const Editor = ({ text, setText }) => {
 		<div className="flex-1 flex flex-col ">
 			<Menu editor={editor} defaultFontSize={defaultFontSize} />
 			<div
-				className="h-full relative focus-within:border-lightBlue border-r border-l border-b rounded-b-lg flex flex-col justify-between pr-1"
+				className="h-[55vh] min-h-[360px] relative focus-within:border-lightBlue border-r border-l border-b rounded-b-lg flex flex-col justify-between pr-1"
 				onClick={() => editor.chain().focus()}
 			>
 				<EditorContent

@@ -90,3 +90,29 @@
 .swiper-button-prev::after {
 	content: "" !important;
 }
+
+/* ---- modern carousel controls ---- */
+.swiper-pagination-bullet {
+	background: #cbd5e1;
+	opacity: 1;
+	transition: width 0.25s ease, background-color 0.25s ease;
+}
+.swiper-pagination-bullet-active {
+	background: #2563eb;
+	width: 28px;
+	border-radius: 999px;
+}
+.swiper-button-next,
+.swiper-button-prev {
+	border-radius: 999px;
+	background: #ffffff;
+	border: 1px solid #e2e8f0;
+	box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04), 0 4px 16px rgba(15, 23, 42, 0.06);
+	padding: 8px;
+	transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+.swiper-button-next:hover,
+.swiper-button-prev:hover {
+	border-color: #93c5fd;
+	box-shadow: 0 12px 32px -8px rgba(15, 23, 42, 0.18);
+}

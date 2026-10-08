@@ -3,13 +3,7 @@ const nextConfig = {
 	// output: "standalone",
 	images: {
 		remotePatterns: [
-			// PROD
-			// {
-			// 	protocol: "https",
-			// 	hostname: "216.1.103.30",
-			// 	port: "9000",
-			// 	pathname: "/portalhatal/images/**",
-			// },
+			// PROD (disabled): { protocol: "https", hostname: "216.1.103.30", port: "9000", pathname: "/portalhatal/images/**" }
 			// DEV
 			{
 				protocol: "https",

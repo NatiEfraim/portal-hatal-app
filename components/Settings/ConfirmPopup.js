@@ -8,16 +8,16 @@ export default function ConfirmPopup({
 	selectedSection,
 }) {
 	return (
-		<FocusTrap className="w-full h-full fixed  inset-0  flex justify-center  items-center bg-[#00000040] backdrop-blur-sm   z-50   ">
-			<div className="relative bg-white w-fit  h-fit max-h-full  overflow-y-auto  rounded-2xl shadow-popup flex  py-8 ~px-4/8">
+		<FocusTrap className="w-full h-full fixed inset-0 flex justify-center items-center bg-[#0F172A66] backdrop-blur-sm z-50">
+			<div className="relative bg-white w-fit max-w-[640px] h-fit max-h-full overflow-y-auto rounded-3xl shadow-popup flex py-8 ~px-4/8 border border-line">
 				<Close action={closePopup} />
 				<div className="w-full h-full flex flex-col justify-between gap-6 ">
 					<div className="flex flex-col gap-10 text-black ">
-						<h1 className="text-lg font-semibold truncate">
+						<h1 className="text-ml font-semibold truncate pl-10">
 							השינויים לא נשמרו!
 						</h1>
 
-						<p className="text-m">
+						<p className="text-base text-lightGray leading-relaxed">
 							השינויים בעמוד{" "}
 							<strong className="text-blue ">{selectedSection?.title}</strong>{" "}
 							לא נשמרו, האם ברצונך להמשיך בכל זאת?{" "}

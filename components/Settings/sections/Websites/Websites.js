@@ -260,7 +260,7 @@ export default function Websites({
 					)}
 					<SettingsActions
 						primaryText="שמור שינויים"
-						secondaryText={hasChanges ? "ביטול" : "סגור"}
+						secondaryText={hasChanges ? "ביטול" : undefined}
 						isDisabled={!hasChanges || edit.length}
 						primaryAction={primaryAction}
 						secondaryAction={secondaryAction}

@@ -26,34 +26,44 @@ module.exports = {
 				screen27: { raw: "(min-height: 75rem)" }, // 1200px
 			},
 			colors: {
-				dark: "#2C2A2A",
-				blue: "#2884F4",
-				lightBlue: "#71B1FF",
-				settingsBg: "#F6F6F6",
-				gray: "#BEBEBE",
-				lightGray: "#787878",
-				red: "#DE1E1E",
-				lightRed: "#FFF0F0",
-				green: "#18BA33",
-				lightGreen: "#18BA331A",
+				// refined, calmer palette (same token names, so every screen updates together)
+				dark: "#0F172A",
+				blue: "#2563EB",
+				lightBlue: "#93C5FD",
+				settingsBg: "#F8FAFC",
+				gray: "#CBD5E1",
+				lightGray: "#64748B",
+				red: "#DC2626",
+				lightRed: "#FEF2F2",
+				green: "#16A34A",
+				lightGreen: "#16A34A1A",
+				// new neutral tokens
+				navy: "#0B1B3F",
+				line: "#E2E8F0",
+				canvas: "#F1F5F9",
+				primarySoft: "#EFF6FF",
 			},
 			fontSize: {
-				sm: "1.125rem", // 18px
-				base: "1.25rem", // 20px
-				m: "1.5rem", // 24px
-				ml: "1.75rem", // 28px
-				slg: "2rem", // 32px
-				lg: "2.5rem", // 40px
-				xl: "3rem", // 48px
-				"2xl": "4rem", // 64px
+				sm: "0.875rem", // 14px
+				base: "1rem", // 16px
+				m: "1.125rem", // 18px
+				ml: "1.375rem", // 22px
+				slg: "1.625rem", // 26px
+				lg: "1.875rem", // 30px
+				xl: "2.5rem", // 40px
+				"2xl": "3.5rem", // 56px
 			},
 			fontFamily: {
 				main: "IBM Plex Sans Hebrew",
 			},
 			boxShadow: {
-				hero: "0px 0px 23.6px 5px rgba(8, 26, 101, 0.25)",
-				card: "0px 2.4px 8.4px 0px #00000014",
-				popup: "0px 0px 19.1px 0px #00000040",
+				hero: "0 30px 60px -20px rgba(2, 8, 23, 0.6)",
+				card: "0 1px 2px rgba(15, 23, 42, 0.04), 0 4px 16px rgba(15, 23, 42, 0.06)",
+				popup: "0 24px 64px -12px rgba(15, 23, 42, 0.28)",
+				lift: "0 12px 32px -8px rgba(15, 23, 42, 0.18)",
+			},
+			borderRadius: {
+				"4xl": "2rem",
 			},
 		},
 	},

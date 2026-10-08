@@ -102,7 +102,7 @@ export default function Carousel({ websites, query, setQuery }) {
 							}}
 							tabIndex={0}
 						>
-							<ChevronsRight className="w-full h-full text-[#D3D3D3] hover:text-blue active:brightness-75 transition duration-200 ease-in-out !transform-none group-focus-visible:text-lightBlue " />
+							<ChevronsRight className="w-full h-full text-lightGray hover:text-blue active:brightness-75 transition duration-200 ease-in-out !transform-none group-focus-visible:text-lightBlue " />
 						</div>
 
 						<div className="swiper-pagination " />
@@ -117,7 +117,7 @@ export default function Carousel({ websites, query, setQuery }) {
 								}
 							}}
 						>
-							<ChevronsLeft className="w-full h-full text-[#D3D3D3] hover:text-blue active:brightness-75 transition duration-200 ease-in-out !transform-none group-focus-visible:text-lightBlue " />
+							<ChevronsLeft className="w-full h-full text-lightGray hover:text-blue active:brightness-75 transition duration-200 ease-in-out !transform-none group-focus-visible:text-lightBlue " />
 						</div>
 					</div>
 				</Swiper>

@@ -8,23 +8,23 @@ export default function Edit({ uuid, edit, toggleEdit, tabIndex, isDisabled }) {
 				<Button
 					type="button"
 					tabIndex={tabIndex}
-					className="group  hover:bg-green transition-colors ease-in-out duration-300 !p-2 settingsMenuNormal:!p-3 !rounded-full w-fit bg-lightGreen"
+					className="group hover:bg-green transition-colors ease-in-out duration-300 !p-2 !rounded-xl w-fit bg-lightGreen"
 					title="Edit Button"
 					disabled={isDisabled}
 					onClick={() => toggleEdit(uuid)}
 				>
-					<Check className="text-green w-8 h-8 group-hover:text-white transition-colors ease-in-out duration-300 " />
+					<Check className="text-green w-5 h-5 group-hover:text-white transition-colors ease-in-out duration-300 " />
 				</Button>
 			) : (
 				<Button
 					type="button"
 					tabIndex={tabIndex}
-					className="group  hover:bg-blue  transition-colors ease-in-out duration-300 !p-3 !rounded-full w-fit bg-[#E6F1FD]"
+					className="group hover:bg-blue transition-colors ease-in-out duration-300 !p-2 !rounded-xl w-fit bg-primarySoft"
 					title="Edit Button"
 					disabled={isDisabled}
 					onClick={() => toggleEdit(uuid)}
 				>
-					<SquarePen className="text-blue w-6 h-6 settingsMenuNormal:w-8 settingsMenuNormal:h-8 group-hover:text-white transition-colors ease-in-out duration-300 " />
+					<SquarePen className="text-blue w-5 h-5 group-hover:text-white transition-colors ease-in-out duration-300 " />
 				</Button>
 			)}
 		</>

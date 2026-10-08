@@ -12,7 +12,7 @@ export default function Slide({
 	className,
 }) {
 	return (
-		<div className="flex  justify-center  shrink-0 shadow-card rounded-2xl bg-white  w-[400px] h-[349px] border border-[#EBEBEB] focus-within:border-lightBlue outline-none">
+		<div className="flex justify-center shrink-0 shadow-card rounded-3xl bg-white w-[380px] h-[330px] border border-line focus-within:border-lightBlue outline-none transition duration-300 hover:shadow-lift hover:border-[#BFDBFE]">
 			<Link
 				href={link}
 				target="_blank"
@@ -21,7 +21,7 @@ export default function Slide({
 					className
 				)}
 			>
-				<div className="w-[320px] h-[146px] flex items-center justify-center  ">
+				<div className="w-full h-[150px] flex items-center justify-center rounded-2xl bg-settingsBg">
 					<ImageWithFallback
 						alt="card image"
 						width={320}
@@ -29,15 +29,14 @@ export default function Slide({
 						draggable={false}
 						src={image}
 						fallBack={"/assets/images/placeholders/websites-placeholder.svg"}
-						className="w-auto h-auto max-w-[320px]  max-h-[146px] select-none "
+						className="w-auto h-auto max-w-[300px] max-h-[130px] select-none "
 					/>
 				</div>
-				<hr className="text-[#EBEBEB] border-[#EBEBEB] border w-full" />
-				<div className="leading-tight w-full flex flex-col gap-[10px]  ">
-					<h3 className="text-ml font-bold  text-right break-all max-h-[2lh]">
+				<div className="leading-tight w-full flex flex-col gap-2 pt-2">
+					<h3 className="text-ml font-semibold text-dark text-right break-all max-h-[2lh]">
 						{name}
 					</h3>
-					<p className="text-m text-ellipsis h-[2lh] break-all  text-right pr-1">
+					<p className="text-base text-lightGray text-ellipsis h-[2lh] break-all text-right leading-snug">
 						{description}
 					</p>
 				</div>

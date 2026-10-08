@@ -9,10 +9,10 @@ export default function SectionNotFound({ text, image, width }) {
 				width={677}
 				height={450}
 				alt="notFound image"
-				className={clsx("w-1/3  min-w-[300px]  h-auto ", width)}
+				className={clsx("w-1/4 min-w-[220px] h-auto opacity-90", width)}
 				priority
 			/>
-			<span className="text-lg">{text}</span>
+			<span className="text-m font-medium text-lightGray">{text}</span>
 		</div>
 	);
 }

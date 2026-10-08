@@ -7,9 +7,10 @@ export default function Navigation({ websites }) {
 	const [query, setQuery] = useState("");
 	return (
 		<div className=" flex flex-col w-full h-full min-h-[800px] gap-10  ">
-			<div className="nav__sides-clamp">
-				<h1 className="ml__xl-clamp font-bold">אתרים וקישורים שימושיים</h1>
-				<p className="base__m-clamp">
+			<div className="nav__sides-clamp flex flex-col gap-2">
+				<span className="text-sm font-semibold text-blue tracking-wide">קישורים</span>
+				<h1 className="ml__xl-clamp font-bold text-dark tracking-tight">אתרים וקישורים שימושיים</h1>
+				<p className="base__m-clamp text-lightGray max-w-[70ch]">
 					ריכזנו עבורכם אתרים וקישורים שימושיים, ניתן לחפש בעזרת תיבת החיפוש או
 					לדפדף בין האפשרויות.
 				</p>

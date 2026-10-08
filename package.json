@@ -13,6 +13,7 @@
 		"@dnd-kit/modifiers": "^7.0.0",
 		"@dnd-kit/sortable": "^8.0.0",
 		"@dnd-kit/utilities": "^3.2.2",
+		"@tiptap/core": "^2.27.3",
 		"@tiptap/extension-bold": "^2.10.3",
 		"@tiptap/extension-character-count": "^2.10.3",
 		"@tiptap/extension-color": "^2.10.3",
@@ -35,15 +36,15 @@
 		"react": "^18.3.1",
 		"react-dom": "^18.3.1",
 		"react-toastify": "^10.0.5",
-		"sharp": "^0.33.5",
-		"swiper": "^11.1.14",
+		"sharp": "^0.35.5",
+		"swiper": "^14.3.0",
 		"swr": "^2.2.5",
 		"tiptap-text-direction": "^0.3.1",
 		"uuid": "^11.0.3"
 	},
 	"devDependencies": {
 		"eslint": "^8",
-		"eslint-config-next": "14.2.11",
+		"eslint-config-next": "^15.5.27",
 		"fluid-tailwind": "^1.0.4",
 		"postcss": "^8",
 		"tailwindcss": "^3.4.1"

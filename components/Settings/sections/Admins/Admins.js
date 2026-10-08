@@ -9,7 +9,14 @@ import PopupConent from "./PopupConent";
 import { initialADFSUserData } from "@utils/data";
 import "@styles/loader.css";
 import SectionNotFound from "@components/ui/SectionNotFound";
+const ADMIN_LABELS = {
+	add: "הוספת מנהל מערכת",
+	empty: "לא נמצאו מנהלי מערכת",
+	exists: "המשתמש הינו מנהל מערכת",
+};
+
 export default function Admins({
+	labels = ADMIN_LABELS,
 	admins,
 	closePopup,
 	user,
@@ -111,9 +118,9 @@ export default function Admins({
 					primaryAction={addPopupPrimaryAction}
 					className="!w-3/4"
 					isDisabled={false}
-					content={(props) => <PopupConent {...props} />}
+					content={(props) => <PopupConent {...props} existsMessage={labels.exists} />}
 					closePopup={closeAddPopup}
-					title="הוספת מנהל מערכת"
+					title={labels.add}
 				/>
 			)}
 			<div className="flex-1 flex flex-col justify-between gap-5  last:pb-3">
@@ -126,21 +133,21 @@ export default function Admins({
 						>
 							<UserPlus className="w-6 h-6 " />{" "}
 							<span className="hidden settingsMenuNormal:block">
-								הוספת מנהל מערכת
+								{labels.add}
 							</span>
 						</Button>
 					</div>
 
 					{filteredData.length ? (
 						<div
-							className="flex flex-col gap-2 outline-none overflow-y-auto overscroll-contain h-[56vh] screen24:gap-3 screen24:h-[59vh] screen27:h-[54vh] scrollbar pr-2 scroll-smooth"
+							className="flex flex-col gap-2 outline-none screen24:gap-3"
 							dir="ltr"
 						>
 							{filteredData?.map((admin) => (
 								<div
 									key={admin?.uuid}
 									dir="rtl"
-									className="bg-settingsBg bg-opacity-45 rounded-lg last:z-10"
+									className="bg-white border border-line rounded-2xl last:z-10 transition hover:shadow-card"
 								>
 									<Item
 										data={admin}
@@ -154,7 +161,7 @@ export default function Admins({
 						<div className="h-full flex items-center justify-center">
 							{query ? (
 								<SectionNotFound
-									text={"לא נמצאו מנהלי מערכת"}
+									text={labels.empty}
 									image={"/assets/images/adminsNotFound.svg"}
 								/>
 							) : (
@@ -166,7 +173,7 @@ export default function Admins({
 				<SettingsActions
 					isDisabled={!hasChanges}
 					primaryText="שמור שינויים"
-					secondaryText={hasChanges ? "ביטול" : "סגור"}
+					secondaryText={hasChanges ? "ביטול" : undefined}
 					primaryAction={primaryAction}
 					secondaryAction={secondaryAction}
 				/>

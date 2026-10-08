@@ -35,7 +35,7 @@ export default function Input({
 			maxLength={max}
 			disabled={disabled}
 			className={clsx(
-				"border  focus-visible:outline border-[#EDEDED] read-only:!border-[#EDEDED] disabled:bg-white  read-only:!outline-none focus-visible:outline-lightBlue -outline-offset-1 text-right rounded-lg w-full outline-none  px-3 py-2 placeholder:font-normal placeholder:text-m leading-none !truncate",
+				"border border-line read-only:!border-line disabled:bg-white read-only:!outline-none text-right rounded-xl w-full outline-none px-3 py-2.5 text-dark placeholder:font-normal placeholder:text-base placeholder:text-[#94A3B8] leading-none !truncate transition focus-visible:border-blue focus-visible:ring-4 focus-visible:ring-[#2563EB1F]",
 				className,
 				{ "bg-gray bg-opacity-20": readOnly && !value }
 			)}

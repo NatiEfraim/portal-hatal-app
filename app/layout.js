@@ -25,7 +25,7 @@ export default function RootLayout({ children }) {
 					theme="light"
 					transition={Bounce}
 				/>
-				<main className="w-full min-h-full ">{children}</main>
+				<main className="w-full h-full min-h-full ">{children}</main>
 			</body>
 		</html>
 	);

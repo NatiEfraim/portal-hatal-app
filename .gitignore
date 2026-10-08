@@ -15,6 +15,7 @@
 
 # production
 /build
+/app-version-2
 
 # misc
 .DS_Store

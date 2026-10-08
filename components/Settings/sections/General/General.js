@@ -23,7 +23,7 @@ export default function General({
 
 	return (
 		<div className="flex-1 flex flex-col justify-between gap-5  last:pb-3">
-			<div className="w-full h-full flex flex-col gap-4">
+			<div className="w-full flex-1 flex flex-col gap-4">
 				<div className="flex flex-col">
 					<h2 className="text-lightGray w-fit text-base">
 						עריכת מלל העמוד הראשי
@@ -38,9 +38,7 @@ export default function General({
 			<SettingsActions
 				isDisabled={!hasChanges}
 				primaryText="שמור שינויים"
-				secondaryText={"סגור"}
 				primaryAction={primaryAction}
-				secondaryAction={() => closePopup()}
 			/>
 		</div>
 	);

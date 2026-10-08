@@ -1,7 +1,7 @@
 "use client";
 import useAuth from "@app/hooks/useAuth";
 import axios from "@app/lib/axios";
-import Header from "@components/Header";
+import Admin from "@components/Hero/Admin";
 import Hero from "@components/Hero/Hero";
 import Navigation from "@components/Navigation/Navigation";
 import Loader from "@components/ui/Loader";
@@ -249,12 +249,20 @@ export default function Home() {
 			>
 				<div className="w-full flex-auto">
 					<div className="flex flex-col w-full min-h-screen background  z-0 ">
-						<Header
-							title="/assets/images/header-title-white.svg"
-							color="text-white border-white"
-							icons={header?.icons}
-							description={header?.description}
+						{/* top navigation bar + management screens */}
+						<Admin
+							user={user}
+							header={header}
+							general={general}
+							hero={hero}
+							websites={websites}
+							updateHeader={updateHeader}
+							updateGeneral={updateGeneral}
+							updateHero={updateHero}
+							updateWebsites={updateWebsites}
+							setLoading={setLoading}
 						/>
+						<div id="main-content" tabIndex={-1} className="outline-none" />
 
 						<section className="w-full pb-10">
 							<Hero
@@ -272,13 +280,13 @@ export default function Home() {
 						</section>
 					</div>
 
-					<section className="w-full h-fit pt-14 pb-12 ">
+					<section className="w-full h-fit pt-16 pb-14 surface-section">
 						<Navigation websites={websites} />
 					</section>
 				</div>
 				<footer
 					id="footer"
-					className="w-full py-2  bg-dark text-white text-base flex justify-center items-center  z-10"
+					className="w-full py-4 bg-dark text-white/60 text-sm flex justify-center items-center z-10 border-t border-white/5"
 				>
 					פותח ע״י מסגרת אמ״ת
 				</footer>

@@ -5,9 +5,9 @@ export default function Close({ action }) {
 		<button
 			title="close button"
 			onClick={action}
-			className="focus-visible:outline-2 absolute left-5 top-5 !p-0 !rounded-full focus-visible:outline-lightBlue  "
+			className="focus-visible:outline-2 absolute left-5 top-5 p-1.5 rounded-full text-lightGray hover:text-dark hover:bg-canvas transition-colors duration-200 focus-visible:outline-lightBlue z-10"
 		>
-			<X className="w-8 h-8 text-gray  outline-none " />
+			<X className="w-6 h-6 outline-none" />
 		</button>
 	);
 }

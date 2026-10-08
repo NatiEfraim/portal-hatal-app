@@ -1,6 +1,5 @@
-import clsx from "clsx";
-import { Quote, SettingsIcon, Sparkles } from "lucide-react";
-import { useState } from "react";
+import { Archive as ArchiveIcon, ChevronLeft, Quote, ShieldCheck, Sparkles } from "lucide-react";
+import { useEffect, useRef, useState } from "react";
 
 import { Link, SlidersHorizontal, UsersRound } from "lucide-react";
 
@@ -8,33 +7,46 @@ import FocusTrap from "@components/ui/FocusTrap";
 
 import Admins from "./sections/Admins/Admins";
 import Websites from "./sections/Websites/Websites";
-import Close from "@components/ui/Close";
 import Hero from "./sections/Hero/Hero";
 import General from "./sections/General/General";
 import Header from "./sections/Header/Header";
-import Popup from "@components/ui/Popup";
+import Archive from "./sections/Archive/Archive";
+import ArchiveViewers from "./sections/ArchiveViewers/ArchiveViewers";
 import ConfirmPopup from "./ConfirmPopup";
 
+/* Management screens, grouped as they appear in the top navigation bar */
+export const SECTION_GROUPS = [
+	{ id: "content", title: "ניהול תוכן", sections: [1, 2, 3, 5] },
+	{ id: "users", title: "משתמשים והרשאות", sections: [4, 7] },
+];
+
+/* Management workspace under the top bar; the bar picks the screen (requested), unsaved changes still ask to confirm */
 export default function Settings({
 	user,
+	role,
 	header,
 	general,
 	hero,
 	admins,
+	archiveViewers,
 	websites,
 	updateHeader,
 	updateGeneral,
 	updateHero,
 	updateAdmins,
+	updateArchiveViewers,
 	updateWebsites,
 	adminMenu,
+	requested,
+	onSelectedChange,
 	closePopup,
 }) {
-	const [selected, setSelected] = useState(1);
+	const isAdmin = role === "admin";
+	const [selected, setSelected] = useState(requested?.id ?? (isAdmin ? 1 : 6));
 	const [sectionHasChanges, setSectionHasChanges] = useState(false);
 	const [confirmation, setConfirmation] = useState(null);
 
-	const sections = [
+	const allSections = [
 		{
 			id: 1,
 			title: "כותרת ראשית",
@@ -85,9 +97,33 @@ export default function Settings({
 			data: websites,
 			updateData: updateWebsites,
 		},
+		{
+			id: 6,
+			title: isAdmin ? "ארכיון" : "ארכיון משימות",
+			shortTitle: "ארכיון",
+			icon: <ArchiveIcon className="w-6 h-6 " />,
+			page: Archive,
+			nameId: "archive",
+			data: null,
+			updateData: null,
+			extraProps: { tasksOnly: !isAdmin },
+		},
+		{
+			id: 7,
+			title: "הרשאות ארכיון משימות",
+			shortTitle: "הרשאות ארכיון",
+			icon: <ShieldCheck className="w-6 h-6 " />,
+			page: ArchiveViewers,
+			nameId: "admins",
+			data: archiveViewers,
+			updateData: updateArchiveViewers,
+		},
 	];
+	// admins: every screen; archive viewers: the tasks archive only
+	const sections = isAdmin ? allSections : allSections.filter((section) => section.id === 6);
 
 	function handleSectionChange(id) {
+		if (id === selected) return;
 		if (sectionHasChanges) {
 			setConfirmation(id);
 		} else {
@@ -98,9 +134,32 @@ export default function Settings({
 	function changeSection(id) {
 		setConfirmation(null);
 		setSectionHasChanges(false);
+		if (id === "close") {
+			// "then": where the top bar asked to go after closing (home / links)
+			closePopup(requested?.id === "close" ? requested?.then : undefined);
+			return;
+		}
 		setSelected(id);
 	}
-	const selectedSection = sections?.find((section) => section?.id === selected);
+
+	// a screen picked in the top navigation bar
+	const lastRequest = useRef(requested?.n);
+	useEffect(() => {
+		if (!requested || requested.n === lastRequest.current) return;
+		lastRequest.current = requested.n;
+		if (requested.id === "close" || sections.some((section) => section.id === requested.id)) {
+			handleSectionChange(requested.id);
+		}
+		// eslint-disable-next-line react-hooks/exhaustive-deps
+	}, [requested]);
+
+	useEffect(() => {
+		onSelectedChange?.(selected);
+	}, [selected, onSelectedChange]);
+
+	const selectedSection = sections?.find((section) => section?.id === selected) ?? sections[0];
+	const group = SECTION_GROUPS.find((g) => g.sections.includes(selectedSection?.id));
+
 	return (
 		<>
 			{confirmation && (
@@ -111,65 +170,44 @@ export default function Settings({
 				/>
 			)}
 			<FocusTrap
-				className="absolute inset-0 flex justify-center items-center backdrop-blur-sm   z-40"
+				className="fixed inset-x-0 bottom-0 top-[96px] z-40 bg-canvas"
 				dependencies={[selected, adminMenu]}
 			>
-				<div className="bg-white min-w-[425px]  w-4/5 h-[90%] max-h-[1031px] rounded-2xl overflow-hidden shadow-popup flex  bg-clip-border  ">
-					{/* Menu */}
-					<div className="bg-settingsBg z-10  h-full whitespace-nowrap min-w-[57px] !w-fit settings__sidebar-clamp max-w-[360px]  settings__sidebar-clamp text-black px-2 py-6  border-l border-gray  ">
-						<div className="flex flex-col w-full h-full gap-14 overflow-y-auto scroll-smooth overscroll-contain">
-							<div className="flex gap-2 items-center justify-center settingsMenuShort:justify-start leading-none">
-								<SettingsIcon className="w-8 h-8" />
-								<h1 className="font-semibold text-dark text-lg hidden settingsMenuShort:block">
-									הגדרות
+				{/* the whole management page scrolls (popups inside the screens cover this area) */}
+				<div id="settings-section" className="relative h-full w-full overflow-y-auto scroll-smooth overscroll-contain">
+				<div className="min-h-full w-full max-w-[1320px] mx-auto px-6 lg:px-10 py-6 flex flex-col gap-5">
+					{/* page header */}
+					<div className="flex items-center justify-between gap-4">
+						<div className="flex items-center gap-4">
+							<span className="w-12 h-12 rounded-2xl bg-white border border-line shadow-card text-blue flex items-center justify-center [&_svg]:w-6 [&_svg]:h-6">
+								{selectedSection?.icon}
+							</span>
+							<div className="flex flex-col gap-1">
+								<div className="flex items-center gap-1 text-sm text-lightGray">
+									<span>ניהול</span>
+									{group && (
+										<>
+										<ChevronLeft className="w-4 h-4" />
+										<span>{group.title}</span>
+										</>
+									)}
+								</div>
+								<h1 className="text-lg text-dark font-semibold tracking-tight leading-none">
+									{selectedSection?.title}
 								</h1>
-							</div>
-							<div className="w-full  h-full ">
-								<nav className="w-full flex flex-col items-center justify-center settingsMenuShort:items-start gap-6 px-1">
-									{sections?.map((section) => (
-										<button
-											type="button"
-											className={clsx(
-												"py-3 px-2 w-full   text-dark rounded-lg outline-none focus-visible:outline focus-visible:outline-lightBlue z-20",
-												{
-													"text-white bg-blue font-medium pointer-events-none outline-none   ":
-														selected === section?.id,
-												}
-											)}
-											key={section?.id}
-											onClick={() => handleSectionChange(section?.id)}
-										>
-											<div className=" w-full flex items-center justify-center settingsMenuShort:justify-start gap-2 cursor-pointer  ">
-												{section?.icon}
-												<h2 className="w-[136px] text-right text-m hidden settingsMenuNormal:block   ">
-													{section?.title}
-												</h2>
-												<h2 className="text-m hidden settingsMenuShort:block settingsMenuFold:hidden settingsMenuNormal:hidden">
-													{section?.shortTitle}
-												</h2>
-											</div>
-										</button>
-									))}
-								</nav>
 							</div>
 						</div>
 					</div>
-					{/* content */}
-					<section
-						className="relative w-full h-full   text-dark  flex-1  settings__section-clamp pt-10  max-h-[1031px] overflow-y-auto  scroll-smooth overscroll-contain  "
-						id="settings-section"
-					>
-						<div className="w-full h-full flex flex-col gap-10 ">
-							<Close action={closePopup} />
-							<h2 className="text-lg text-dark font-semibold ">
-								{selectedSection?.title}
-							</h2>
 
+					{/* screen: grows with its content */}
+					<section className="flex-1 w-full bg-white border border-line rounded-3xl shadow-card text-dark px-8 pt-8 pb-6 flex flex-col">
+						<div className="w-full flex-1 flex flex-col">
 							{selected && (
 								<selectedSection.page
 									key={JSON.stringify(selectedSection?.data)}
 									{...{ [selectedSection?.nameId]: selectedSection?.data }}
-									closePopup={closePopup}
+									{...(selectedSection?.extraProps ?? {})}
+									closePopup={() => handleSectionChange("close")}
 									user={user}
 									updateData={selectedSection?.updateData}
 									setSectionHasChanges={setSectionHasChanges}
@@ -177,6 +215,7 @@ export default function Settings({
 							)}
 						</div>
 					</section>
+				</div>
 				</div>
 			</FocusTrap>
 		</>

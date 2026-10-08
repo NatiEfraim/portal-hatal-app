@@ -146,7 +146,7 @@ export default function Hero({
 			<SettingsActions
 				isDisabled={!hasChanges}
 				primaryText="שמור שינויים"
-				secondaryText={hasChanges ? "ביטול" : "סגור"}
+				secondaryText={hasChanges ? "ביטול" : undefined}
 				primaryAction={primaryAction}
 				secondaryAction={secondaryAction}
 			/>

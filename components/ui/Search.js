@@ -8,7 +8,7 @@ export default function Search({ id, query, setQuery }) {
 		<div className=" group flex flex-1   items-center relative search-clamp    ">
 			<input
 				id={id}
-				className="w-full h-full text-m placeholder:text-[#ADADAD] bg-[#B2B2B21C] bg-opacity-10 py-2 pr-5 pl-10  border border-[#EBEBEB] border-opacity-50 rounded-lg group outline-none  focus-visible:outline-lightBlue outline-offset-0  "
+				className="w-full h-full text-base text-dark placeholder:text-[#94A3B8] bg-white py-2.5 pr-4 pl-11 border border-line rounded-xl group outline-none shadow-[0_1px_2px_rgba(15,23,42,0.04)] transition focus-visible:border-blue focus-visible:ring-4 focus-visible:ring-[#2563EB1F]"
 				placeholder="חיפוש"
 				onChange={(e) => setQuery(e?.target?.value)}
 				value={query}
@@ -18,9 +18,9 @@ export default function Search({ id, query, setQuery }) {
 				className="absolute left-3 z-10 "
 			>
 				<SearchIcon
-					width={24}
-					height={24}
-					className="align-middle z-0    group-focus-within:opacity-100 opacity-30 text-dark"
+					width={20}
+					height={20}
+					className="align-middle z-0 group-focus-within:text-blue text-[#94A3B8] transition-colors"
 				/>
 			</label>
 		</div>

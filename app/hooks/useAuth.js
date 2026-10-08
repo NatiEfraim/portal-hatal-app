@@ -19,7 +19,8 @@ export default function useAuth() {
 		async (setErrors, credentials) => {
 			try {
 				const loginResponse = await axios.post("/login", credentials);
-				const authenticated = loginResponse?.data?.user?.role[0] === "admin";
+				// admins and archive viewers sign in; regular users browse without management access
+				const authenticated = ["admin", "archive_viewer"].includes(loginResponse?.data?.user?.role?.[0]);
 				setIsAuthenticated(authenticated);
 				mutate();
 				setIsLoading(false);

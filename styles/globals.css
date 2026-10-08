@@ -84,9 +84,18 @@ body {
 }
 
 .background {
-	background-image: url("/assets/images/background.svg");
+	/* the original image stays, under a calm navy overlay for a cleaner look */
+	background-image: radial-gradient(60% 80% at 85% 0%, rgba(37, 99, 235, 0.35) 0%, rgba(37, 99, 235, 0) 70%),
+		linear-gradient(180deg, rgba(11, 27, 63, 0.9) 0%, rgba(11, 27, 63, 0.82) 55%, rgba(15, 23, 42, 0.96) 100%),
+		url("/assets/images/background.svg");
 	background-repeat: no-repeat;
 	background-size: cover;
+	background-position: center;
+}
+
+.surface-section {
+	background: linear-gradient(180deg, #f8fafc 0%, #f1f5f9 100%);
+	color: #0f172a;
 }
 ::-webkit-scrollbar {
 	display: none;
@@ -102,57 +111,46 @@ body {
 		width: 7px;
 		height: 100%;
 		margin-left: 10px;
-		background: #edf0f7;
+		background: #f1f5f9;
 		border-radius: 31px;
 		position: relative;
 	}
 
 	.scrollbar::-webkit-scrollbar-track {
-		background: #edf0f7;
+		background: #f1f5f9;
 		margin-left: 10px;
 		border-radius: 31px;
 	}
 
 	.scrollbar::-webkit-scrollbar-thumb {
-		background: #2884f4;
+		background: #cbd5e1;
 		border-radius: 31px;
 	}
 
 	.scrollbar::-webkit-scrollbar-button:single-button:vertical:decrement {
-		background-color: #edf0f7;
+		background-color: #f1f5f9;
 		display: block;
 		border-left: 3.5px solid transparent;
 		border-right: 3.5px solid transparent;
-		border-bottom: 4px solid #2884f4;
+		border-bottom: 4px solid #cbd5e1;
 		border-radius: 31px 31px 0 0;
 		height: 7px;
 	}
 	.scrollbar::-webkit-scrollbar-button:single-button:vertical:increment {
-		background-color: #edf0f7;
+		background-color: #f1f5f9;
 		display: flex;
 
 		border-left: 3.5px solid transparent;
 		border-right: 3.5px solid transparent;
-		border-top: 4px solid #2884f4;
+		border-top: 4px solid #cbd5e1;
 		border-radius: 0 0 31px 31px;
 		height: 7px;
 	}
 	.text-shadow {
-		text-shadow: 0px 0px 4px black;
+		text-shadow: 0 1px 12px rgba(2, 8, 23, 0.45);
 	}
 }
-/* font sizes 
-21inch ~ 27inch
-s 18 - 26
-base 20 - 28
-m 24 - 34
-ml 28 - 40
-slg 32 - 45
-lg 40 - 56
-xl 48 - 68
-2xl 64 - 90
-I increase from 21inch to 27inch by 1.4
-*/
+/* font sizes, 21inch to 27inch (x1.4): s 18-26, base 20-28, m 24-34, ml 28-40, slg 32-45, lg 40-56, xl 48-68, 2xl 64-90 */
 /* section clamps */
 .hero__image-container-clamp {
 	width: clamp(25rem, 6.25rem + 15.625vw, 31.25rem);
@@ -187,12 +185,12 @@ I increase from 21inch to 27inch by 1.4
 	font-size: clamp(1.75rem, 1.29rem + 1.4724vw, 2.5rem);
 }
 .ml__xl-clamp {
-	/* 28x - 48x */
-	font-size: clamp(1.75rem, 0.9831288343558282rem + 2.4539877300613497vw, 3rem);
+	/* 26px - 40px */
+	font-size: clamp(1.625rem, 1.1rem + 1.6vw, 2.5rem);
 }
 .base__m-clamp {
-	/* 20x - 24px */
-	font-size: clamp(1.25rem, 1.1rem + 0.5vw, 1.5rem);
+	/* 16px - 19px */
+	font-size: clamp(1rem, 0.9rem + 0.35vw, 1.1875rem);
 }
 
 .settings__sidebar-clamp {
@@ -225,12 +223,12 @@ I increase from 21inch to 27inch by 1.4
 }
 
 .websites__inputs-clamp {
-	font-size: clamp(1.125rem, 0.843rem + 0.9vw, 1.5rem);
+	font-size: clamp(0.9375rem, 0.85rem + 0.3vw, 1.0625rem);
 }
 .websites__inputs-title-clamp {
-	font-size: clamp(1.25rem, 0.874rem + 1.203vw, 1.75rem);
+	font-size: clamp(1rem, 0.9rem + 0.4vw, 1.25rem);
 }
 
 .invalid {
-	outline: 2px solid red !important;
+	outline: 2px solid #dc2626 !important;
 }

@@ -5,7 +5,7 @@ import { useEffect, useState } from "react";
 import { toast } from "react-toastify";
 import { v4 as uuidv4 } from "uuid";
 
-export default function PopupConent({ data, setData, checkAlreadyExists }) {
+export default function PopupConent({ data, setData, checkAlreadyExists, existsMessage = "המשתמש הינו מנהל מערכת" }) {
 	const [personalNumber, setPersonalNumber] = useState("");
 
 	const debounchedPersonalNumber = useDebounce(personalNumber, 300);
@@ -13,7 +13,7 @@ export default function PopupConent({ data, setData, checkAlreadyExists }) {
 		if (debounchedPersonalNumber.length >= 7) {
 			const alreadyExists = checkAlreadyExists(debounchedPersonalNumber);
 			if (alreadyExists) {
-				toast.error("המשתמש הינו מנהל מערכת");
+				toast.error(existsMessage);
 				return;
 			}
 
@@ -28,7 +28,7 @@ export default function PopupConent({ data, setData, checkAlreadyExists }) {
 		} else {
 			setData(initialADFSUserData);
 		}
-	}, [debounchedPersonalNumber, setData, checkAlreadyExists]);
+	}, [debounchedPersonalNumber, setData, checkAlreadyExists, existsMessage]);
 	function handleChange(e) {
 		const { value } = e.target;
 		const maxLength = value.startsWith("9") ? 8 : 7;

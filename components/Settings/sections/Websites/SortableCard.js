@@ -36,7 +36,7 @@ export default function SortableCard({
 			ref={setNodeRef}
 			style={style}
 			dir="rtl"
-			className="bg-settingsBg w-full h-full rounded-2xl ~pl-2/6 pr-6 py-7 flex-1"
+			className="bg-white border border-line shadow-card w-full h-full rounded-2xl ~pl-2/6 pr-6 py-6 flex-1"
 		>
 			<div className="w-full h-full flex ~gap-2/6">
 				<div className="group relative shrink-0 hidden settingsMenuShort:block select-none rounded-lg overflow-hidden">
