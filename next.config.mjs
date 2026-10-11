@@ -2,6 +2,9 @@
 const nextConfig = {
 	// output: "standalone",
 	images: {
+		// Next 16 refuses to optimize images from hosts that resolve to a private IP; the local MinIO
+		// (localhost:9000) needs this, so it is only enabled under `next dev`
+		dangerouslyAllowLocalIP: process.env.NODE_ENV === "development",
 		remotePatterns: [
 			// PROD (disabled): { protocol: "https", hostname: "216.1.103.30", port: "9000", pathname: "/portalhatal/images/**" }
 			// DEV

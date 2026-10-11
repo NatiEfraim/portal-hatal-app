@@ -5,19 +5,14 @@ import Text from "@tiptap/extension-text";
 import Paragraph from "@tiptap/extension-paragraph";
 import Document from "@tiptap/extension-document";
 import Bold from "@tiptap/extension-bold";
-import { Color } from "@tiptap/extension-color";
-import TextStyle from "@tiptap/extension-text-style";
-import CharacterCount from "@tiptap/extension-character-count";
-import Placeholder from "@tiptap/extension-placeholder";
-import History from "@tiptap/extension-history";
+import { Color, FontFamily, TextStyle } from "@tiptap/extension-text-style";
+import { CharacterCount, Dropcursor, Gapcursor, Placeholder, UndoRedo } from "@tiptap/extensions";
 import CharCounter from "./CharCounter";
-import FontFamily from "@tiptap/extension-font-family";
-import Gapcursor from "@tiptap/extension-gapcursor";
 import TextDirection from "tiptap-text-direction";
-import Dropcursor from "@tiptap/extension-dropcursor";
 import Menu from "./Menu";
 import { FontSize } from "./FontSize";
 import { toast } from "react-toastify";
+import { initialGeneralData } from "@utils/data";
 
 const Editor = ({ text, setText }) => {
 	const limit = 500;
@@ -26,6 +21,7 @@ const Editor = ({ text, setText }) => {
 	const editor = useEditor({
 		content: text,
 		immediatelyRender: false,
+		shouldRerenderOnTransaction: true,
 		autofocus: "end",
 		enableContentCheck: true,
 		onContentError({ editor, error }) {
@@ -85,7 +81,7 @@ const Editor = ({ text, setText }) => {
 			}),
 			Dropcursor,
 			Gapcursor,
-			History,
+			UndoRedo,
 			FontSize.configure({
 				defaultFontSize: defaultFontSize,
 			}),

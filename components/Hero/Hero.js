@@ -9,10 +9,8 @@ import Text from "@tiptap/extension-text";
 import Paragraph from "@tiptap/extension-paragraph";
 import Document from "@tiptap/extension-document";
 import Bold from "@tiptap/extension-bold";
-import { Color } from "@tiptap/extension-color";
-import TextStyle from "@tiptap/extension-text-style";
-import History from "@tiptap/extension-history";
-import FontFamily from "@tiptap/extension-font-family";
+import { Color, FontFamily, TextStyle } from "@tiptap/extension-text-style";
+import { UndoRedo } from "@tiptap/extensions";
 import TextDirection from "tiptap-text-direction";
 import { FontSize } from "@components/Settings/sections/General/FontSize";
 import { useEffect, useState } from "react";
@@ -37,7 +35,7 @@ export default function Hero({
 			Paragraph,
 			Text,
 			TextDirection,
-			History,
+			UndoRedo,
 			FontSize,
 			Bold,
 			TextStyle,
