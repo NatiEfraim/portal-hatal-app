@@ -1,10 +1,23 @@
-Dockerfile
+# Docker / VCS
+Dockerfile*
 .dockerignore
-node_modules
-npm-debug.log
-README.md
-.next
-!.next/static
-!.next/standalone
+compose.yml
 .git
+.gitignore
+
+# Dependencies and build output are produced inside the image
+node_modules
+.next
+npm-debug.log*
+
+# Not part of the app
+app-version-2
+docs
+AGENTS.md
+README.md
+*.md
+
+# Local environment files and archives
+.env*
+*.pem
 *.tar
