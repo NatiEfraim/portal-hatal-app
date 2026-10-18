@@ -159,14 +159,10 @@ export default function Admins({
 						</div>
 					) : (
 						<div className="h-full flex items-center justify-center">
-							{query ? (
-								<SectionNotFound
-									text={labels.empty}
-									image={"/assets/images/adminsNotFound.svg"}
-								/>
-							) : (
-								<div className="loader" />
-							)}
+							<SectionNotFound
+								text={labels.empty}
+								image={"/assets/images/adminsNotFound.svg"}
+							/>
 						</div>
 					)}
 				</div>

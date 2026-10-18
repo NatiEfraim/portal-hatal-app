@@ -111,7 +111,13 @@ export default function Archive({ closePopup, tasksOnly = false }) {
 	const totalArchived = Object.values(counts).reduce((sum, n) => sum + Number(n || 0), 0);
 	const visibleTypes = ARCHIVE_TYPES.filter((t) => Number(counts[t.id] || 0) > 0 || t.id === type);
 
-	const hasFilters = Boolean(debouncedQuery || (!tasksOnly && type) || reason);
+	const isTasksView = tasksOnly || type === "task";
+	const hasFilters = Boolean(debouncedQuery || reason || (!isTasksView && type));
+	const emptyText = hasFilters
+		? "לא נמצאו פריטים התואמים לסינון"
+		: isTasksView
+			? "אין היסטוריית משימות להצגה"
+			: "הארכיון ריק";
 
 	return (
 		<>
@@ -203,7 +209,7 @@ export default function Archive({ closePopup, tasksOnly = false }) {
 					) : (
 						<div className="h-full flex items-center justify-center">
 							<SectionNotFound
-								text={hasFilters ? "לא נמצאו פריטים התואמים לסינון" : "הארכיון ריק"}
+								text={emptyText}
 								image="/assets/images/notFound.svg"
 							/>
 						</div>
