@@ -78,7 +78,7 @@ export default function Hero({
 					</div>
 				</div>
 				<div className="hidden   items-center justify-center gap-6 shrink-0 screenFold:flex screenFold:flex-col ">
-					<div className="hero__image-container-clamp flex items-center justify-center rounded-4xl bg-white/[0.06] border border-white/10 p-3 backdrop-blur-sm">
+					<div className="w-fit h-fit flex items-center justify-center rounded-4xl bg-white/[0.06] border border-white/10 p-3 backdrop-blur-sm">
 						<ImageWithFallback
 							alt="hero image"
 							width={400}

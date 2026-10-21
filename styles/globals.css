@@ -152,12 +152,10 @@ body {
 }
 /* font sizes, 21inch to 27inch (x1.4): s 18-26, base 20-28, m 24-34, ml 28-40, slg 32-45, lg 40-56, xl 48-68, 2xl 64-90 */
 /* section clamps */
-.hero__image-container-clamp {
-	width: clamp(25rem, 6.25rem + 15.625vw, 31.25rem);
-	height: clamp(29.8125rem, 11.0625rem + 15.625vw, 36.0625rem);
-}
+/* frame wraps the image, so subtract its padding (p-3) + border from the max box */
 .hero__image-clamp {
-	max-height: clamp(29.8125rem, 11.0625rem + 15.625vw, 36.0625rem);
+	max-width: calc(clamp(25rem, 6.25rem + 15.625vw, 31.25rem) - 1.5rem - 2px);
+	max-height: calc(clamp(29.8125rem, 11.0625rem + 15.625vw, 36.0625rem) - 1.5rem - 2px);
 }
 
 .hero__gap-clamp {
