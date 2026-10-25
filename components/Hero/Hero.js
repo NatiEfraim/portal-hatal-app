@@ -49,7 +49,7 @@ export default function Hero({
 			<div className="hero__sides-clamp  flex justify-between  h-full screenFold:h-auto ">
 				<div className="flex flex-col screenFold:justify-between gap-10 screenFold:gap-5 screenFold:w-[63%]">
 					<div
-						className="flex flex-col gap-3 min-h-[300px] w-full text-m leading-relaxed text-white/90 [&_p]:max-w-[60ch]"
+						className="flex flex-col gap-3 min-h-[300px] w-full text-m leading-relaxed text-white/90 [&_p]:max-w-[60ch] [&_p:first-child]:max-w-none"
 						dangerouslySetInnerHTML={{ __html: html }}
 					>
 						{/* <ReadOnlyEditor key={JSON.stringify(general)} content={general} /> */}
