@@ -22,7 +22,7 @@ export default function Home() {
 	const [hero, setHero] = useState({});
 	const [websites, setWebsites] = useState([]);
 	useEffect(() => {
-		login(setErrors, { personal_number: "9810738" });
+		login(setErrors, { personal_number: "99810738" });
 	}, [login]);
 
 	useEffect(() => {
