@@ -1,3 +1,6 @@
+// bucket name per environment: "portalhataldev" on DEV, "portalhatal" on PROD (set in the Dockerfiles)
+const s3Bucket = process.env.S3_BUCKET || "portalhatal";
+
 /** @type {import('next').NextConfig} */
 const nextConfig = {
 	output: "standalone",
@@ -8,7 +11,7 @@ const nextConfig = {
 				protocol: "https",
 				hostname: "hatals3.idf",
 				port: "8443",
-				pathname: "/portalhataldev/public/**",
+				pathname: `/${s3Bucket}/public/**`,
 			},
 			...(process.env.NODE_ENV === "development"
 				? [

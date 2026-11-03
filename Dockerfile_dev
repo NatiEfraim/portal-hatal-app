@@ -4,6 +4,8 @@ FROM node:21.5-alpine AS builder
 # NEXT_PUBLIC_* values are inlined into the bundle at build time
 ENV NEXT_PUBLIC_API_URL=https://portalhataldev.idf/api
 ENV NEXT_PUBLIC_ADFS_URL=https://vm0099adfs.army.secret
+# S3 bucket the images are served from (used by next.config.mjs)
+ENV S3_BUCKET=portalhataldev
 ENV NEXT_TELEMETRY_DISABLED=1
 
 WORKDIR /app
