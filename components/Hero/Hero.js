@@ -46,10 +46,10 @@ export default function Hero({
 
 	return (
 		<div className="w-full h-full flex flex-col text-white pt-14 hero__gap-clamp  screenS:gap-14 ">
-			<div className="hero__sides-clamp  flex justify-between  h-full screenFold:h-auto ">
-				<div className="flex flex-col screenFold:justify-between gap-10 screenFold:gap-5 screenFold:w-[63%]">
+			<div className="hero__sides-clamp  flex justify-between screenFold:gap-10 h-full screenFold:h-auto ">
+				<div className="flex flex-col screenFold:justify-between gap-10 screenFold:gap-5 screenFold:flex-1 screenFold:min-w-0">
 					<div
-						className="flex flex-col gap-3 min-h-[300px] w-full text-m leading-relaxed text-white/90 [&_p]:max-w-[60ch] [&_p:first-child]:max-w-none"
+						className="flex flex-col gap-3 min-h-[300px] w-full text-m leading-relaxed text-white/90 [&_p]:max-w-[60ch] [&_p:nth-child(-n+5)]:max-w-none"
 						dangerouslySetInnerHTML={{ __html: html }}
 					>
 						{/* <ReadOnlyEditor key={JSON.stringify(general)} content={general} /> */}
