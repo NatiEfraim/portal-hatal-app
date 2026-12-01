@@ -7,8 +7,50 @@ import Button from "@components/ui/Button";
 import Close from "@components/ui/Close";
 import FocusTrap from "@components/ui/FocusTrap";
 import { DEFAULT_ERROR_MESSAGE } from "@utils/data";
+import { formatDate } from "./archiveConfig";
 
-/* Monthly manual import of the app's JSON export; items already archived are skipped, so re-uploading is safe */
+/* files[].kind of the import response: the main key of the uploaded JSON */
+const KIND_LABEL = { tasks: "משימות", tickets: "פניות" };
+const baseName = (path) => String(path ?? "").split(/[\\/]/).pop();
+
+/* A compact table of the tasks / tickets an import loaded */
+function SummaryTable({ title, head, rows }) {
+	if (!rows.length) return null;
+	return (
+		<div className="flex flex-col gap-1">
+			<div className="text-[1rem] font-medium text-dark">{title}</div>
+			<div className="max-h-[180px] overflow-y-auto scrollbar border border-line rounded-xl bg-white">
+				<table className="w-full text-sm text-right">
+					<thead className="text-lightGray sticky top-0 bg-white">
+						<tr>
+							{head.map((label) => (
+								<th key={label} className="font-medium py-1.5 px-3 whitespace-nowrap">
+									{label}
+								</th>
+							))}
+						</tr>
+					</thead>
+					<tbody>
+						{rows.map((row, i) => (
+							<tr key={i} className="border-t border-line">
+								{row.map((cell, j) => (
+									<td key={j} className="py-1.5 px-3 text-dark align-top">
+										{cell}
+									</td>
+								))}
+							</tr>
+						))}
+					</tbody>
+				</table>
+			</div>
+		</div>
+	);
+}
+
+/*
+ * Monthly manual import of the app's JSON export (tasks.json or tickets.json). Items already archived are
+ * skipped, and a task or ticket that arrives again is updated in place, so re-uploading is safe.
+ */
 function DataImport({ closePopup, onImported, onBack }) {
 	const inputRef = useRef(null);
 	const [file, setFile] = useState(null);
@@ -38,10 +80,13 @@ function DataImport({ closePopup, onImported, onBack }) {
 			setResult(data);
 			if (data?.imported) {
 				toast.success(`${data.imported} פריטים נקלטו בארכיון`);
-				onImported();
+			} else if (data?.skipped) {
+				// a ticket closed again, or a task exported again, refreshes its existing archive entry
+				toast.info(`לא נקלטו פריטים חדשים, ${data.skipped} פריטים קיימים עודכנו`);
 			} else {
 				toast.info("לא נקלטו פריטים חדשים");
 			}
+			if (data?.imported || data?.skipped) onImported();
 		} catch (error) {
 			toast.error(error?.response?.data?.message ?? DEFAULT_ERROR_MESSAGE);
 		} finally {
@@ -55,8 +100,8 @@ function DataImport({ closePopup, onImported, onBack }) {
 						<BackLink onBack={onBack} />
 						<h1 className="text-ml font-semibold text-dark">ייבוא נתונים מהאפליקציה</h1>
 						<p className="text-base text-lightGray">
-							העלו את קובץ הייצוא החודשי של האפליקציה (JSON) עם המשימות שנסגרו והתכנים שנמחקו. פריטים שכבר קיימים
-							בארכיון לא ייקלטו פעמיים.
+							העלו את קובץ הייצוא החודשי של האפליקציה (JSON) עם המשימות והפניות שנסגרו והתכנים שנמחקו. פריטים שכבר
+							קיימים בארכיון לא ייקלטו פעמיים; משימה או פנייה שהגיעה שוב מתעדכנת במקום.
 						</p>
 					</div>
 
@@ -95,7 +140,7 @@ function DataImport({ closePopup, onImported, onBack }) {
 									<div className="text-ml font-semibold text-green">{result.imported ?? 0}</div>
 								</div>
 								<div>
-									<div className="text-[1rem] text-lightGray">קיימים כבר בארכיון</div>
+									<div className="text-[1rem] text-lightGray">קיימים / עודכנו</div>
 									<div className="text-ml font-semibold text-lightGray">{result.skipped ?? 0}</div>
 								</div>
 								<div>
@@ -107,13 +152,57 @@ function DataImport({ closePopup, onImported, onBack }) {
 							</div>
 							{result.errors?.length > 0 && (
 								<ul className="text-[1rem] text-red flex flex-col gap-1 max-h-[140px] overflow-y-auto">
-									{result.errors.map((e) => (
-										<li key={e.row}>
-											שורה {e.row}: {e.message}
+									{result.errors.map((e, i) => (
+										<li key={i}>
+											שורה <span dir="ltr">{e.row}</span>: {e.message}
 										</li>
 									))}
 								</ul>
 							)}
+							{result.files?.length > 0 && (
+								<ul className="text-[1rem] flex flex-col gap-1">
+									{result.files.map((f, i) => (
+										<li key={i} className="flex flex-wrap items-center gap-x-2 gap-y-1">
+											<span dir="ltr" className="text-dark truncate max-w-full">
+												{baseName(f.file)}
+											</span>
+											{f.kind && (
+												<span className="text-[0.75rem] font-medium leading-none px-2 py-1 rounded-full bg-primarySoft text-blue">
+													{KIND_LABEL[f.kind] ?? f.kind}
+												</span>
+											)}
+											<span className="text-lightGray">
+												נוצרו {f.created ?? 0} · עודכנו {f.updated ?? 0}
+												{f.failed ? ` · נכשלו ${f.failed}` : ""}
+											</span>
+										</li>
+									))}
+								</ul>
+							)}
+							<SummaryTable
+								title={`פניות שנטענו (${result.tickets?.length ?? 0})`}
+								head={["מספר", "פונה", "סטטוס", "נסגרה", "הודעות", "קבצים"]}
+								rows={(result.tickets ?? []).map((t) => [
+									t.serial_number,
+									t.user,
+									t.status,
+									formatDate(t.closed_at, false),
+									t.notes ?? 0,
+									t.files ?? 0,
+								])}
+							/>
+							<SummaryTable
+								title={`משימות שנטענו (${result.tasks?.length ?? 0})`}
+								head={["כותרת", "נפתחה ע״י", "סטטוס", "נסגרה", "הודעות", "קבצים"]}
+								rows={(result.tasks ?? []).map((t) => [
+									t.title,
+									t.creator,
+									t.status,
+									formatDate(t.closed_at, false),
+									t.notes ?? 0,
+									t.files ?? 0,
+								])}
+							/>
 						</div>
 					)}
 
@@ -150,10 +239,11 @@ function BackLink({ onBack }) {
 	);
 }
 
-/* ---------- chat files (images, documents) ---------- */
+/* ---------- chat files (images, documents, voice recordings) ---------- */
 
 const FILE_ACCEPT =
-	".zip,.jpg,.jpeg,.png,.gif,.webp,.heic,.bmp,.pdf,.doc,.docx,.xls,.xlsx,.ppt,.pptx,.txt,.csv,.mp4,.mov,.mp3,.m4a";
+	".zip,.jpg,.jpeg,.png,.gif,.webp,.heic,.bmp,.pdf,.doc,.docx,.xls,.xlsx,.ppt,.pptx,.txt,.csv,.mp4,.mov,.mp3,.m4a," +
+	".aac,.adts,.wav,.ogg,.oga,.ogv,.opus,.webm,.weba,.mkv,.mka,.caf,.aif,.aiff,.3gp,.3gpp,.3g2,.amr,.flac,.qt";
 const BATCH_SIZE = 10; // files per request, so large months upload in parts
 
 const formatSize = (bytes) => {
@@ -225,8 +315,9 @@ function FilesImport({ closePopup, onImported, onBack }) {
 				<BackLink onBack={onBack} />
 				<h1 className="text-ml font-semibold text-dark">ייבוא קבצים מהאפליקציה</h1>
 				<p className="text-base text-lightGray">
-					תמונות וקבצים שנשלחו בצ׳אט של המשימות. אפשר לבחור קבצים בודדים או קובץ ZIP. הקבצים משויכים להודעות
-					לפי שם הקובץ, ולכן אפשר לייבא אותם לפני או אחרי ייבוא הנתונים. קבצים שכבר קיימים בארכיון לא ייקלטו פעמיים.
+					תמונות, קבצים והקלטות קוליות שנשלחו בצ׳אט של המשימות והפניות. אפשר לבחור קבצים בודדים או קובץ ZIP. הקבצים
+					משויכים להודעות לפי שם הקובץ, ולכן אפשר לייבא אותם לפני או אחרי ייבוא הנתונים. קבצים שכבר קיימים בארכיון לא
+					ייקלטו פעמיים.
 				</p>
 			</div>
 
@@ -257,7 +348,7 @@ function FilesImport({ closePopup, onImported, onBack }) {
 			>
 				<Files className="w-12 h-12 text-blue" aria-hidden="true" />
 				<span className="text-m font-medium text-dark">בחירת קבצים או גרירה לכאן</span>
-				<span className="text-[1rem] text-lightGray">תמונות, מסמכים או ZIP</span>
+				<span className="text-[1rem] text-lightGray">תמונות, מסמכים, הקלטות או ZIP</span>
 			</button>
 
 			{files.length > 0 && (
@@ -407,13 +498,13 @@ export default function ArchiveImport({ closePopup, onImported }) {
 							<ChoiceCard
 								icon={FileJson}
 								title="ייבוא נתונים"
-								text="קובץ JSON עם המשימות שנסגרו והתכנים שנמחקו, כולל הצ׳אט וההיסטוריה של כל משימה."
+								text="קובץ JSON עם המשימות והפניות שנסגרו והתכנים שנמחקו, כולל הצ׳אט של כל משימה ופנייה וההיסטוריה של המשימות."
 								onClick={() => setMode("data")}
 							/>
 							<ChoiceCard
 								icon={Files}
 								title="ייבוא קבצים"
-								text="תמונות וקבצים שנשלחו בצ׳אט של המשימות, כקבצים בודדים או כקובץ ZIP."
+								text="תמונות, קבצים והקלטות קוליות שנשלחו בצ׳אט של המשימות והפניות, כקבצים בודדים או כקובץ ZIP."
 								onClick={() => setMode("files")}
 							/>
 						</div>

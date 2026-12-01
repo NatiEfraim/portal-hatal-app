@@ -1,12 +1,13 @@
 import clsx from "clsx";
 import { Eye } from "lucide-react";
 import Button from "@components/ui/Button";
-import { REASONS, formatDate, typeById } from "./archiveConfig";
+import { REASONS, formatDate, performedBy, typeById } from "./archiveConfig";
 
 export default function ArchiveItem({ item, onView }) {
 	const type = typeById(item?.type);
 	const TypeIcon = type.icon;
 	const reason = REASONS[item?.reason] ?? REASONS.deleted;
+	const who = performedBy(item);
 
 	return (
 		<div
@@ -37,7 +38,7 @@ export default function ArchiveItem({ item, onView }) {
 					</span>
 				</div>
 				<div className="text-sm text-lightGray mt-1 truncate">
-					{reason.by} {item?.performed_by?.full_name || "המערכת"} · {formatDate(item?.archived_at)}
+					{who.label} {who.name} · {formatDate(item?.archived_at)}
 					{item?.source === "app" ? " · מהאפליקציה" : " · מהפורטל"}
 				</div>
 			</button>
