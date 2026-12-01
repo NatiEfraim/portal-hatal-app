@@ -41,10 +41,7 @@ export const REASONS = {
 
 export const UNKNOWN_USER = "משתמש לא מוכר";
 
-/*
- * Who the list row and the details header name for an item. A support ticket's export does not say
- * who closed it (performed_by is always null), so the ticket shows who opened it instead of "המערכת".
- */
+/* Who the list and the details name; a ticket names who opened it, as the export omits who closed it */
 export function performedBy(item) {
 	if (item?.type === "ticket") {
 		return { label: "נפתחה ע״י", name: item?.payload?.user || UNKNOWN_USER };

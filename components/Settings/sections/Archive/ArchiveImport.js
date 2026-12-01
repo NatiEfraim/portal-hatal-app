@@ -47,10 +47,7 @@ function SummaryTable({ title, head, rows }) {
 	);
 }
 
-/*
- * Monthly manual import of the app's JSON export (tasks.json or tickets.json). Items already archived are
- * skipped, and a task or ticket that arrives again is updated in place, so re-uploading is safe.
- */
+/* Monthly import of the app's JSON export (tasks or tickets); re-uploading is safe */
 function DataImport({ closePopup, onImported, onBack }) {
 	const inputRef = useRef(null);
 	const [file, setFile] = useState(null);
@@ -81,7 +78,7 @@ function DataImport({ closePopup, onImported, onBack }) {
 			if (data?.imported) {
 				toast.success(`${data.imported} פריטים נקלטו בארכיון`);
 			} else if (data?.skipped) {
-				// a ticket closed again, or a task exported again, refreshes its existing archive entry
+				// a task or ticket exported again refreshes its existing entry
 				toast.info(`לא נקלטו פריטים חדשים, ${data.skipped} פריטים קיימים עודכנו`);
 			} else {
 				toast.info("לא נקלטו פריטים חדשים");

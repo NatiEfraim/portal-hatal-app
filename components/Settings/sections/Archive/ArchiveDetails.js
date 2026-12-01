@@ -71,11 +71,7 @@ function FileLink({ file }) {
 	);
 }
 
-/*
- * A voice recording: a player with its length and a download link next to it. Not every format plays in
- * every browser (webm / ogg / opus not in Safari, amr / caf / 3gp almost nowhere), so a recording the
- * browser cannot play falls back to the download link alone.
- */
+/* Voice recording: player, length and download link; an unplayable format falls back to the link */
 function VoicePlayer({ file }) {
 	const [failed, setFailed] = useState(false);
 	if (failed) return <FileLink file={file} />;
@@ -107,7 +103,7 @@ function VoicePlayer({ file }) {
 	);
 }
 
-/* Imported images as thumbnails, recordings as players, other files as download links, not-imported files by name */
+/* Images as thumbnails, recordings as players, other files as download links, not-imported files by name */
 function Attachments({ list }) {
 	const items = list.map((a) => (typeof a === "string" ? { name: a } : a ?? {}));
 	const images = items.filter((a) => a.url && a.is_image);
@@ -157,7 +153,7 @@ function Attachments({ list }) {
 
 /* ---------- chat messages ---------- */
 
-/* "@שם מלא" and "@כולם" in a message text, in blue. Names may contain spaces, so the full strings are matched. */
+/* "@שם מלא" and "@כולם" in a message, in blue; names may contain spaces, so full strings are matched */
 function highlightMentions(text, mentions = [], mentionsAll = false) {
 	const names = [...mentions, ...(mentionsAll ? ["כולם"] : [])]
 		.filter((name) => typeof name === "string" && name)
@@ -187,10 +183,7 @@ function groupReactions(reactions) {
 	return Object.values(groups);
 }
 
-/*
- * One chat message. Messages of tasks imported before the chat format changed have only who / at / text /
- * attachments, so every newer field falls back to null or [].
- */
+/* One chat message; older exports have only who / at / text / attachments, so newer fields fall back */
 function Message({ message, highlighted, onQuoteClick }) {
 	const text = message?.text ?? "";
 	const deleted = Boolean(message?.deleted_at);
@@ -257,7 +250,7 @@ function Message({ message, highlighted, onQuoteClick }) {
 					)
 				)}
 
-				{/* the archive keeps the files of a deleted message on purpose, so they stay visible under the notice */}
+				{/* the files of a deleted message are kept on purpose */}
 				{message?.attachments?.length > 0 && <Attachments list={message.attachments} />}
 
 				{reactions.length > 0 && (

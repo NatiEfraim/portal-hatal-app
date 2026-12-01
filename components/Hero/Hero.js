@@ -51,9 +51,7 @@ export default function Hero({
 					<div
 						className="flex flex-col gap-3 min-h-[300px] w-full text-m leading-relaxed text-white/90 [&_p]:max-w-[60ch] [&_p:nth-child(-n+5)]:max-w-none"
 						dangerouslySetInnerHTML={{ __html: html }}
-					>
-						{/* <ReadOnlyEditor key={JSON.stringify(general)} content={general} /> */}
-					</div>
+					/>
 					<div className=" flex justify-start items-center ">
 						<Link
 							href="#navigation"
